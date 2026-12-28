@@ -1,0 +1,22 @@
+# 實機確認（pinned）與校正（overrides）；鍵＝BNpcName id。
+# pinned：主檔已是這個值；主檔或上游被改回別的值時 build 拒絕寫檔（G6）。
+# overrides：主檔有錯、還沒修時才用；值必須與主檔不同（G5），主檔修正後就刪掉。
+# why 會原樣寫進 BMR MobAggroData.g.cs 的行尾。
+
+pinned:
+  5364:
+    aggro: Proximity
+    why: "使用者 2026-11-09 實機：深宮駿鷹（Deep Palace Hippogryph）為範圍感知，非視覺錐形"
+  5479:
+    aggro: Proximity
+    why: "使用者 2026-11-09 實機：地宮元精（Palace Sprite）元精一律為範圍感知"
+  5480:
+    aggro: Proximity
+    why: "使用者 2026-11-09 實機：深宮元精（Deep Palace Sprite）為範圍感知，非視覺錐形"
+  12118:
+    aggro: Proximity
+    why: "使用者 2026-11-09 實機：正統水元精（Orthos Water Sprite）元精一律為範圍感知"
+  12180:
+    aggro: Proximity
+    why: "使用者 2026-11-09 實機：正統冰元精（Orthos Ice Sprite）元精一律為範圍感知"
+overrides: {}

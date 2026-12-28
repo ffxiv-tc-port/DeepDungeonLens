@@ -1,0 +1,9736 @@
+# 深層迷宮怪物主檔：鍵＝BNpcName id（＝遊戲的 NameId／BMR 的 Actor.NameID），不是 OID。
+# aggro／danger／patrol／boss_or_add／special 來自 NecroLens（BMR 的感知型別以 aggro 為準）。
+# threat／weakness／md_aggro／md_src 來自 MonsterDex；同一 id 有多筆時 threat／weakness 取 md_src 第一個檔，
+#   與 MonsterDex 的查法相同，被遮蔽的那筆寫在該 id 底下的註解。
+# name_en、dungeon、floors 取自 MonsterDex 的鍵與段落標題，沒有的再取 NecroLens xlsx。缺欄＝來源沒有這項資料。
+# 可以手改；實機確認與校正寫在 overrides.yaml（aggro 被改回與 pinned 不同的值時 build 會拒絕）。
+#
+# 匯入來源：NecroLens ffxiv-tc-port/NecroLens tc-7.30 d5df7bf；MonsterDex ffxiv-tc-port/MonsterDex data-tc 6b874f4。
+
+2566:
+  name_en: "mimic"
+  dungeon: PotD
+  threat: Caution
+  weakness: [SleepUnknown, SlowUnknown, UndeadUnknown]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+4578:
+  name_en: "grey bomb"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+4579:
+  name_en: "remedy bomb"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+4580:
+  name_en: "lava bomb"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+4975:
+  name_en: "palace deathmouse"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4976:
+  name_en: "palace antelope"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4977:
+  name_en: "palace bat"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+4978:
+  name_en: "palace coblyn"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4979:
+  name_en: "palace hippocerf"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+4980:
+  name_en: "palace beetle"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4981:
+  name_en: "palace hornet"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+4982:
+  name_en: "palace yarzon"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+4983:
+  name_en: "palace ziz"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4984:
+  name_en: "lost goblin"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4985:
+  name_en: "palace dung beetle"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+4986:
+  name_en: "palace deathgaze"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/1-50.yml"]
+
+4987:
+  name_en: "living whelk"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4988:
+  name_en: "palace uragnite"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4989:
+  name_en: "palace toad"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4990:
+  name_en: "palace slime"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sound
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+4991:
+  name_en: "palace ninki nanka"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+4992:
+  name_en: "palace nanka"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+4993:
+  name_en: "palace ochu"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+4994:
+  name_en: "palace seedling"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+4995:
+  name_en: "palace morbol"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+4996:
+  name_en: "palace pudding"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+4997:
+  name_en: "palace cobra"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4998:
+  name_en: "palace biloko"
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+4999:
+  name_en: Spurge
+  dungeon: PotD
+  floors: [11, 20]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/1-50.yml"]
+
+5000:
+  name_en: "palace puk"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5001:
+  name_en: "palace drake"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5002:
+  name_en: "palace adamantoise"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5003:
+  name_en: "palace peiste"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5004:
+  name_en: "palace wivre"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5005:
+  name_en: "palace spriggan"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5006:
+  name_en: "palace centaur"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5007:
+  name_en: "palace effigy"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5008:
+  name_en: "palace marolith"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5009:
+  name_en: "palace dullahan"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+5010:
+  name_en: "palace minotaur"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5011:
+  name_en: "palace skatene"
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+5012:
+  name_en: Ningishzida
+  dungeon: PotD
+  floors: [21, 30]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/1-50.yml"]
+
+5013:
+  name_en: "nightmare bogy"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+5014:
+  name_en: "nightmare hecteyes"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+5015:
+  name_en: "nightmare ogre"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5016:
+  name_en: "nightmare mummy"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5017:
+  name_en: "nightmare eye"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5018:
+  name_en: "nightmare dahak"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5019:
+  name_en: "nightmare monk"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5020:
+  name_en: "nightmare troubadour"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5021:
+  name_en: "nightmare haagenti"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5022:
+  name_en: "nightmare succubus"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5023:
+  name_en: "nightmare catoblepas"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5024:
+  name_en: "nightmare gourmand"
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5025:
+  name_en: Ixtab
+  dungeon: PotD
+  floors: [31, 40]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  md_aggro: Boss
+  md_src: ["DD/PotD/1-50.yml"]
+
+5026:
+  name_en: "nightmare gnat"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5027:
+  name_en: "nightmare demon"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5028:
+  name_en: "nightmare gargoyle"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5029:
+  name_en: "nightmare knight"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5030:
+  name_en: "nightmare bhoot"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+5031:
+  name_en: "nightmare hellhound"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5032:
+  name_en: "nightmare persona"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5033:
+  name_en: "nightmare bloodguard"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5034:
+  name_en: "nightmare dragon"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5035:
+  name_en: "nightmare manticore"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/1-50.yml"]
+
+5036:
+  name_en: "nightmare wraith"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5037:
+  name_en: "nightmare gravekeeper"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/1-50.yml"]
+
+5038:
+  name_en: "Edda Blackbosom"
+  dungeon: PotD
+  floors: [41, 50]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/1-50.yml"]
+
+5041:
+  name_en: "pygmaioi"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [StunUnknown, SleepUnknown, SlowUnknown, UndeadUnknown]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5046:
+  name_en: "Duskwight lancer"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5047:
+  name_en: "sword-swinging adventurer"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5048:
+  name_en: "staff-spinning adventurer"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5049:
+  name_en: "spear-shaking adventurer"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5050:
+  name_en: "Ishgardian pikeman"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5051:
+  name_en: "roughspun ruffian"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5052:
+  name_en: "frenzied freebooter"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5053:
+  name_en: "Immortal Flame"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5283:
+  name_en: "mortifying magnate"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5284:
+  name_en: "corrupted centurion"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5285:
+  name_en: "gangrenous gigant"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5286:
+  name_en: "half-cracked captain"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5287:
+  name_en: "sunken captain"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5288:
+  name_en: "flyblown praefectus"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5289:
+  name_en: "jaundiced tribunus"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5290:
+  name_en: "moldering merchant"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5291:
+  name_en: "blackening marketeer"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5292:
+  name_en: "bloated conjurer"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5293:
+  name_en: "bloated archer"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5294:
+  name_en: "bloated pugilist"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5295:
+  name_en: "emaciated engineer"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5296:
+  name_en: "putrid plutocrat"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5297:
+  name_en: "insentient inquisitor"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+5298:
+  name_en: "Necrose knight"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Easy
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml", "DD/Special.yml"]
+  # MonsterDex 另一筆（DD/Special.yml）threat=Caution weakness=['Undead'] 被前一筆遮蔽（MonsterDex 取 index.json 順序第一筆）
+
+5299:
+  name_en: "palace deepeye"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5300:
+  name_en: "palace gremlin"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5301:
+  name_en: "palace imp"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5302:
+  name_en: "palace Anubys"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5303:
+  name_en: "palace soulflayer"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5304:
+  name_en: "palace taurus"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5305:
+  name_en: "palace arch demon"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Proximity
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5306:
+  name_en: "palace vodoriga"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5307:
+  name_en: "palace idol"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5308:
+  name_en: "palace pot"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5309:
+  name_en: "the Black Rider"
+  dungeon: PotD
+  floors: [51, 60]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/51-100.yml"]
+
+5311:
+  name_en: "palace raptor"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5312:
+  name_en: "palace tyrannosaur"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5313:
+  name_en: "palace diplocaulus"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5314:
+  name_en: "palace triceratops"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5315:
+  name_en: "palace croc"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5316:
+  name_en: "palace mylodon"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5317:
+  name_en: "palace elbst"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5318:
+  name_en: "palace sarcosuchus"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5319:
+  name_en: "palace blade"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5320:
+  name_en: "palace pteranodon"
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5321:
+  name_en: Yaquaru
+  dungeon: PotD
+  floors: [61, 70]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/51-100.yml"]
+
+5322:
+  name_en: "palace bandersnatch"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5323:
+  name_en: "palace aurochs"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5324:
+  name_en: "bird of the palace"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5325:
+  name_en: "palace cyclops"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5326:
+  name_en: "palace sasquatch"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5327:
+  name_en: "palace bear"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5328:
+  name_en: "palace coeurl"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5329:
+  name_en: "palace dhalmel"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5330:
+  name_en: "palace lion"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5331:
+  name_en: "palace anzu"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5332:
+  name_en: "palace wolf"
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5333:
+  name_en: Gudanna
+  dungeon: PotD
+  floors: [71, 80]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/51-100.yml"]
+
+5334:
+  name_en: "palace bomb"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5335:
+  name_en: "palace wamouracampa"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/51-100.yml"]
+
+5336:
+  name_en: "palace vinegaroon"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5337:
+  name_en: "flame dragon"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5338:
+  name_en: "palace worm"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/51-100.yml"]
+
+5339:
+  name_en: "palace claw"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5340:
+  name_en: "palace eruca"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/51-100.yml"]
+
+5341:
+  name_en: "palace gallimimus"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5342:
+  name_en: "palace hapalit"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5343:
+  name_en: "palace wamoura"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5344:
+  name_en: "palace chimera"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5345:
+  name_en: "the Godmother"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Boss
+  md_src: ["DD/PotD/51-100.yml"]
+
+5346:
+  name_en: "palace mummy"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5347:
+  name_en: "palace corse"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Heavy, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5348:
+  name_en: "dark dragon"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Undead]
+  md_aggro: Sight
+  md_src: ["DD/PotD/51-100.yml"]
+
+5349:
+  name_en: "palace knight"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5350:
+  name_en: "palace roselet"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/51-100.yml"]
+
+5351:
+  name_en: "palace swarm"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/51-100.yml"]
+
+5352:
+  name_en: "palace gourmand"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5353:
+  name_en: "palace iron corse"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5354:
+  name_en: "palace wraith"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5355:
+  name_en: "palace gravekeeper"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Heavy, Bind, Undead]
+  md_aggro: Sound
+  md_src: ["DD/PotD/51-100.yml"]
+
+5356:
+  name_en: "Nybeth Obdilord"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/51-100.yml"]
+
+5357:
+  name_en: "giant corse"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5358:
+  name_en: "bicephalic corse"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5359:
+  name_en: "iron corse"
+  dungeon: PotD
+  floors: [91, 100]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5360:
+  name_en: "deep palace squirrel"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5361:
+  name_en: "deep palace stag"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5362:
+  name_en: "deep palace gaelicat"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5363:
+  name_en: "deep palace doblyn"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5364:
+  name_en: "deep palace hippogryph"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5365:
+  name_en: "deep palace ladybug"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5366:
+  name_en: "deep palace hornet"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5367:
+  name_en: "deep palace yarzon"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5368:
+  name_en: "deep palace ziz"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5369:
+  name_en: "goblin adventurer"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5370:
+  name_en: "deep palace dung beetle"
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5371:
+  name_en: Alicanto
+  dungeon: PotD
+  floors: [101, 110]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/101-150.yml"]
+
+5372:
+  name_en: "deep palace leech"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5373:
+  name_en: "deep palace bifericeras"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5374:
+  name_en: "deep palace gigantoad"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5375:
+  name_en: "deep palace slime"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sound
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5376:
+  name_en: "deep palace nanka"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5377:
+  name_en: "deep palace salamander"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5378:
+  name_en: "deep palace ochu"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5379:
+  name_en: "deep palace seedling"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5380:
+  name_en: "deep palace morbol"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5381:
+  name_en: "deep palace pudding"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5382:
+  name_en: "deep palace cobra"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5383:
+  name_en: "deep palace biloko"
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5384:
+  name_en: Kirtimukha
+  dungeon: PotD
+  floors: [111, 120]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/101-150.yml"]
+
+5385:
+  name_en: "deep palace pteroc"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5386:
+  name_en: "deep palace biast"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5387:
+  name_en: "deep palace adamantoise"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5388:
+  name_en: "deep palace basilisk"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5389:
+  name_en: "deep palace wivre"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5390:
+  name_en: "deep palace spriggan"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5391:
+  name_en: "deep palace centaur"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5392:
+  name_en: "deep palace effigy"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5393:
+  name_en: "deep palace urolith"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5394:
+  name_en: "deep palace dullahan"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5395:
+  name_en: "deep palace minotaur"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5396:
+  name_en: "deep palace skatene"
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5397:
+  name_en: Alfard
+  dungeon: PotD
+  floors: [121, 130]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/101-150.yml"]
+
+5398:
+  name_en: "deep palace soul"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Undead]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5399:
+  name_en: "deep palace hecteyes"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5400:
+  name_en: "deep palace ogre"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5401:
+  name_en: "deep palace mummy"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5402:
+  name_en: "deep palace ahriman"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5403:
+  name_en: "deep palace dahak"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5404:
+  name_en: "deep palace monk"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5405:
+  name_en: "deep palace troubador"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5406:
+  name_en: "deep palace taurus"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5407:
+  name_en: "deep palace guard"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5408:
+  name_en: "deep palace catoblepas"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5409:
+  name_en: "deep palace gourmand"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5410:
+  name_en: "Ah Puch"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  weakness: [Undead]
+  md_aggro: Boss
+  md_src: ["DD/PotD/101-150.yml"]
+
+5411:
+  name_en: "deep palace follower"
+  dungeon: PotD
+  floors: [131, 140]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  weakness: [Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5412:
+  name_en: "deep palace ked"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5413:
+  name_en: "deep palace demon"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5414:
+  name_en: "deep palace gargoyle"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5415:
+  name_en: "deep palace knight"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow, Heavy, Bind, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5416:
+  name_en: "deep palace bhoot"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Sound
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Undead]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5417:
+  name_en: "deep palace hellhound"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5418:
+  name_en: "deep palace persona"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5419:
+  name_en: "deep palace succubus"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5420:
+  name_en: "onyx dragon"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5421:
+  name_en: "deep palace manticore"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/101-150.yml"]
+
+5422:
+  name_en: "deep palace wraith"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Proximity
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5423:
+  name_en: "deep palace keeper"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, Heavy, Bind, Undead]
+  md_aggro: Sound
+  md_src: ["DD/PotD/101-150.yml"]
+
+5424:
+  name_en: Tisiphone
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/101-150.yml"]
+
+5425:
+  name_en: "fanatic gargoyle"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+
+5426:
+  name_en: "fanatic vodoriga"
+  dungeon: PotD
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+
+5427:
+  name_en: "fanatic zombie"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  weakness: [Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5428:
+  name_en: "fanatic succubus"
+  dungeon: PotD
+  floors: [141, 150]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/PotD/101-150.yml"]
+
+5429:
+  name_en: "deep palace deepeye"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5430:
+  name_en: "deep palace gremlin"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5431:
+  name_en: "deep palace devilet"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5432:
+  name_en: "deep palace shabti"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5433:
+  name_en: "deep palace soulflayer"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5434:
+  name_en: "deep palace arch demon"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5435:
+  name_en: "deep palace abaia"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5436:
+  name_en: "deep palace marolith"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Proximity
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5437:
+  name_en: "deep palace pot"
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5438:
+  name_en: Todesritter
+  dungeon: PotD
+  floors: [151, 160]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PotD/151-200.yml"]
+
+5439:
+  name_en: "deep palace lindwurm"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5440:
+  name_en: "deep palace archaeosaur"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5441:
+  name_en: "deep palace diplocaulus"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5442:
+  name_en: "deep palace triceratops"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5443:
+  name_en: "deep palace croc"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5444:
+  name_en: "deep palace mylodon"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5445:
+  name_en: "deep palace tursus"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5446:
+  name_en: "deep palace sarcosuchus"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5447:
+  name_en: "deep palace vinegaroon"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5448:
+  name_en: "deep palace pteranodon"
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5449:
+  name_en: Yulunggu
+  dungeon: PotD
+  floors: [161, 170]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  md_aggro: Boss
+  md_src: ["DD/PotD/151-200.yml"]
+
+5450:
+  name_en: "deep palace bandersnatch"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5451:
+  name_en: "deep palace wisent"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5452:
+  name_en: "bird of the deep palace"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Proximity
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5453:
+  name_en: "deep palace snowclops"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5454:
+  name_en: "deep palace sasquatch"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5455:
+  name_en: "deep palace bear"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5456:
+  name_en: "deep palace black coeurl"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5457:
+  name_en: "deep palace dhalmel"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5458:
+  name_en: "deep palace lion"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5459:
+  name_en: "deep palace anzu"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Vicious
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5460:
+  name_en: "deep palace wolf"
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5461:
+  name_en: Dendainsonne
+  dungeon: PotD
+  floors: [171, 180]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Dangerous
+  md_aggro: Boss
+  md_src: ["DD/PotD/151-200.yml"]
+
+5462:
+  name_en: "deep palace grenade"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5463:
+  name_en: "deep palace wamouracampa"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Sound
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/151-200.yml"]
+
+5464:
+  name_en: "flood dragon"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Vicious
+  weakness: [Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5465:
+  name_en: "deep palace worm"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Sound
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/151-200.yml"]
+
+5466:
+  name_en: "deep palace claw"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5467:
+  name_en: "deep palace crawler"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/151-200.yml"]
+
+5468:
+  name_en: "deep palace vindthurs"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5469:
+  name_en: "deep palace wamoura"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5470:
+  name_en: "deep palace garm"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Vicious
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5471:
+  name_en: "the Godfather"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Dangerous
+  md_aggro: Boss
+  md_src: ["DD/PotD/151-200.yml"]
+
+5472:
+  name_en: "deep palace trap"
+  dungeon: PotD
+  floors: [191, 200]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sound
+  md_src: ["DD/PotD/151-200.yml"]
+
+5473:
+  name_en: "deep palace fachan"
+  dungeon: PotD
+  floors: [191, 200]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/PotD/151-200.yml"]
+
+5474:
+  name_en: "deep palace bicephalus"
+  dungeon: PotD
+  floors: [191, 200]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5475:
+  name_en: "deep palace iron corse"
+  dungeon: PotD
+  floors: [191, 200]
+  aggro: Proximity
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Undead]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+5477:
+  name_en: "giddy bomb"
+  dungeon: PotD
+  floors: [81, 90]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/51-100.yml"]
+
+5479:
+  name_en: "palace sprite"
+  dungeon: PotD
+  floors: [1, 10]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/1-50.yml"]
+
+5480:
+  name_en: "deep palace sprite"
+  dungeon: PotD
+  floors: [181, 190]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Heavy, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PotD/151-200.yml"]
+
+7262:
+  name_en: "heavenly naked yumemi"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7263:
+  name_en: "heavenly mutsu"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7264:
+  name_en: "heavenly bombfish"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7265:
+  name_en: "heavenly onryo"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7266:
+  name_en: "heavenly coralshell"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7267:
+  name_en: "heavenly gyuki"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7268:
+  name_en: "heavenly uwabami"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7269:
+  name_en: "heavenly kraken"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7270:
+  name_en: "heavenly ango"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7271:
+  name_en: "heavenly matamata"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7272:
+  name_en: "heavenly shark"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7273:
+  name_en: "heavenly Amikiri"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7274:
+  name_en: "heavenly yumemi"
+  dungeon: HoH
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7275:
+  name_en: "heavenly korpokkur"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7276:
+  name_en: "heavenly shizuku"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7277:
+  name_en: "heavenly shiomushi"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7278:
+  name_en: "heavenly hakagiri"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7279:
+  name_en: "heavenly unkiu"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7280:
+  name_en: "heavenly apa"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7281:
+  name_en: "heavenly otokage"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7282:
+  name_en: "heavenly tatsunoko"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7283:
+  name_en: "heavenly shioname"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7284:
+  name_en: "heavenly amagoi"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7285:
+  name_en: "heavenly Namazu"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7286:
+  name_en: "heavenly hand"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7287:
+  name_en: "heavenly aomino"
+  dungeon: HoH
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7288:
+  name_en: "heavenly onibi"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7289:
+  name_en: "heavenly halgai"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7290:
+  name_en: "heavenly dhruva"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7291:
+  name_en: "heavenly sai taisui"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7292:
+  name_en: "heavenly hatamoto"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Bind, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7293:
+  name_en: "heavenly tenaga"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7294:
+  name_en: "heavenly keukegen"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7295:
+  name_en: "heavenly yuki"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Bind, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7296:
+  name_en: "heavenly tengu"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7297:
+  name_en: "heavenly koja"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Sleep, Bind, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7298:
+  name_en: "heavenly katasharin"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7299:
+  name_en: "heavenly menreiki"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7300:
+  name_en: "heavenly wanyudo"
+  dungeon: HoH
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7301:
+  name_en: "heavenly gedan"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7302:
+  name_en: "heavenly hornbill"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7303:
+  name_en: "heavenly hanya"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7304:
+  name_en: "heavenly harakiri"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7305:
+  name_en: "heavenly onmitsu"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7306:
+  name_en: "heavenly moko"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7307:
+  name_en: "heavenly mokin"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7308:
+  name_en: "heavenly kiyofusa"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7309:
+  name_en: "heavenly ashigaru"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7310:
+  name_en: "heavenly shishi"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7311:
+  name_en: "heavenly onmitsu"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7312:
+  name_en: "heavenly vanara"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7313:
+  name_en: "heavenly dogu"
+  dungeon: HoH
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7314:
+  name_en: "heavenly saikoro"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7315:
+  name_en: "heavenly ganseki"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/1-50.yml"]
+
+7316:
+  name_en: "heavenly dhara"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7317:
+  name_en: "heavenly sekizo"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7318:
+  name_en: "heavenly sekiban"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7319:
+  name_en: "heavenly saikoro"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7320:
+  name_en: "heavenly iseki"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7321:
+  name_en: "heavenly aka-ishi"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7322:
+  name_en: "heavenly monoiwa"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7323:
+  name_en: "heavenly iseki"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Heavy, Bind]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7324:
+  name_en: "heavenly kuro-usagi"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7325:
+  name_en: "heavenly sekizo"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/1-50.yml"]
+
+7326:
+  name_en: "heavenly mizumimizu"
+  dungeon: HoH
+  floors: [41, 49]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Sleep, Slow]
+  md_aggro: Sound
+  md_src: ["DD/HoH/1-50.yml"]
+
+7327:
+  name_en: "heavenly kamanari"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sound
+  md_src: ["DD/HoH/51-100.yml"]
+
+7328:
+  name_en: "heavenly kamakiri"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sound
+  md_src: ["DD/HoH/51-100.yml"]
+
+7329:
+  name_en: "heavenly tokagekiba"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Bind, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7330:
+  name_en: "heavenly kongorei"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7331:
+  name_en: "heavenly tesso"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7332:
+  name_en: "heavenly maruishi"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7333:
+  name_en: "heavenly karakuri"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7334:
+  name_en: "heavenly shabti"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7335:
+  name_en: "heavenly gowan"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7336:
+  name_en: "heavenly rachimonai"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7337:
+  name_en: "heavenly naga"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7338:
+  name_en: "heavenly tetsu-kyojin"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7339:
+  name_en: "heavenly dokyu"
+  dungeon: HoH
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7340:
+  name_en: "heavenly wakakusa"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sound
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/HoH/51-100.yml"]
+
+7341:
+  name_en: "heavenly mannenso"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7342:
+  name_en: "heavenly iwamushi"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7343:
+  name_en: "heavenly jellyfish"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7344:
+  name_en: "heavenly doguzeri"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/HoH/51-100.yml"]
+
+7345:
+  name_en: "heavenly kosodegai"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7346:
+  name_en: "heavenly shitaibana"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7347:
+  name_en: "heavenly hashiri-dokoro"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7348:
+  name_en: "heavenly penghou"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7349:
+  name_en: "heavenly jubokko"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7350:
+  name_en: "heavenly morbol"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7351:
+  name_en: "heavenly chizakura"
+  dungeon: HoH
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7352:
+  name_en: "heavenly shikubi"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7353:
+  name_en: "heavenly ichijama"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7354:
+  name_en: "heavenly noyagi"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7355:
+  name_en: "heavenly okami"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7356:
+  name_en: "heavenly yuki-tokage"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7357:
+  name_en: "heavenly mammoth"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7358:
+  name_en: "heavenly tofu"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7359:
+  name_en: "heavenly jujishi"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7360:
+  name_en: "heavenly yuki-otoko"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7361:
+  name_en: "heavenly yak"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7362:
+  name_en: "heavenly hyoga"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7363:
+  name_en: "heavenly hyozan"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7364:
+  name_en: "heavenly shiro-jishi"
+  dungeon: HoH
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7365:
+  name_en: "heavenly mukai-inu"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7366:
+  name_en: "heavenly rowan"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7367:
+  name_en: "heavenly Matanga"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7368:
+  name_en: "heavenly Gozu"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7369:
+  name_en: "heavenly ryukotsu"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7370:
+  name_en: "heavenly ryujin"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Sleep, Stun, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7371:
+  name_en: "heavenly hitotsume"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7372:
+  name_en: "heavenly enko"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, Sleep, Stun]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7373:
+  name_en: "heavenly araragi"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Sleep, SlowUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7374:
+  name_en: "heavenly koki"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7375:
+  name_en: "heavenly Garula"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7376:
+  name_en: "heavenly shinzei"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, Sleep, HeavyUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7377:
+  name_en: "heavenly rakshasa"
+  dungeon: HoH
+  floors: [81, 89]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Sleep, Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7378:
+  name_en: "heavenly nuppeppo"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Vicious
+  weakness: [Slow, Stun, Bind, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7379:
+  name_en: "heavenly nuppeppo"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, Stun, Bind, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7380:
+  name_en: "heavenly nuppeppo"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Bind, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7381:
+  name_en: "heavenly mifune"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, BindUnknown, HeavyUnknown]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7382:
+  name_en: "heavenly jaki"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow, Bind, Heavy]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7383:
+  name_en: "heavenly tokage-musha"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7384:
+  name_en: "heavenly kyozo"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, BindUnknown, HeavyUnknown, SlowUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7385:
+  name_en: "heavenly kuro-kishi"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, BindUnknown, HeavyUnknown, SlowUnknown]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7386:
+  name_en: "heavenly shabti"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, BindUnknown, HeavyUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7387:
+  name_en: "heavenly zenki"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Slow, BindUnknown, HeavyUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7388:
+  name_en: "heavenly Gozu"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7389:
+  name_en: "heavenly kubinashi"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow, BindUnknown, HeavyUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7390:
+  name_en: "heavenly tenma"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Slow, Sleep, BindUnknown, HeavyUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7391:
+  name_en: "heavenly dodo"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow, Stun, BindUnknown, HeavyUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7392:
+  name_en: "quivering coffer"
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7393:
+  name_en: "quivering coffer"
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7394:
+  name_en: "quivering coffer"
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+7396:
+  name_en: Komainu
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+
+7397:
+  name_en: Inugami
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+
+7398:
+  name_en: Senri
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: true
+
+7478:
+  name_en: Hiruko
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7480:
+  name_en: Mojabune
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7481:
+  name_en: Beccho
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7483:
+  name_en: Bhima
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7485:
+  name_en: Gozu
+  dungeon: HoH
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7487:
+  name_en: Suikazura
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7489:
+  name_en: Kenko
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7490:
+  name_en: Kajigakaka
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7493:
+  name_en: Onra
+  dungeon: HoH
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/HoH/51-100.yml"]
+
+7584:
+  name_en: "heavenly jinba"
+  dungeon: HoH
+  floors: [91, 99]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [BindUnknown, HeavyUnknown, SlowUnknown]
+  md_aggro: Sight
+  md_src: ["DD/HoH/51-100.yml"]
+
+7610:
+  name_en: "korrigan"
+  dungeon: HoH
+  threat: Easy
+  md_aggro: Proximity
+  md_src: ["DD/HoH/51-100.yml"]
+
+12100:
+  name_en: Excalibur
+  dungeon: EO
+  floors: [99, 99]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/51-100.yml"]
+
+12102:
+  name_en: Administrator
+  dungeon: EO
+  floors: [90, 90]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/51-100.yml"]
+
+12106:
+  name_en: "undead Orthos dragon"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12107:
+  name_en: "Orthos Thanatos"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sound
+  md_src: ["DD/EO/1-50.yml"]
+
+12108:
+  name_en: "Orthos succubus"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12109:
+  name_en: "Orthos behemoth"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12110:
+  name_en: "Orthos grenade"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12111:
+  name_en: "Orthos dahak"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12112:
+  name_en: "Orthos imp"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12113:
+  name_en: "Orthos demon"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12114:
+  name_en: "Orthos fachan"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12115:
+  name_en: "Orthos vassago"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12116:
+  name_en: "Orthos bhoot"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/EO/1-50.yml"]
+
+12117:
+  name_en: "orthoiron claw"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12118:
+  name_en: "Orthos water sprite"
+  dungeon: EO
+  floors: [1, 9]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12119:
+  name_en: Orthohunter
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12120:
+  name_en: "Orthosystem β"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12121:
+  name_en: "Orthos microsystem"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12122:
+  name_en: Orthosoldier
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12123:
+  name_en: "Orthos Wood Golem"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12124:
+  name_en: "Orthos Groundskeeper"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12125:
+  name_en: "Orthos Keter"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [StunUnknown, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12126:
+  name_en: "Orthos Rafflesia"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12127:
+  name_en: "Orthos Sawtooth"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [StunUnknown, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12128:
+  name_en: "Orthos netzach"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12129:
+  name_en: "Orthos spirulina"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12130:
+  name_en: "great Orthos morbol"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12131:
+  name_en: "Orthos Belladonna"
+  dungeon: EO
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12132:
+  name_en: "orthodemolisher"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12133:
+  name_en: "orthoknight"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12134:
+  name_en: "orthodroid"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12135:
+  name_en: "orthogiant"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12136:
+  name_en: Orthokaliya
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12137:
+  name_en: "Orthos biast"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12138:
+  name_en: "lesser Orthos dragon"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12139:
+  name_en: "Orthos wyvern"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12140:
+  name_en: "Orthoblue dragon"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12141:
+  name_en: "Orthos Vouivre"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12142:
+  name_en: "Orthos brobinyak"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12143:
+  name_en: "Orthos vanara"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12144:
+  name_en: "Orthoshelled dragon"
+  dungeon: EO
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12145:
+  name_en: "orthobug"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12146:
+  name_en: "orthospider"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sound
+  md_src: ["DD/EO/1-50.yml"]
+
+12147:
+  name_en: "orthopredator"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12148:
+  name_en: "Phantom orthoray"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12149:
+  name_en: "mirrorknight"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12150:
+  name_en: "orthotaur"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12151:
+  name_en: "Orthos reptoid"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12152:
+  name_en: "orthochimera"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12153:
+  name_en: "Orthos shabti"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12154:
+  name_en: "orthikalison"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12155:
+  name_en: "orthonaga"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, HeavyUnknown, Slow, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12156:
+  name_en: "orthoempuse"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/EO/1-50.yml"]
+
+12157:
+  name_en: "Orthos lamia"
+  dungeon: EO
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12158:
+  name_en: "Orthos gelato"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12159:
+  name_en: "Orthos spriggan"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12160:
+  name_en: "Orthos bergthurs"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12161:
+  name_en: "Orthos apa"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12162:
+  name_en: "Orthos kelpie"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12163:
+  name_en: "Orthos kukulkan"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12164:
+  name_en: "Orthos hoarhound"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12165:
+  name_en: "Orthos huwasi"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12166:
+  name_en: "Orthos acheron"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12167:
+  name_en: "Orthos albaia"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12168:
+  name_en: "Orthos goobbue"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12169:
+  name_en: "Orthos hedetet"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/1-50.yml"]
+
+12170:
+  name_en: "Orthos mudman"
+  dungeon: EO
+  floors: [41, 49]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/EO/1-50.yml"]
+
+12171:
+  name_en: "Orthos banshee"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12172:
+  name_en: "Orthos monk"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12173:
+  name_en: "Orthos stingray"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12174:
+  name_en: "Orthos oceanus"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12175:
+  name_en: "Orthos big claw"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12176:
+  name_en: "Orthos yabby"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12177:
+  name_en: "Orthos piranu"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12178:
+  name_en: "Orthos leech"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12179:
+  name_en: "Orthos zaratan"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/EO/51-100.yml"]
+
+12180:
+  name_en: "Orthos ice sprite"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Proximity
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12181:
+  name_en: "Orthos bombfish"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12182:
+  name_en: "Orthos rockfin"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12183:
+  name_en: "Orthos ymir"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12184:
+  name_en: "Orthos pteroc"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12185:
+  name_en: "Orthos drake"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12186:
+  name_en: "Orthos cobra"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12187:
+  name_en: "Orthos monitor"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12188:
+  name_en: "Orthos anala"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12189:
+  name_en: "Orthos diplocaulus"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12190:
+  name_en: "Orthos basilisk"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12191:
+  name_en: "Orthos matamata"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12192:
+  name_en: "Orthos palleon"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12193:
+  name_en: "Orthos falak"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12194:
+  name_en: "Orthos gowrow"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12195:
+  name_en: Orthoninja
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12196:
+  name_en: "Haokah perfected"
+  dungeon: EO
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12197:
+  name_en: "Orthos toco toco"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12198:
+  name_en: "Orthos skatene"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/EO/51-100.yml"]
+
+12199:
+  name_en: "Orthos unicorn"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12200:
+  name_en: "Orthos coeurl"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12201:
+  name_en: "Orthos wolf"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12202:
+  name_en: "Orthos gulo gulo"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12203:
+  name_en: "Orthos sasquatch"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12204:
+  name_en: "Orthos Primelephas"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12205:
+  name_en: Orthoskunoichi
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12206:
+  name_en: "Bird of orthos"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12207:
+  name_en: "Orthos thunderbeast"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12208:
+  name_en: "Orthos flamebeast"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12209:
+  name_en: "Orthos kargas"
+  dungeon: EO
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12210:
+  name_en: "Orthos deepeye"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12211:
+  name_en: "Orthos spartoi"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12212:
+  name_en: "Orthos hecteyes"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sound
+  md_src: ["DD/EO/51-100.yml"]
+
+12213:
+  name_en: "Orthos pudding"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12214:
+  name_en: "Orthos persona"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12215:
+  name_en: "Orthos gourmand"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12216:
+  name_en: "Orthos ahriman"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12217:
+  name_en: "Orthoiron Corse"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12218:
+  name_en: "Orthos catoblepas"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Sight
+  danger: Caution
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12219:
+  name_en: "Orthos pegasus"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12220:
+  name_en: "Orthos wraith"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12221:
+  name_en: "Orthos specter"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Caution
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12222:
+  name_en: "Orthos abyss"
+  dungeon: EO
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12223:
+  name_en: Orthodrone
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [HeavyUnknown, SlowUnknown, BindUnknown]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12224:
+  name_en: "Orthosystem y"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12225:
+  name_en: "Orthos Mithridates"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12226:
+  name_en: Orthonaught
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12227:
+  name_en: "Orthos Fitter"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12228:
+  name_en: "Orthos Sphinx"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12229:
+  name_en: "Orthosystem α"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12230:
+  name_en: "Orthos Zaghnal"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12231:
+  name_en: "Orthos Mining Drone"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sound
+  md_src: ["DD/EO/51-100.yml"]
+
+12232:
+  name_en: "Orthos Motherbit"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12233:
+  name_en: "Servomechanical Orthochimera"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12234:
+  name_en: "Servomechanical Orthotaur"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12235:
+  name_en: "Orthos Durga"
+  dungeon: EO
+  floors: [91, 98]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Proximity
+  md_src: ["DD/EO/51-100.yml"]
+
+12240:
+  name_en: Gancanagh
+  dungeon: EO
+  floors: [10, 10]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/1-50.yml"]
+
+12242:
+  name_en: "Tiamat clone"
+  dungeon: EO
+  floors: [30, 30]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/1-50.yml"]
+
+12246:
+  name_en: Aeturna
+  dungeon: EO
+  floors: [70, 70]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/51-100.yml"]
+
+12247:
+  name_en: Protokaliya
+  dungeon: EO
+  floors: [80, 80]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Dangerous
+  md_aggro: Boss
+  md_src: ["DD/EO/51-100.yml"]
+
+12261:
+  name_en: "Cloning Node"
+  dungeon: EO
+  floors: [20, 20]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/1-50.yml"]
+
+12263:
+  name_en: "Twintania clone"
+  dungeon: EO
+  floors: [40, 40]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/1-50.yml"]
+
+12265:
+  name_en: "Servomechanical chimera"
+  dungeon: EO
+  floors: [50, 50]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/1-50.yml"]
+
+12267:
+  name_en: "Servomechanical minotaur"
+  dungeon: EO
+  floors: [60, 60]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: true
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/EO/51-100.yml"]
+
+12318:
+  name_en: "Orthos craklaw"
+  dungeon: EO
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/EO/51-100.yml"]
+
+12322:
+  name_en: "Lamia Queen"
+  dungeon: EO
+  aggro: Sight
+  danger: Danger
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Undefined
+  weakness: [StunUnknown, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/Special.yml"]
+
+12323:
+  name_en: "Meracydian Clone"
+  dungeon: EO
+  aggro: Sight
+  danger: Danger
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Undefined
+  weakness: [StunUnknown, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/Special.yml"]
+
+12324:
+  name_en: "Demi-Cochma"
+  dungeon: EO
+  aggro: Sight
+  danger: Danger
+  patrol: false
+  boss_or_add: false
+  special: true
+  threat: Undefined
+  weakness: [StunUnknown, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
+  md_aggro: Sight
+  md_src: ["DD/Special.yml"]
+
+13863:
+  name_en: "Forgiven Treachery"
+  dungeon: PT
+  floors: [30, 30]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/1-50.yml"]
+
+13968:
+  name_en: "Forgiven Profanity"
+  dungeon: PT
+  floors: [80, 80]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/51-100.yml"]
+
+13971:
+  name_en: "Forgiven Zeal"
+  dungeon: PT
+  floors: [70, 70]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/51-100.yml"]
+
+13973:
+  name_en: "Forgiven Emulation"
+  dungeon: PT
+  floors: [20, 20]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/1-50.yml"]
+
+13977:
+  name_en: "Forgiven Naivety"
+  dungeon: PT
+  floors: [40, 40]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/1-50.yml"]
+
+13978:
+  name_en: "Forgiven Adulation"
+  dungeon: PT
+  floors: [40, 40]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/1-50.yml"]
+
+13979:
+  name_en: "Ornamental Leafman"
+  dungeon: PT
+  floors: [10, 10]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/1-50.yml"]
+
+13980:
+  name_en: "Striking Shrublet"
+  dungeon: PT
+  floors: [10, 10]
+  threat: Dangerous
+  md_aggro: Boss
+  md_src: ["DD/PT/1-50.yml"]
+
+14037:
+  name_en: "Eminent Grief"
+  dungeon: PT
+  floors: [99, 99]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/51-100.yml"]
+
+14090:
+  name_en: Malacoda
+  dungeon: PT
+  floors: [90, 90]
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/51-100.yml"]
+
+14097:
+  name_en: "Ancestral Maliktender"
+  dungeon: PT
+  floors: [60, 60]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  md_aggro: Boss
+  md_src: ["DD/PT/51-100.yml"]
+
+14098:
+  name_en: "sabotender amir"
+  dungeon: PT
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+
+14099:
+  name_en: "flowertender amirah"
+  dungeon: PT
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+
+14100:
+  name_en: "Traverse Morpho"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Sleep, Stun]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14101:
+  name_en: "Traverse Echevore"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14102:
+  name_en: "Traverse Phooka"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14103:
+  name_en: "Traverse Hawker"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Sleep, Stun]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14104:
+  name_en: "Traverse Moss Fungus"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/1-50.yml"]
+
+14105:
+  name_en: "Traverse Rowan"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14106:
+  name_en: "Traverse Killer Bee"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14107:
+  name_en: "Traverse Clematis"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Stun, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/1-50.yml"]
+
+14108:
+  name_en: "Traverse Basket"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/1-50.yml"]
+
+14109:
+  name_en: "Traverse Etainmoth"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Sleep, Stun]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14110:
+  name_en: "Traverse Shrub"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14111:
+  name_en: "Traverse Lorikeet"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Sleep, Stun]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14112:
+  name_en: "Traverse Rosebear"
+  dungeon: PT
+  floors: [1, 9]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/1-50.yml"]
+
+14113:
+  name_en: "Forgiven Conformity"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14114:
+  name_en: "Forgiven Ignorance"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14115:
+  name_en: "Forgiven Folly"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14116:
+  name_en: "Forgiven Conceit"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14117:
+  name_en: "Forgiven Violence"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14118:
+  name_en: "Forgiven Disobedience"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14119:
+  name_en: "Forgiven Deceit"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14120:
+  name_en: "Forgiven Contempt"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14121:
+  name_en: "Forgiven Complacency"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14122:
+  name_en: "Traverse Puck"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/1-50.yml"]
+
+14123:
+  name_en: "Traverse Topiary"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14124:
+  name_en: "Traverse Peaseblossom"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14125:
+  name_en: "Traverse Tot Aevis"
+  dungeon: PT
+  floors: [11, 19]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Stun, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14126:
+  name_en: "Forgiven Jealousy"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14127:
+  name_en: "Forgiven Venery"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14128:
+  name_en: "Forgiven Dissonance"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14129:
+  name_en: "Forgiven Cruelty"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14130:
+  name_en: "Forgiven Ambition"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14131:
+  name_en: "Forgiven Insult"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14132:
+  name_en: "Forgiven Hesitance"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14133:
+  name_en: "Traverse Statue"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14134:
+  name_en: "Traverse Morgawr"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14135:
+  name_en: "Traverse Tragopan"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14136:
+  name_en: "Forgiven Bribery"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Bind, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/PT/1-50.yml"]
+
+14137:
+  name_en: "Traverse Clionid"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14138:
+  name_en: "Forgiven Intolerance"
+  dungeon: PT
+  floors: [21, 29]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14139:
+  name_en: "Travrse Soldierstone"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14140:
+  name_en: "Forgiven Plague"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14141:
+  name_en: "Forgiven Perversion"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14142:
+  name_en: "Forgiven Extortion"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14143:
+  name_en: "Forgiven Prejudice"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14144:
+  name_en: "Forgiven Hypocrisy"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14145:
+  name_en: "Forgiven Petulance"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14146:
+  name_en: "Forgiven Mockery"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14147:
+  name_en: "Traverse Inquisitor"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14148:
+  name_en: "Bird of the Traverse"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14149:
+  name_en: "Traverse Lionstone"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14150:
+  name_en: "Traverse Jaculus"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14151:
+  name_en: "Traverse Pegasus"
+  dungeon: PT
+  floors: [31, 39]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Slow]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14152:
+  name_en: "Traverse Petreffigy"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14153:
+  name_en: "Traverse Troubadour"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14154:
+  name_en: "Traverse Anaconda"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14155:
+  name_en: "Traverse Triffid"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14156:
+  name_en: "Traverse Lizard"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14157:
+  name_en: "Traverse Termite"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14158:
+  name_en: "Traverse Antilion"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14159:
+  name_en: "Traverse Pincerbeak"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14160:
+  name_en: "Traverse Cliffkite"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14161:
+  name_en: "Traverse Weapon"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14162:
+  name_en: "Traverse Agave"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14163:
+  name_en: "Traverse Germinant"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14164:
+  name_en: "Traverse Mantis"
+  dungeon: PT
+  floors: [41, 49]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/1-50.yml"]
+
+14165:
+  name_en: "Traverse Tawnyclaw"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14166:
+  name_en: "Traverse Guardian"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14167:
+  name_en: "Traverse Sand Serpent"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14168:
+  name_en: "Traverse Saichania"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14169:
+  name_en: "Traverse Monitor"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14170:
+  name_en: "Traverse Fallen Aevis"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14171:
+  name_en: "Traverse Pachamama"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14172:
+  name_en: "Traverse Hyssop"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/51-100.yml"]
+
+14173:
+  name_en: "Traverse Phorusrhacos"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14174:
+  name_en: "Traverse Howler"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14175:
+  name_en: "Traverse Caracal"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14176:
+  name_en: "Traverse Gigant"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14177:
+  name_en: "Traverse Beetle"
+  dungeon: PT
+  floors: [51, 59]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Sleep, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14178:
+  name_en: "Forgiven Riot"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Danger
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14179:
+  name_en: "Forgiven Contention"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14180:
+  name_en: "Traverse Queen"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14181:
+  name_en: "Forgiven Grudge"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14182:
+  name_en: "Traverse Talos"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14183:
+  name_en: "Traverse Cliffmole"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14184:
+  name_en: "Forgiven Imparity"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/51-100.yml"]
+
+14185:
+  name_en: "Forgiven Mischief"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14186:
+  name_en: "Forgiven Voracity"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14187:
+  name_en: "Forgiven Doubt"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14188:
+  name_en: "Forgiven Attachment"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/51-100.yml"]
+
+14189:
+  name_en: "Traverse Gnome"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14190:
+  name_en: "Traverse Ngozi"
+  dungeon: PT
+  floors: [61, 69]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14191:
+  name_en: "Forgiven Dissention"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14192:
+  name_en: "Forgiven Corruption"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14193:
+  name_en: "Forgiven Spite"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14194:
+  name_en: "Traverse Stone Eater"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14195:
+  name_en: "Traverse Huldu"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14196:
+  name_en: "Traverse Diplomat Cream"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14197:
+  name_en: "Forgiven Vanity"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PT/51-100.yml"]
+
+14198:
+  name_en: "Forgiven Arrogance"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14199:
+  name_en: "Forgiven Slander"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Proximity
+  md_src: ["DD/PT/51-100.yml"]
+
+14200:
+  name_en: "Forgiven Unbelief"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14201:
+  name_en: "Traverse Amemet"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14202:
+  name_en: "Traverse Worm"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/51-100.yml"]
+
+14203:
+  name_en: "Traverse Scissorjaws"
+  dungeon: PT
+  floors: [71, 79]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14204:
+  name_en: "Traverse Cama"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14205:
+  name_en: "Invoked Baal"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14206:
+  name_en: "Traverse Rider"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PT/51-100.yml"]
+
+14207:
+  name_en: "Invoked Succubus"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14208:
+  name_en: "Invoked Humbaba"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14209:
+  name_en: "Invoked Gremlin"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14210:
+  name_en: "Traverse Gnoll"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14211:
+  name_en: "Traverse Cubus"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14212:
+  name_en: "Invoked Satana"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14213:
+  name_en: "Invoked Arch Demon"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14214:
+  name_en: "Invoked Caym"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14215:
+  name_en: "Invoked Cerberus"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14216:
+  name_en: "Invoked Troubadour"
+  dungeon: PT
+  floors: [81, 89]
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Proximity
+  md_src: ["DD/PT/51-100.yml"]
+
+14217:
+  name_en: "Traverse Warg"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Slow]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14218:
+  name_en: "Invoked Gusion"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14219:
+  name_en: "Invoked Dreamer"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Heavy, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14220:
+  name_en: "Invoked Bachelor"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14221:
+  name_en: "Invoked Destrudo"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14222:
+  name_en: "Invoked Sawtooth"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sound
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Easy
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/51-100.yml"]
+
+14223:
+  name_en: "Traverse Triffid"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/51-100.yml"]
+
+14224:
+  name_en: "Traverse Ya-te-veo"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sound
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sound
+  md_src: ["DD/PT/51-100.yml"]
+
+14225:
+  name_en: "Invoked Dahak"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14226:
+  name_en: "Invoked Acheron"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Dangerous
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14227:
+  name_en: "Invoked Poppet"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14228:
+  name_en: "Traverse Malevolence"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind, Sleep]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14229:
+  name_en: "Invoked Archaeodemon"
+  dungeon: PT
+  floors: [91, 98]
+  aggro: Sight
+  danger: Easy
+  patrol: true
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun, Heavy, Slow, Bind]
+  md_aggro: Sight
+  md_src: ["DD/PT/51-100.yml"]
+
+14263:
+  name_en: Ogbunabali
+  dungeon: PT
+  floors: [50, 50]
+  threat: Dangerous
+  md_aggro: Boss
+  md_src: ["DD/PT/1-50.yml"]
+
+14264:
+  name_en: Mimic
+  dungeon: PT
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+14265:
+  name_en: Mimic
+  dungeon: PT
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  weakness: [Stun]
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+14266:
+  name_en: Mimic
+  dungeon: PT
+  aggro: Proximity
+  danger: Easy
+  patrol: false
+  boss_or_add: false
+  special: false
+  threat: Caution
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
+
+14267:
+  name_en: "Traverse Korrigan"
+  dungeon: PT
+  threat: Easy
+  md_aggro: Proximity
+  md_src: ["DD/Special.yml"]
