@@ -2,6 +2,7 @@
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using ECommons;
+using DeepDungeonLens.Locations;
 using DeepDungeonLens.Model;
 using DeepDungeonLens.Radar;
 using DeepDungeonLens.Service;
@@ -25,6 +26,8 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
     private readonly LegacyGate legacyGate;
     private readonly PluginCommands pluginCommands;
     private readonly IpcProvider ipcProvider;
+    private readonly LocationService locationService;
+    private readonly LocationIpc locationIpc;
 
     public readonly WindowSystem WindowSystem = new("DeepDungeonLens");
 
@@ -58,6 +61,9 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         deepDungeonService = new DeepDungeonService();
         DungeonService = deepDungeonService;
 
+        locationService = new LocationService();
+        LocationsSvc = locationService;
+
         legacyGate = new LegacyGate();
         // 事件與指令一律在所有服務指派完之後才接上：建構子不在框架執行緒，提早接會在空窗期拿到 null。
         pluginCommands = new PluginCommands();
@@ -67,16 +73,21 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         mobInfoWindow.Start();
         floorGuideWindow.Start();
         radarService.Start();
+        locationService.Start();
         PluginInterface.UiBuilder.Draw += DrawUI;
         PluginInterface.UiBuilder.OpenConfigUi += ShowConfigWindow;
         PluginInterface.UiBuilder.OpenMainUi += ShowMainWindow;
 
         // IPC 放最後：建構子在註冊後擲例外時，Dalamud 會收回本插件的 IPC 委派。
         ipcProvider = new IpcProvider();
+        locationIpc = new LocationIpc(locationService);
+        LegacyGate.PalacePalChanged += locationIpc.Sync;
     }
 
     public void Dispose()
     {
+        if (locationIpc != null) LegacyGate.PalacePalChanged -= locationIpc.Sync;
+        locationIpc?.Dispose();
         ipcProvider?.Dispose();
         WindowSystem.RemoveAllWindows();
 
@@ -91,6 +102,7 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         configWindow?.Dispose();
         mainWindow?.Dispose();
         espService?.Dispose();
+        locationService?.Dispose();
         deepDungeonService?.Dispose();
         legacyGate?.Dispose();
 

@@ -2,7 +2,7 @@
     "Author": "ffxiv-tc-port",
     "Name": "DeepDungeonLens",
     "Punchline": "深層迷宮透視：怪物仇恨範圍、寶箱、陷阱、怪物資訊一次看。",
-    "Description": "深層迷宮顯示插件，整合 NecroLens（疊加層、資訊面板、開箱）與 MonsterDex（怪物資訊、樓層指南）。怪物資料內建，不在執行期下載。\n舊插件還裝著時，對應的功能會自動停用、不會重複顯示。",
+    "Description": "深層迷宮顯示插件，整合 NecroLens（疊加層、資訊面板、開箱）、MonsterDex（怪物資訊、樓層指南）與 PalacePal（陷阱與寶藏位置；社群資料只下載、不上傳）。怪物資料內建，不在執行期下載。\n舊插件還裝著時，對應的功能會自動停用、不會重複顯示。",
     "InternalName": "DeepDungeonLens",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 13,

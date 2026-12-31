@@ -84,6 +84,35 @@ public class Configuration : IPluginConfiguration
     public bool MinimapShowRoomEnemies { get; set; } = true;
     public bool MinimapShowHoard { get; set; } = true;
     public bool MinimapExploredTrail { get; set; } = true;
+    public bool MinimapShowLocations { get; set; } = true;
+
+    // DD-06～08 陷阱與寶藏位置（預設值照 PalacePal）。
+    public bool EnableLocations { get; set; } = true;
+    public bool ShowLocationMarkers { get; set; } = true;
+    public bool RecordTriggeredTraps { get; set; } = true;
+
+    /// <summary>0＝還沒選（不連線）、1＝線上（只下載）、2＝離線。見 Locations.PalantirMode。</summary>
+    public int PalantirMode { get; set; } = 0;
+
+    /// <summary>Palantir 匿名帳號：「d:」＋DPAPI 密文（base64），或 DPAPI 不可用時「u:」＋明文。</summary>
+    public string? PalantirAccount { get; set; }
+    public string? PalantirAccountEntropy { get; set; }
+
+    public bool LocTrapShow { get; set; } = true;
+    public uint LocTrapColor { get; set; } = 0xFF0000FF;
+    public bool LocTrapFill { get; set; } = false;
+    public bool LocTrapOnlyVisibleAfterPomander { get; set; } = true;
+    public bool LocHoardShow { get; set; } = true;
+    public uint LocHoardColor { get; set; } = 0x66FFFF00;
+    public bool LocHoardFill { get; set; } = false;
+    public bool LocHoardOnlyVisibleAfterPomander { get; set; } = true;
+    public bool HideTrapsOnSafety { get; set; } = true;
+    public bool HideTrapsOnSight { get; set; } = true;
+    public bool HideHoardOnIntuition { get; set; } = true;
+    public bool HideSteppedTraps { get; set; } = true;
+    public float UnconfirmedMarkerAlpha { get; set; } = 0.3f;
+    public int CommunityTrapThreshold { get; set; } = 4;
+    public int CommunityHoardThreshold { get; set; } = 2;
 
     /// <summary>
     /// 舊插件設定匯入的標記：鍵＝來源（NecroLens／DeepDungeonDex），值＝匯入時間（UTC）。

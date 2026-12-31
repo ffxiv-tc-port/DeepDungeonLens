@@ -5,7 +5,7 @@ using DeepDungeonLens.util;
 namespace DeepDungeonLens.Service;
 
 /// <summary>
-/// 舊插件（NecroLens／MonsterDex）在線就停用本插件的對應模組，避免疊加層重複、同時開箱。PalacePal 對應的模組（DD-06～09）還沒搬進來，所以不判它。
+/// 舊插件（NecroLens／MonsterDex／PalacePal）在線就停用本插件的對應模組，避免疊加層重複、同時開箱、陷阱 hook 重複記錄。
 /// 每 5 秒與每次換區即時讀 <c>IExposedPlugin.IsLoaded</c>；不快取 <c>TryGetDalamudPlugin</c>、不用 EzThrottler。
 /// 旗標只在框架執行緒寫；讀端在框架／繪製執行緒（同一條主執行緒）。
 /// </summary>
@@ -15,6 +15,10 @@ public sealed class LegacyGate : IDisposable
 
     public static bool NecroLensLoaded { get; private set; }
     public static bool DeepDungeonDexLoaded { get; private set; }
+    public static bool PalacePalLoaded { get; private set; }
+
+    /// <summary>PalacePal 在線狀態翻轉時在框架執行緒觸發（參數＝現在是否在線）。</summary>
+    public static event Action<bool>? PalacePalChanged;
 
     private long lastPollMs = long.MinValue / 2;
     private bool pollNow = true;
@@ -29,7 +33,8 @@ public sealed class LegacyGate : IDisposable
     {
         Framework.Update -= OnUpdate;
         ClientState.TerritoryChanged -= OnTerritoryChanged;
-        NecroLensLoaded = DeepDungeonDexLoaded = false;
+        NecroLensLoaded = DeepDungeonDexLoaded = PalacePalLoaded = false;
+        PalacePalChanged = null;
     }
 
     private void OnTerritoryChanged(ushort _) => pollNow = true;
@@ -42,7 +47,7 @@ public sealed class LegacyGate : IDisposable
         lastPollMs = now;
         try
         {
-            bool nl = false, md = false;
+            bool nl = false, md = false, pp = false;
             foreach (var p in PluginInterface.InstalledPlugins)
             {
                 if (!p.IsLoaded) continue;
@@ -50,7 +55,14 @@ public sealed class LegacyGate : IDisposable
                 {
                     case "NecroLens": nl = true; break;
                     case "DeepDungeonDex": md = true; break;
+                    case "PalacePal": pp = true; break;
                 }
+            }
+
+            if (pp != PalacePalLoaded)
+            {
+                PalacePalLoaded = Flip(PalacePalLoaded, pp, "PalacePal", "陷阱與寶藏位置、小地圖與踩陷阱偵測");
+                PalacePalChanged?.Invoke(pp);
             }
 
             NecroLensLoaded = Flip(NecroLensLoaded, nl, "NecroLens", "疊加層、自動開箱與自動開主視窗");
@@ -75,10 +87,11 @@ public sealed class LegacyGate : IDisposable
     /// <summary>設定頁列上用：舊插件在線時的一行狀態；都不在線回 null。</summary>
     public static string? StatusLine()
     {
-        if (!NecroLensLoaded && !DeepDungeonDexLoaded) return null;
-        var parts = new System.Collections.Generic.List<string>(2);
+        if (!NecroLensLoaded && !DeepDungeonDexLoaded && !PalacePalLoaded) return null;
+        var parts = new System.Collections.Generic.List<string>(3);
         if (NecroLensLoaded) parts.Add("NecroLens（停用疊加層、自動開箱、自動開主視窗）");
         if (DeepDungeonDexLoaded) parts.Add("MonsterDex（停用怪物資訊視窗、樓層指南）");
+        if (PalacePalLoaded) parts.Add("PalacePal（停用陷阱與寶藏位置、小地圖、踩陷阱偵測、位置 IPC）");
         return "舊插件在線：" + string.Join("、", parts);
     }
 }

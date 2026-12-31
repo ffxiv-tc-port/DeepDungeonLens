@@ -94,3 +94,42 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
+
+## PalacePal（AGPL-3.0）
+
+來源：PalacePal（經 ffxiv-tc-port/PalacePal）。用到：陷阱與寶藏位置（`DeepDungeonLens/Locations/`）的我方確認庫、確認規則、踩到陷阱偵測（動作效果）、Palantir 下載的退避與帳號處理、每幀記錄流程與 IPC 形狀；有修改（改用 JSON 位置庫取代 sqlite、以 ImGui 畫地面標記取代 Splatoon、加入舊插件停用與設定匯入）。PalacePal 與本插件同為 AGPL-3.0，授權全文見 `LICENSE`。
+
+## Palantir（BSD-3-Clause）
+
+來源：https://github.com/PunishXIV/Palantir（經 PalacePal 轉入）。用到：`DeepDungeonLens/Locations/Palantir/` 的連線與協定（只保留下載）；有修改（命名空間、只下載）。
+
+```
+BSD 3-Clause License
+
+Copyright (c) 2026, Puni.sh
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```

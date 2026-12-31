@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
+using System.Threading.Tasks;
 using Dalamud.Interface.Windowing;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game;
 using DeepDungeonLens.Data;
+using DeepDungeonLens.Locations;
 using DeepDungeonLens.Model;
 using DeepDungeonLens.Service;
 using DeepDungeonLens.util;
@@ -20,6 +22,10 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
 
     // 單項展開的說明只存記憶體；「顯示全部說明」才存設定。
     private readonly HashSet<string> expandedHelp = new(StringComparer.Ordinal);
+
+    // 「測試連線」在背景跑；結果只由背景寫一次、繪製執行緒讀。
+    private volatile string? connectionTestResult;
+    private volatile bool connectionTestRunning;
 
     public void Dispose() { }
 
@@ -62,6 +68,12 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
             if (ImGui.BeginTabItem("地圖"))
             {
                 DrawRadarTab();
+                ImGui.EndTabItem();
+            }
+
+            if (ImGui.BeginTabItem("陷阱與寶藏"))
+            {
+                DrawLocationsTab();
                 ImGui.EndTabItem();
             }
 
@@ -182,6 +194,8 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
             conf.MinimapExploredTrail = minimapExploredTrail;
             Config.Save();
         }
+        Toggle("在小地圖上標出陷阱與寶藏的位置", () => conf.MinimapShowLocations, v => conf.MinimapShowLocations = v);
+        TcUi.InfoMarker("把「陷阱與寶藏」分頁的位置畫成小圓圈：淡色＝可能位置、實色＝你自己確認過的；顏色與隱藏規則照該分頁的設定。只畫落在這一層房間裡的點，需要這一層的房間座標對得上；PalacePal 在線時不畫。");
         TcUi.InfoMarker("把這一層走過的路畫成一條細綠線，並把路線周圍稍微調亮，大致呈現這一層已經看過的部分。每換一層就清空，不會存檔。\n\n這是依你自己走過的路推出來的，不是真正的牆壁：超出房間格子的通道會被擠在那一格的邊上。");
         var minimapRadar = conf.MinimapRadar;
         if (ImGui.Checkbox("雷達模式：以自己為中心放大小地圖", ref minimapRadar))
@@ -208,9 +222,155 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
         ImGui.SameLine();
         if (ImGui.Button("匯入 MonsterDex 設定"))
             LegacyImport.ImportMonsterDex();
+        if (ImGui.Button("匯入 PalacePal 設定與確認庫"))
+            LegacyImport.ImportPalacePal();
+        TcUi.InfoMarker("PalacePal：模式、陷阱與寶藏標記的顯示設定、Palantir 匿名帳號，並把它的我方確認庫合併進來。只讀、不改 PalacePal 的檔案。");
+        if (ImGui.Button("匯入 PalacePal 舊資料庫匯出檔"))
+            LegacyImport.ImportPalacePalExport();
+        TcUi.InfoMarker($"PalacePal 的 sqlite 資料庫要先用工具 pp_sqlite_export.py 匯出成 {LegacyImport.PalacePalExportFile}，放進本插件的設定資料夾再按。\n" +
+                        "只收你看過或自己記錄的點；沒看過的下載點進深宮時會重新下載，不必匯入。");
         var done = LegacyImport.MigratedSummary();
         if (done != null)
             TcUi.Status(TcTone.Unknown, done);
+    }
+
+    private static void Toggle(string label, Func<bool> get, Action<bool> set)
+    {
+        var v = get();
+        if (ImGui.Checkbox(label, ref v))
+        {
+            set(v);
+            Config.Save();
+        }
+    }
+
+    private static void ColorPicker(string label, Func<uint> get, Action<uint> set)
+    {
+        var v = ImGui.ColorConvertU32ToFloat4(get());
+        if (ImGui.ColorEdit4(label, ref v, ImGuiColorEditFlags.NoInputs | ImGuiColorEditFlags.AlphaBar))
+            set(ImGui.ColorConvertFloat4ToU32(v));
+        if (ImGui.IsItemDeactivatedAfterEdit())
+            Config.Save();
+    }
+
+    private static void SliderInt(string label, Func<int> get, Action<int> set, int min, int max)
+    {
+        var v = get();
+        ImGui.SetNextItemWidth(TcUi.Px(150));
+        if (ImGui.SliderInt(label, ref v, min, max))
+            set(Math.Clamp(v, min, max));
+        if (ImGui.IsItemDeactivatedAfterEdit())
+            Config.Save();
+    }
+
+    private void DrawLocationsTab()
+    {
+        var svc = LocationsSvc;
+        Toggle("啟用陷阱與寶藏位置（記錄、標記、IPC）", () => conf.EnableLocations, v => conf.EnableLocations = v);
+        if (LegacyGate.PalacePalLoaded)
+            TcUi.Status(TcTone.Caution, "（PalacePal 在線，暫停）", true);
+        TcUi.InfoMarker("記錄你看到或踩到的陷阱與受詛咒藏寶箱位置，在地面與深宮地圖上標出可能位置，並提供 IPC 給 BossModReborn 等插件。\n" +
+                        "PalacePal 在線時本功能整個停用（含踩陷阱偵測與 IPC），避免重複。");
+
+        ImGui.Separator();
+        ImGui.TextUnformatted("社群資料（Palantir）");
+        var mode = (PalantirMode)conf.PalantirMode;
+        TcUi.Status(mode switch
+        {
+            PalantirMode.OnlineDownloadOnly => TcTone.Ok,
+            PalantirMode.Offline => TcTone.Unknown,
+            _ => TcTone.Caution,
+        }, mode switch
+        {
+            PalantirMode.OnlineDownloadOnly => "線上（只下載）",
+            PalantirMode.Offline => "離線（只用自己的記錄）",
+            _ => "尚未選擇：不連線，只用自己的記錄",
+        }, true);
+        if (ImGui.RadioButton("線上（只下載）", mode == PalantirMode.OnlineDownloadOnly) && mode != PalantirMode.OnlineDownloadOnly)
+        {
+            conf.PalantirMode = (int)PalantirMode.OnlineDownloadOnly;
+            Config.Save();
+        }
+        TcUi.InfoMarker($"進入深層迷宮各區域時，從 {PalantirDownloader.Url} 下載其他玩家回報的陷阱與寶藏位置（以匿名帳號連線）。\n" +
+                        "本插件不會上傳任何資料：沒有回報位置、也沒有統計或錯誤回報。");
+        ImGui.SameLine();
+        if (ImGui.RadioButton("離線", mode == PalantirMode.Offline) && mode != PalantirMode.Offline)
+        {
+            conf.PalantirMode = (int)PalantirMode.Offline;
+            Config.Save();
+            svc.OnModeChanged();
+        }
+
+        var running = connectionTestRunning;
+        if (running) ImGui.BeginDisabled();
+        var clicked = ImGui.Button("測試連線");
+        if (running) ImGui.EndDisabled();
+        if (clicked && !running)
+        {
+            connectionTestRunning = true;
+            connectionTestResult = null;
+            var downloader = svc.Downloader;
+            _ = Task.Run(async () =>
+            {
+                try { connectionTestResult = await downloader.TestConnectionAsync().ConfigureAwait(false); }
+                catch (Exception e) { connectionTestResult = $"連線失敗：{e.Message}"; }
+                finally { connectionTestRunning = false; }
+            });
+        }
+        TcUi.InfoMarker("只向伺服器要一次基本資訊（GET /metadata），不登入、不下載。");
+        var status = svc.Downloader.Status;
+        var result = connectionTestRunning ? "測試中…" : connectionTestResult;
+        if (result != null)
+            TcUi.Status(result.StartsWith("連線成功", StringComparison.Ordinal) ? TcTone.Ok : TcTone.Unknown, result, true);
+        else if (status.State == EServerState.Unreachable && TcUi.Status(TcTone.Warning, "上次連線失敗", true))
+            TcUi.Tooltip($"{status.Reason}\n{status.RetryAfterUtc?.ToLocalTime():HH:mm} 前不自動重試；按「測試連線」會立刻重試。");
+
+        ImGui.Separator();
+        Toggle("在地面標出陷阱與寶藏位置", () => conf.ShowLocationMarkers, v => conf.ShowLocationMarkers = v);
+        TcUi.InfoMarker("淡色＝可能位置（社群資料或以前看過、這次還沒確認）；實色＝你自己親眼確認過的位置。\n銀／金寶箱與出口由「疊加層」分頁的設定負責。");
+
+        Toggle("陷阱", () => conf.LocTrapShow, v => conf.LocTrapShow = v);
+        ImGui.SameLine();
+        ColorPicker("##LocTrapColor", () => conf.LocTrapColor, v => conf.LocTrapColor = v);
+        ImGui.SameLine();
+        Toggle("填色##LocTrapFill", () => conf.LocTrapFill, v => conf.LocTrapFill = v);
+        ImGui.SameLine();
+        Toggle("用過魔陶器後依下列設定隱藏##LocTrapPom", () => conf.LocTrapOnlyVisibleAfterPomander, v => conf.LocTrapOnlyVisibleAfterPomander = v);
+
+        Toggle("受詛咒藏寶箱", () => conf.LocHoardShow, v => conf.LocHoardShow = v);
+        ImGui.SameLine();
+        ColorPicker("##LocHoardColor", () => conf.LocHoardColor, v => conf.LocHoardColor = v);
+        ImGui.SameLine();
+        Toggle("填色##LocHoardFill", () => conf.LocHoardFill, v => conf.LocHoardFill = v);
+        ImGui.SameLine();
+        Toggle("用過魔陶器後依下列設定隱藏##LocHoardPom", () => conf.LocHoardOnlyVisibleAfterPomander, v => conf.LocHoardOnlyVisibleAfterPomander = v);
+
+        ImGui.Indent();
+        Toggle("用了咒印解除就隱藏陷阱", () => conf.HideTrapsOnSafety, v => conf.HideTrapsOnSafety = v);
+        Toggle("用了全景就隱藏陷阱（改看實際現形的陷阱）", () => conf.HideTrapsOnSight, v => conf.HideTrapsOnSight = v);
+        Toggle("用了感知寶藏或本層已挖到就隱藏寶藏", () => conf.HideHoardOnIntuition, v => conf.HideHoardOnIntuition = v);
+        ImGui.Unindent();
+
+        Toggle("踩到陷阱後，本層隱藏該處的陷阱標記", () => conf.HideSteppedTraps, v => conf.HideSteppedTraps = v);
+        TcUi.InfoMarker($"陷阱一層只觸發一次；觸發點水平 {SteppedTrapState.Radius:F0} 米內的標記本層不再畫，換層恢復。");
+        Toggle("踩到陷阱時記錄位置（動作效果）", () => conf.RecordTriggeredTraps, v => conf.RecordTriggeredTraps = v);
+        TcUi.Status(TcTone.Unknown, svc.TrapHookStatus, true);
+        TcUi.InfoMarker("讀遊戲已解析的動作效果，認出踩到陷阱就記下位置（不改任何遊戲資料）。只在深層迷宮裡、PalacePal 不在線時掛上。");
+
+        var alpha = conf.UnconfirmedMarkerAlpha;
+        ImGui.SetNextItemWidth(TcUi.Px(150));
+        if (ImGui.SliderFloat("淡色標記的不透明度", ref alpha, 0.05f, 1f, "%.2f"))
+            conf.UnconfirmedMarkerAlpha = Math.Clamp(alpha, 0.05f, 1f);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+            Config.Save();
+
+        SliderInt("陷阱回報門檻", () => conf.CommunityTrapThreshold, v => conf.CommunityTrapThreshold = v, 0, CommunityThreshold.Max);
+        SliderInt("寶藏回報門檻", () => conf.CommunityHoardThreshold, v => conf.CommunityHoardThreshold = v, 0, CommunityThreshold.Max);
+        TcUi.InfoMarker("社群下載的點至少要有這麼多次回報才顯示（0＝全部顯示）；你看過或確認過的點不受影響。IPC 給別的插件的清單也套用同一個門檻。");
+
+        var territory = ClientState.TerritoryType;
+        var snap = svc.Database.GetSnapshot(territory);
+        TcUi.Status(TcTone.Unknown, $"本機位置庫 {svc.Database.LocalCount} 點、本次下載 {svc.Database.DownloadedCount} 點；目前區域：陷阱 {snap.Traps.Length}、寶藏 {snap.Hoards.Length}、我方確認 {svc.Confirmed.CountFor(territory)}");
     }
 
     private void DrawDebugTab()

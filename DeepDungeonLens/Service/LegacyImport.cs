@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
+using DeepDungeonLens.Locations;
 using DeepDungeonLens.Model;
 using DeepDungeonLens.util;
 
@@ -11,12 +12,18 @@ namespace DeepDungeonLens.Service;
 
 /// <summary>
 /// 從 NecroLens／MonsterDex 的設定檔匯入設定。只在使用者按鈕時執行、只讀不寫舊檔（FileShare.ReadWrite，舊插件開著也能讀）。
-/// NecroLens：同名同型別的屬性逐欄抄；MonsterDex：config.dat（v1～v4 二進位）裡與怪物資訊視窗相關的五項。
+/// NecroLens：同名同型別的屬性逐欄抄；MonsterDex：config.dat（v1～v4 二進位）裡與怪物資訊視窗相關的五項；
+/// PalacePal：模式、陷阱／寶藏顯示、Palantir 匿名帳號（DPAPI 解開後用新熵重加密）、DefaultConfig.json 的顯示細項，與我方確認庫合併。
 /// </summary>
 public static class LegacyImport
 {
     private const string NecroLensKey = "NecroLens";
     private const string MonsterDexKey = "DeepDungeonDex";
+    private const string PalacePalKey = "PalacePal";
+    private const string PalacePalExportKey = "PalacePalExport";
+
+    /// <summary>pp_sqlite_export.py 的輸出放在本插件設定資料夾的這個檔名。</summary>
+    public const string PalacePalExportFile = "pp-sqlite-export.json";
 
     // NecroLens 有、但本插件刻意不搬的欄位：Version 是本插件自己的格式版本，其餘三項是已拿掉的功能。
     private static readonly HashSet<string> SkipKeys = new(StringComparer.Ordinal)
@@ -117,12 +124,195 @@ public static class LegacyImport
         }
     }
 
+    public static void ImportPalacePal()
+    {
+        var dir = Path.Combine(ConfigDir, PalacePalKey);
+        var main = Path.Combine(dir, "palace-pal.config.json");
+        var extra = Path.Combine(dir, "DefaultConfig.json");
+        var confirmed = Path.Combine(dir, ConfirmedLocationStore.FileName);
+        try
+        {
+            if (!File.Exists(main) && !File.Exists(extra) && !File.Exists(confirmed))
+            {
+                Report("找不到 PalacePal 的設定檔，沒有匯入任何設定。");
+                return;
+            }
+
+            var parts = new List<string>();
+            if (File.Exists(main)) ImportPalacePalMain(main, parts);
+            if (File.Exists(extra)) ImportPalacePalExtra(extra, parts);
+            if (File.Exists(confirmed))
+            {
+                var (added, updated) = LocationsSvc.Confirmed.MergeFrom(ConfirmedLocationStore.ReadForImport(confirmed));
+                LocationsSvc.Confirmed.FlushIfDirty();
+                parts.Add($"我方確認庫新增 {added} 點、更新 {updated} 點");
+            }
+
+            LocationsSvc.OnModeChanged();
+            LocationsSvc.RebuildAllSnapshots();
+            Finish(PalacePalKey, "已從 PalacePal 匯入：" + string.Join("；", parts) + "。");
+        }
+        catch (Exception e)
+        {
+            PluginLog.Warning(e, "[DeepDungeonLens] 匯入 PalacePal 設定失敗");
+            Report($"匯入 PalacePal 設定失敗：{e.Message}");
+        }
+    }
+
+    private static void ImportPalacePalMain(string path, List<string> parts)
+    {
+        using var doc = JsonDocument.Parse(ReadShared(path));
+        var root = doc.RootElement;
+        int copied = 0;
+        if (root.TryGetProperty("Mode", out var mode) && mode.TryGetInt32(out var m) && m is 1 or 2 &&
+            !(root.TryGetProperty("FirstUse", out var first) && first.ValueKind == JsonValueKind.True))
+        {
+            Config.PalantirMode = m;
+            copied++;
+        }
+
+        if (root.TryGetProperty("DeepDungeons", out var dd))
+        {
+            if (dd.TryGetProperty("Traps", out var t))
+            {
+                copied += Set(t, "Show", v => Config.LocTrapShow = v);
+                copied += Set(t, "OnlyVisibleAfterPomander", v => Config.LocTrapOnlyVisibleAfterPomander = v);
+                copied += Set(t, "Fill", v => Config.LocTrapFill = v);
+            }
+
+            if (dd.TryGetProperty("HoardCoffers", out var h))
+            {
+                copied += Set(h, "Show", v => Config.LocHoardShow = v);
+                copied += Set(h, "OnlyVisibleAfterPomander", v => Config.LocHoardOnlyVisibleAfterPomander = v);
+                copied += Set(h, "Fill", v => Config.LocHoardFill = v);
+                if (h.TryGetProperty("Color", out var c) && c.TryGetUInt32(out var color))
+                {
+                    Config.LocHoardColor = color;
+                    copied++;
+                }
+            }
+        }
+
+        parts.Add($"設定 {copied} 項");
+        parts.Add(ImportPalantirAccount(root));
+    }
+
+    private static string ImportPalantirAccount(JsonElement root)
+    {
+        if (!root.TryGetProperty("Accounts", out var accounts) || accounts.ValueKind != JsonValueKind.Array)
+            return "沒有 Palantir 帳號";
+
+        foreach (var a in accounts.EnumerateArray())
+        {
+            if (!a.TryGetProperty("Server", out var server) || server.GetString() != PalantirDownloader.Url) continue;
+            try
+            {
+                int format = a.TryGetProperty("Format", out var f) && f.TryGetInt32(out var fv) ? fv : 0;
+                string id = a.TryGetProperty("Id", out var idEl) ? idEl.GetString() ?? "" : "";
+                Guid account;
+                if (format == 2)
+                {
+                    byte[]? entropy = a.TryGetProperty("Entropy", out var e) && e.ValueKind == JsonValueKind.String
+                                          ? e.GetBytesFromBase64()
+                                          : null;
+                    account = new Guid(Dpapi.Unprotect(Convert.FromBase64String(id), entropy));
+                }
+                else if (!Guid.TryParse(id, out account))
+                    return "Palantir 帳號格式不認得，下次下載會建立新的匿名帳號";
+
+                PalantirAccount.Write(Config, account);
+                return $"Palantir 匿名帳號 {PalantirAccount.Partial(account)}";
+            }
+            catch (Exception e)
+            {
+                PluginLog.Information($"[DeepDungeonLens] PalacePal 的 Palantir 帳號解不開（{e.Message}），略過。");
+                return "Palantir 帳號解不開，下次下載會建立新的匿名帳號";
+            }
+        }
+
+        return "沒有 Palantir 帳號";
+    }
+
+    private static void ImportPalacePalExtra(string path, List<string> parts)
+    {
+        using var doc = JsonDocument.Parse(ReadShared(path));
+        var r = doc.RootElement;
+        int copied = 0;
+        if (r.TryGetProperty("TrapColor", out var tc) && TryVector4(tc, out var color))
+        {
+            Config.LocTrapColor = color;
+            copied++;
+        }
+
+        copied += Set(r, "HideTrapsOnSafety", v => Config.HideTrapsOnSafety = v);
+        copied += Set(r, "HideTrapsOnSight", v => Config.HideTrapsOnSight = v);
+        copied += Set(r, "HideHoardOnIntuition", v => Config.HideHoardOnIntuition = v);
+        copied += Set(r, "HideSteppedTraps", v => Config.HideSteppedTraps = v);
+        copied += SetNumber(r, "UnconfirmedMarkerAlpha", v => Config.UnconfirmedMarkerAlpha = Math.Clamp((float)v, 0.05f, 1f));
+        copied += SetNumber(r, "CommunityTrapThreshold", v => Config.CommunityTrapThreshold = Math.Clamp((int)v, 0, CommunityThreshold.Max));
+        copied += SetNumber(r, "CommunityHoardThreshold", v => Config.CommunityHoardThreshold = Math.Clamp((int)v, 0, CommunityThreshold.Max));
+        parts.Add($"顯示細項 {copied} 項");
+    }
+
+    /// <summary>匯入 pp_sqlite_export.py 從 PalacePal 舊資料庫匯出的檔（只收看過或本機來源的點）。</summary>
+    public static void ImportPalacePalExport()
+    {
+        var path = Path.Combine(PluginInterface.GetPluginConfigDirectory(), PalacePalExportFile);
+        try
+        {
+            if (!File.Exists(path))
+            {
+                Report($"找不到 {PalacePalExportFile}：請先用 pp_sqlite_export.py 匯出，放進本插件的設定資料夾。");
+                return;
+            }
+
+            var (added, seen, skipped) = LocationsSvc.Database.Import(LocationDatabase.ReadForImport(path));
+            LocationsSvc.Database.FlushIfDirty();
+            LocationsSvc.RebuildAllSnapshots();
+            Finish(PalacePalExportKey, $"已匯入 PalacePal 舊資料庫：新增 {added} 點、標成看過 {seen} 點、略過 {skipped} 點（重複或沒看過的下載點）。");
+        }
+        catch (Exception e)
+        {
+            PluginLog.Warning(e, "[DeepDungeonLens] 匯入 PalacePal 舊資料庫失敗");
+            Report($"匯入 PalacePal 舊資料庫失敗：{e.Message}");
+        }
+    }
+
+    private static int Set(JsonElement obj, string name, Action<bool> set)
+    {
+        if (!obj.TryGetProperty(name, out var v) || v.ValueKind is not (JsonValueKind.True or JsonValueKind.False)) return 0;
+        set(v.GetBoolean());
+        return 1;
+    }
+
+    private static int SetNumber(JsonElement obj, string name, Action<double> set)
+    {
+        if (!obj.TryGetProperty(name, out var v) || v.ValueKind != JsonValueKind.Number || !double.IsFinite(v.GetDouble())) return 0;
+        set(v.GetDouble());
+        return 1;
+    }
+
+    /// <summary>EzConfig（Newtonsoft）寫的 Vector4 {"X","Y","Z","W"}（RGBA 0～1）轉 ImGui 的 ABGR uint。</summary>
+    private static bool TryVector4(JsonElement v, out uint color)
+    {
+        color = 0;
+        if (v.ValueKind != JsonValueKind.Object) return false;
+        float C(string n) => v.TryGetProperty(n, out var x) && x.ValueKind == JsonValueKind.Number
+                                 ? Math.Clamp(x.GetSingle(), 0f, 1f)
+                                 : float.NaN;
+        float r = C("X"), g = C("Y"), b = C("Z"), a = C("W");
+        if (float.IsNaN(r) || float.IsNaN(g) || float.IsNaN(b) || float.IsNaN(a)) return false;
+        static uint B(float f) => (uint)MathF.Round(f * 255f);
+        color = (B(a) << 24) | (B(b) << 16) | (B(g) << 8) | B(r);
+        return true;
+    }
+
     /// <summary>設定頁列上用：匯入過的來源與時間；沒匯入過回 null。</summary>
     public static string? MigratedSummary()
     {
         var m = Config.MigratedFrom;
         if (m.Count == 0) return null;
-        return "已匯入：" + string.Join("、", m.Select(kv => $"{(kv.Key == MonsterDexKey ? "MonsterDex" : kv.Key)}（{kv.Value.ToLocalTime():yyyy-MM-dd HH:mm}）"));
+        return "已匯入：" + string.Join("、", m.Select(kv => $"{(kv.Key == MonsterDexKey ? "MonsterDex" : kv.Key == PalacePalExportKey ? "PalacePal 舊資料庫" : kv.Key)}（{kv.Value.ToLocalTime():yyyy-MM-dd HH:mm}）"));
     }
 
     private static byte[] ReadShared(string path)

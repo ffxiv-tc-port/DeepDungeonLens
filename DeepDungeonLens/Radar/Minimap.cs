@@ -24,6 +24,9 @@ public enum HoardKind
 
 public readonly record struct HoardSpot(int Room, Vector2 CellOffset, HoardKind Kind);
 
+/// <summary>陷阱與寶藏位置庫的一點。Confirmed＝我方確認（實色），否則可能位置（淡色）。</summary>
+public readonly record struct LocationSpot(int Room, Vector2 CellOffset, bool Trap, bool Confirmed);
+
 public enum MobEngagement : byte
 {
     Idle,
@@ -82,6 +85,7 @@ public sealed class Minimap(RadarService Data, Configuration Config)
     private const uint ColorHoard = 0xFFF0E030u;
 
     private const float HoardMarkerRadius = 7f;
+    private const float LocationMarkerRadius = 3.5f;
 
     // 敵人數只畫字、不疊底色：通道石沒開＝淡紅（找剩怪最有用），開了＝灰。
     private const uint ColorEnemyCount = 0xFF6E6EFFu;
@@ -238,6 +242,7 @@ public sealed class Minimap(RadarService Data, Configuration Config)
                 var cellScreen = ImGui.GetCursorScreenPos();
 
                 DrawChests(i, cellScreen, px, chestCounts, located, tex);
+                DrawLocations(i, cellScreen, px);
                 var hoardTooltip = DrawHoards(i, cellScreen, px);
                 var enemies = DrawEnemyCount(i, cellScreen, px);
 
@@ -317,6 +322,7 @@ public sealed class Minimap(RadarService Data, Configuration Config)
                     DrawCairnIcon(dl, tex.Return, tex.ReturnActive, iconAt, 32f * view.Zoom);
 
                 DrawChests(i, cellScreen, view.Zoom, chestCounts, located, tex);
+                DrawLocations(i, cellScreen, view.Zoom);
                 var hoardTooltip = DrawHoards(i, cellScreen, view.Zoom);
                 var enemies = DrawEnemyCount(i, cellScreen, view.Zoom);
                 if (i == hoveredRoom)
@@ -641,6 +647,28 @@ public sealed class Minimap(RadarService Data, Configuration Config)
     {
         public IdScope(int id) => ImGui.PushID(id);
         public void Dispose() => ImGui.PopID();
+    }
+
+    // 位置庫的點：深色外框＋細圈，淡色＝可能位置、實色＝我方確認；顏色沿用地面標記的設定。
+    private void DrawLocations(int room, Vector2 cellScreen, float zoom)
+    {
+        var spots = Data.LocationSpots;
+        if (spots == null)
+            return;
+
+        var dl = ImGui.GetWindowDrawList();
+        var r = LocationMarkerRadius * View.Scale;
+        var faint = Math.Clamp(Config.UnconfirmedMarkerAlpha, 0.05f, 1f);
+        foreach (var s in spots)
+        {
+            if (s.Room != room)
+                continue;
+            var color = s.Trap ? Config.LocTrapColor : Config.LocHoardColor;
+            var alpha = (s.Confirmed ? 1f : faint) * MathF.Max((color >> 24) / 255f, 0.5f);
+            var center = SpotScreen(cellScreen, zoom, s.CellOffset);
+            dl.AddCircle(center, r, ScaleAlpha(ColorCountShadow, alpha), 12, 2.6f * View.Scale);
+            dl.AddCircle(center, r, ScaleAlpha(color | 0xFF000000u, alpha), 12, 1.3f * View.Scale);
+        }
     }
 
     private string? DrawHoards(int room, Vector2 cellScreen, float zoom)

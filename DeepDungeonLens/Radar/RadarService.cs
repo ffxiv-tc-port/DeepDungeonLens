@@ -61,6 +61,12 @@ public sealed unsafe class RadarService : IDisposable
 
     public readonly MinimapOverlay Overlay = new(TrailCapacity);
 
+    /// <summary>陷阱與寶藏位置庫（DD-06）放得上這一層房間的點；null＝不畫（座標閘門沒過、功能關或 PalacePal 在線）。</summary>
+    public List<LocationSpot>? LocationSpots { get; private set; }
+
+    private readonly List<LocationSpot> locationSpots = [];
+    private (object? Snap, int CoordsVersion, bool HideTraps, bool HideHoards, int Stepped) locationKey;
+
     private readonly List<ChestSpot> chestSpots = [];
     private readonly List<HoardSpot> hoardSpots = [];
     private readonly int[] roomEnemies = new int[RoomCoords.NumRooms];
@@ -156,9 +162,50 @@ public sealed unsafe class RadarService : IDisposable
         ChestSpots = coordsOk ? chestSpots : null;
         HoardSpots = coordsOk && Config.MinimapShowHoard ? hoardSpots : null;
         RoomEnemies = coordsOk && Config.MinimapShowRoomEnemies ? roomEnemies : null;
+        LocationSpots = coordsOk && Config.MinimapShowLocations ? BuildLocationSpots() : null;
         if (coordsOk && Config.MinimapExploredTrail)
             SyncTrail();
         Active = true;
+    }
+
+    /// <summary>位置庫的點只在快照、房間座標、隱藏判定或踩過的陷阱變了時重算；沒落在本層任何房間裡的點不畫。</summary>
+    private List<LocationSpot>? BuildLocationSpots()
+    {
+        var svc = LocationsSvc;
+        if (svc == null || !svc.TryGetMarkers(out var snap, out var hideTraps, out var hideHoards, out var stepped))
+        {
+            locationKey = default;
+            return null;
+        }
+
+        var key = ((object?)snap, Coords.Version, hideTraps, hideHoards, stepped);
+        if (key == locationKey)
+            return locationSpots;
+        locationKey = key;
+        locationSpots.Clear();
+        const float limit = Minimap.CellHalfPixels - 4f;
+        if (!hideTraps)
+        {
+            AddLocationSpots(svc, snap.FaintTraps, true, false, limit);
+            AddLocationSpots(svc, snap.SolidTraps, true, true, limit);
+        }
+        if (!hideHoards)
+        {
+            AddLocationSpots(svc, snap.FaintHoards, false, false, limit);
+            AddLocationSpots(svc, snap.SolidHoards, false, true, limit);
+        }
+        return locationSpots;
+    }
+
+    private void AddLocationSpots(Locations.LocationService svc, Vector3[] points, bool trap, bool confirmed, float limit)
+    {
+        foreach (var p in points)
+        {
+            if (trap && svc.IsSteppedHidden(p))
+                continue;
+            if (Coords.TryPlace(new Vector2(p.X, p.Z), limit, out var room, out var off, out var clamped) && !clamped)
+                locationSpots.Add(new LocationSpot(room, off, trap, confirmed));
+        }
     }
 
     private void ScanObjects(InstanceContentDeepDungeon* dd, ulong playerObjectId, bool coordsOk)
