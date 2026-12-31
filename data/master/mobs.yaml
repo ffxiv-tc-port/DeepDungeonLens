@@ -152,6 +152,8 @@
   weakness: [Stun, Slow]
   md_aggro: Proximity
   md_src: ["DD/PotD/1-50.yml"]
+  priority:
+    - {floors: [6, 9], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 4982:
   name_en: "palace yarzon"
@@ -361,6 +363,8 @@
   weakness: [Stun]
   md_aggro: Proximity
   md_src: ["DD/PotD/1-50.yml"]
+  priority:
+    - {floors: [11, 13], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 4997:
   name_en: "palace cobra"
@@ -486,6 +490,8 @@
   weakness: [Stun, Sleep, Heavy, Bind]
   md_aggro: Sight
   md_src: ["DD/PotD/1-50.yml"]
+  priority:
+    - {floors: [25, 28], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5006:
   name_en: "palace centaur"
@@ -653,6 +659,8 @@
   weakness: [Stun]
   md_aggro: Sight
   md_src: ["DD/PotD/1-50.yml"]
+  priority:
+    - {floors: [34, 38], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5018:
   name_en: "nightmare dahak"
@@ -681,6 +689,8 @@
   weakness: [Stun, Bind]
   md_aggro: Proximity
   md_src: ["DD/PotD/1-50.yml"]
+  priority:
+    - {floors: [36, 39], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5020:
   name_en: "nightmare troubadour"
@@ -695,6 +705,8 @@
   weakness: [Stun, Sleep]
   md_aggro: Proximity
   md_src: ["DD/PotD/1-50.yml"]
+  priority:
+    - {floors: [36, 39], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5021:
   name_en: "nightmare haagenti"
@@ -778,6 +790,10 @@
   weakness: [Stun]
   md_aggro: Sight
   md_src: ["DD/PotD/1-50.yml"]
+  priority:
+    - {floors: [41, 49], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [41, 50], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 5027:
   name_en: "nightmare demon"
@@ -1303,6 +1319,8 @@
   weakness: [Stun, Sleep, Heavy, Bind]
   md_aggro: Sight
   md_src: ["DD/PotD/51-100.yml"]
+  priority:
+    - {floors: [53, 56], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5302:
   name_en: "palace Anubys"
@@ -1331,6 +1349,8 @@
   weakness: [Stun, Heavy, Bind]
   md_aggro: Sight
   md_src: ["DD/PotD/51-100.yml"]
+  priority:
+    - {floors: [57, 59], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5304:
   name_en: "palace taurus"
@@ -1359,6 +1379,8 @@
   weakness: [Stun, Slow]
   md_aggro: Proximity
   md_src: ["DD/PotD/51-100.yml"]
+  priority:
+    - {floors: [57, 59], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5306:
   name_en: "palace vodoriga"
@@ -1706,6 +1728,10 @@
   weakness: [Stun, Slow]
   md_aggro: Sight
   md_src: ["DD/PotD/51-100.yml"]
+  priority:
+    - {floors: [71, 80], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [71, 80], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 5332:
   name_en: "palace wolf"
@@ -1761,6 +1787,8 @@
   weakness: [Stun, Slow, Heavy, Bind]
   md_aggro: Sound
   md_src: ["DD/PotD/51-100.yml"]
+  priority:
+    - {floors: [81, 85], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5336:
   name_en: "palace vinegaroon"
@@ -1803,6 +1831,8 @@
   weakness: [Stun, Slow, Heavy, Bind]
   md_aggro: Sound
   md_src: ["DD/PotD/51-100.yml"]
+  avoid_pull:
+    - {floors: [81, 90], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 5339:
   name_en: "palace claw"
@@ -1887,6 +1917,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/PotD/51-100.yml"]
+  priority:
+    - {floors: [81, 99], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5345:
   name_en: "the Godmother"
@@ -2194,6 +2226,8 @@
   weakness: [Stun, Slow]
   md_aggro: Proximity
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [106, 109], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5367:
   name_en: "deep palace yarzon"
@@ -2319,6 +2353,10 @@
   weakness: [Stun]
   md_aggro: Sound
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [111, 116], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [111, 115], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 5376:
   name_en: "deep palace nanka"
@@ -2403,6 +2441,8 @@
   weakness: [Stun, Slow]
   md_aggro: Proximity
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [111, 115], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5382:
   name_en: "deep palace cobra"
@@ -2528,6 +2568,8 @@
   weakness: [Stun, Sleep, Heavy, Bind]
   md_aggro: Sight
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [121, 125], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5391:
   name_en: "deep palace centaur"
@@ -2653,6 +2695,8 @@
   weakness: [Stun]
   md_aggro: Sound
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [131, 135], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5400:
   name_en: "deep palace ogre"
@@ -2695,6 +2739,8 @@
   weakness: [Stun]
   md_aggro: Sight
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [131, 139], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5403:
   name_en: "deep palace dahak"
@@ -2723,6 +2769,8 @@
   weakness: [Stun, Heavy]
   md_aggro: Proximity
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [136, 139], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5405:
   name_en: "deep palace troubador"
@@ -2737,6 +2785,8 @@
   weakness: [Stun, Sleep]
   md_aggro: Proximity
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [136, 139], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5406:
   name_en: "deep palace taurus"
@@ -2835,6 +2885,10 @@
   weakness: [Stun]
   md_aggro: Sight
   md_src: ["DD/PotD/101-150.yml"]
+  priority:
+    - {floors: [141, 145], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [141, 145], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 5413:
   name_en: "deep palace demon"
@@ -3089,6 +3143,8 @@
   weakness: [Stun, Sleep, Heavy, Bind]
   md_aggro: Sight
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [155, 159], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5432:
   name_en: "deep palace shabti"
@@ -3117,6 +3173,8 @@
   weakness: [Stun, Heavy, Bind]
   md_aggro: Sight
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [156, 159], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5434:
   name_en: "deep palace arch demon"
@@ -3131,6 +3189,8 @@
   weakness: [Stun, Slow]
   md_aggro: Proximity
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [157, 159], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5435:
   name_en: "deep palace abaia"
@@ -3173,6 +3233,8 @@
   weakness: [Stun, Slow, Heavy, Bind]
   md_aggro: Proximity
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [153, 156], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5438:
   name_en: Todesritter
@@ -3479,6 +3541,10 @@
   weakness: [Stun, Slow]
   md_aggro: Sight
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [176, 185], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [176, 199], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 5460:
   name_en: "deep palace wolf"
@@ -3534,6 +3600,8 @@
   weakness: [Stun, Slow, Heavy, Bind]
   md_aggro: Sound
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [181, 185], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5464:
   name_en: "flood dragon"
@@ -3548,6 +3616,8 @@
   weakness: [Slow, Heavy, Bind]
   md_aggro: Sight
   md_src: ["DD/PotD/151-200.yml"]
+  avoid_pull:
+    - {floors: [181, 190], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 5465:
   name_en: "deep palace worm"
@@ -3618,6 +3688,10 @@
   weakness: [Stun, Slow, Heavy, Bind]
   md_aggro: Sight
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [181, 199], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [181, 199], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 5470:
   name_en: "deep palace garm"
@@ -3632,6 +3706,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [181, 199], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5471:
   name_en: "the Godfather"
@@ -3659,6 +3735,8 @@
   weakness: [Stun, Slow, Heavy, Bind]
   md_aggro: Sound
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [191, 194], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5473:
   name_en: "deep palace fachan"
@@ -3673,6 +3751,8 @@
   weakness: [Stun]
   md_aggro: Sight
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [194, 197], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5474:
   name_en: "deep palace bicephalus"
@@ -3729,6 +3809,8 @@
   weakness: [Stun]
   md_aggro: Proximity
   md_src: ["DD/PotD/1-50.yml"]
+  priority:
+    - {floors: [1, 3], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 5480:
   name_en: "deep palace sprite"
@@ -3743,6 +3825,8 @@
   weakness: [Stun, Sleep, Heavy, Bind]
   md_aggro: Proximity
   md_src: ["DD/PotD/151-200.yml"]
+  priority:
+    - {floors: [181, 185], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7262:
   name_en: "heavenly naked yumemi"
@@ -3953,6 +4037,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Proximity
   md_src: ["DD/HoH/1-50.yml"]
+  priority:
+    - {floors: [11, 13], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7277:
   name_en: "heavenly shiomushi"
@@ -4009,6 +4095,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Proximity
   md_src: ["DD/HoH/1-50.yml"]
+  priority:
+    - {floors: [15, 17], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7281:
   name_en: "heavenly otokage"
@@ -4121,6 +4209,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Proximity
   md_src: ["DD/HoH/1-50.yml"]
+  priority:
+    - {floors: [21, 22], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7289:
   name_en: "heavenly halgai"
@@ -4149,6 +4239,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Proximity
   md_src: ["DD/HoH/1-50.yml"]
+  priority:
+    - {floors: [21, 25], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7291:
   name_en: "heavenly sai taisui"
@@ -4163,6 +4255,8 @@
   weakness: [Stun, Heavy, Sleep, Bind, Slow]
   md_aggro: Sight
   md_src: ["DD/HoH/1-50.yml"]
+  priority:
+    - {floors: [22, 25], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7292:
   name_en: "heavenly hatamoto"
@@ -4471,6 +4565,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Sight
   md_src: ["DD/HoH/1-50.yml"]
+  priority:
+    - {floors: [36, 39], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7314:
   name_en: "heavenly saikoro"
@@ -4499,6 +4595,8 @@
   weakness: [Stun, Heavy]
   md_aggro: Proximity
   md_src: ["DD/HoH/1-50.yml"]
+  priority:
+    - {floors: [41, 43], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7316:
   name_en: "heavenly dhara"
@@ -4597,6 +4695,8 @@
   weakness: [Stun, Slow]
   md_aggro: Sight
   md_src: ["DD/HoH/1-50.yml"]
+  priority:
+    - {floors: [47, 49], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7323:
   name_en: "heavenly iseki"
@@ -4709,6 +4809,8 @@
   weakness: [Stun, Heavy, Slow, Bind]
   md_aggro: Sight
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [52, 55], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7331:
   name_en: "heavenly tesso"
@@ -4737,6 +4839,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Proximity
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [54, 56], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7333:
   name_en: "heavenly karakuri"
@@ -4793,6 +4897,8 @@
   weakness: [Slow]
   md_aggro: Sight
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [57, 59], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7337:
   name_en: "heavenly naga"
@@ -4905,6 +5011,8 @@
   weakness: [Stun, Heavy, Slow, Bind, Sleep]
   md_aggro: Sound
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [64, 67], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7345:
   name_en: "heavenly kosodegai"
@@ -5101,6 +5209,8 @@
   weakness: [Stun, Heavy, Slow, Bind, Sleep]
   md_aggro: Sight
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [75, 78], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7359:
   name_en: "heavenly jujishi"
@@ -5381,6 +5491,8 @@
   weakness: [Slow, Stun, Bind, Heavy]
   md_aggro: Sight
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [91, 94], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7379:
   name_en: "heavenly nuppeppo"
@@ -5395,6 +5507,8 @@
   weakness: [Slow, Stun, Bind, Heavy]
   md_aggro: Sight
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [91, 94], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7380:
   name_en: "heavenly nuppeppo"
@@ -5409,6 +5523,8 @@
   weakness: [Stun, Slow, Bind, Heavy]
   md_aggro: Sight
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [91, 94], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7381:
   name_en: "heavenly mifune"
@@ -5507,6 +5623,8 @@
   weakness: [Stun, Slow, BindUnknown, HeavyUnknown]
   md_aggro: Sight
   md_src: ["DD/HoH/51-100.yml"]
+  priority:
+    - {floors: [96, 99], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 7388:
   name_en: "heavenly Gozu"
@@ -5750,6 +5868,8 @@
   weakness: [BindUnknown, HeavyUnknown, SlowUnknown]
   md_aggro: Sight
   md_src: ["DD/HoH/51-100.yml"]
+  avoid_pull:
+    - {floors: [91, 99], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 7610:
   name_en: "korrigan"
@@ -5881,6 +6001,8 @@
   weakness: [Stun, Heavy, Slow, Sleep]
   md_aggro: Sight
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [1, 2], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12113:
   name_en: "Orthos demon"
@@ -5909,6 +6031,8 @@
   weakness: [Slow, Sleep]
   md_aggro: Sight
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [7, 9], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12115:
   name_en: "Orthos vassago"
@@ -5937,6 +6061,8 @@
   weakness: [Stun, Heavy, Slow, Sleep]
   md_aggro: Sound
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [1, 9], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12117:
   name_en: "orthoiron claw"
@@ -5965,6 +6091,8 @@
   weakness: [Stun, Heavy, Slow, Sleep]
   md_aggro: Proximity
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [6, 7], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12119:
   name_en: Orthohunter
@@ -5993,6 +6121,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [16, 17], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12121:
   name_en: "Orthos microsystem"
@@ -6007,6 +6137,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [13, 15], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12122:
   name_en: Orthosoldier
@@ -6161,6 +6293,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [21, 22], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12133:
   name_en: "orthoknight"
@@ -6189,6 +6323,8 @@
   weakness: [Stun, Heavy, Slow, Bind]
   md_aggro: Sight
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [24, 25], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12135:
   name_en: "orthogiant"
@@ -6357,6 +6493,8 @@
   weakness: [Stun, Heavy, Slow, Bind]
   md_aggro: Sound
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [32, 35], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12147:
   name_en: "orthopredator"
@@ -6497,6 +6635,8 @@
   weakness: [Stun, Heavy, Slow, Bind, Sleep]
   md_aggro: Sound
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [36, 39], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12157:
   name_en: "Orthos lamia"
@@ -6567,6 +6707,8 @@
   weakness: [Stun, Heavy, Slow, Sleep]
   md_aggro: Proximity
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [47, 49], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12162:
   name_en: "Orthos kelpie"
@@ -6679,6 +6821,8 @@
   weakness: [Stun, Heavy, Slow, Bind, Sleep]
   md_aggro: Sight
   md_src: ["DD/EO/1-50.yml"]
+  priority:
+    - {floors: [43, 46], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12170:
   name_en: "Orthos mudman"
@@ -6832,6 +6976,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [51, 59], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12181:
   name_en: "Orthos bombfish"
@@ -7034,6 +7180,8 @@
   threat: Caution
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [61, 69], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12196:
   name_en: "Haokah perfected"
@@ -7089,6 +7237,8 @@
   weakness: [Stun, Heavy, Slow, Bind, Sleep]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [71, 75], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12200:
   name_en: "Orthos coeurl"
@@ -7173,6 +7323,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [71, 79], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12206:
   name_en: "Bird of orthos"
@@ -7243,6 +7395,8 @@
   weakness: [Stun, Heavy, Slow, Bind, Sleep]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [81, 89], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12211:
   name_en: "Orthos spartoi"
@@ -7257,6 +7411,8 @@
   weakness: [Heavy, Slow]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [85, 89], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12212:
   name_en: "Orthos hecteyes"
@@ -7271,6 +7427,10 @@
   weakness: [Slow]
   md_aggro: Sound
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [81, 89], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [81, 89], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 12213:
   name_en: "Orthos pudding"
@@ -7327,6 +7487,8 @@
   weakness: [Stun, Heavy, Slow, Sleep]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [85, 89], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12217:
   name_en: "Orthoiron Corse"
@@ -7341,6 +7503,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [81, 89], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12218:
   name_en: "Orthos catoblepas"
@@ -7355,6 +7519,10 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [81, 89], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [81, 89], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 12219:
   name_en: "Orthos pegasus"
@@ -7383,6 +7551,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [81, 89], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12221:
   name_en: "Orthos specter"
@@ -7411,6 +7581,8 @@
   weakness: [Heavy, Slow, Bind]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [84, 89], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12223:
   name_en: Orthodrone
@@ -7425,6 +7597,8 @@
   weakness: [HeavyUnknown, SlowUnknown, BindUnknown]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [91, 98], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12224:
   name_en: "Orthosystem y"
@@ -7439,6 +7613,8 @@
   weakness: [Heavy, Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [91, 95], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12225:
   name_en: "Orthos Mithridates"
@@ -7453,6 +7629,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [95, 98], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12226:
   name_en: Orthonaught
@@ -7467,6 +7645,8 @@
   weakness: [Stun, Heavy, Slow, Bind]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [96, 98], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12227:
   name_en: "Orthos Fitter"
@@ -7481,6 +7661,8 @@
   weakness: [Slow]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [95, 98], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12228:
   name_en: "Orthos Sphinx"
@@ -7509,6 +7691,8 @@
   weakness: [Stun, Heavy, Slow, Bind]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [91, 93], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12230:
   name_en: "Orthos Zaghnal"
@@ -7523,6 +7707,8 @@
   weakness: [Slow]
   md_aggro: Sight
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [93, 95], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12231:
   name_en: "Orthos Mining Drone"
@@ -7551,6 +7737,8 @@
   weakness: [Stun, Heavy, Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [93, 95], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12233:
   name_en: "Servomechanical Orthochimera"
@@ -7593,6 +7781,8 @@
   weakness: [Slow]
   md_aggro: Proximity
   md_src: ["DD/EO/51-100.yml"]
+  priority:
+    - {floors: [95, 98], kind: Ranged, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
 
 12240:
   name_en: Gancanagh
@@ -7724,6 +7914,10 @@
   weakness: [StunUnknown, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
   md_aggro: Sight
   md_src: ["DD/Special.yml"]
+  priority:
+    - {floors: [1, 99], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [1, 99], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 12323:
   name_en: "Meracydian Clone"
@@ -7737,6 +7931,10 @@
   weakness: [StunUnknown, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
   md_aggro: Sight
   md_src: ["DD/Special.yml"]
+  priority:
+    - {floors: [1, 99], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [1, 99], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 12324:
   name_en: "Demi-Cochma"
@@ -7750,6 +7948,10 @@
   weakness: [StunUnknown, HeavyUnknown, SlowUnknown, BindUnknown, SleepUnknown]
   md_aggro: Sight
   md_src: ["DD/Special.yml"]
+  priority:
+    - {floors: [1, 99], kind: Lethal, src: "DDH 1.0.4.6 PriorityAggroTargeting"}
+  avoid_pull:
+    - {floors: [1, 99], src: "DDH 1.0.4.6 MobPullPolicy"}
 
 13863:
   name_en: "Forgiven Treachery"
