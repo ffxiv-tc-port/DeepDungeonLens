@@ -20,6 +20,9 @@ public sealed class LegacyGate : IDisposable
     /// <summary>PalacePal 在線狀態翻轉時在框架執行緒觸發（參數＝現在是否在線）。</summary>
     public static event Action<bool>? PalacePalChanged;
 
+    /// <summary>每次檢查完（約 5 秒一次與換區）在框架執行緒觸發。</summary>
+    public static event Action? Polled;
+
     private long lastPollMs = long.MinValue / 2;
     private bool pollNow = true;
 
@@ -35,6 +38,7 @@ public sealed class LegacyGate : IDisposable
         ClientState.TerritoryChanged -= OnTerritoryChanged;
         NecroLensLoaded = DeepDungeonDexLoaded = PalacePalLoaded = false;
         PalacePalChanged = null;
+        Polled = null;
     }
 
     private void OnTerritoryChanged(ushort _) => pollNow = true;
@@ -67,6 +71,7 @@ public sealed class LegacyGate : IDisposable
 
             NecroLensLoaded = Flip(NecroLensLoaded, nl, "NecroLens", "疊加層、自動開箱與自動開主視窗");
             DeepDungeonDexLoaded = Flip(DeepDungeonDexLoaded, md, "MonsterDex", "怪物資訊視窗與樓層指南");
+            Polled?.Invoke();
         }
         catch (Exception e)
         {

@@ -230,11 +230,13 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
             LegacyImport.ImportMonsterDex();
         if (ImGui.Button("匯入 PalacePal 設定與確認庫"))
             LegacyImport.ImportPalacePal();
-        TcUi.InfoMarker("PalacePal：模式、陷阱與寶藏標記的顯示設定、Palantir 匿名帳號，並把它的我方確認庫合併進來。只讀、不改 PalacePal 的檔案。");
+        TcUi.InfoMarker("PalacePal：模式、陷阱與寶藏標記的顯示設定、Palantir 匿名帳號，並把它的我方確認庫（親眼確認過的陷阱與寶藏點）合併進來。只讀、不改 PalacePal 的檔案，PalacePal 移除後也能匯入。\n" +
+                        "再按一次：上面那些設定會再被 PalacePal 的值蓋過；點只補上缺的，不會重複。");
         if (ImGui.Button("匯入 PalacePal 舊資料庫匯出檔"))
             LegacyImport.ImportPalacePalExport();
-        TcUi.InfoMarker($"PalacePal 的 sqlite 資料庫要先用工具 pp_sqlite_export.py 匯出成 {LegacyImport.PalacePalExportFile}，放進本插件的設定資料夾再按。\n" +
-                        "只收你看過或自己記錄的點；沒看過的下載點進深宮時會重新下載，不必匯入。");
+        TcUi.InfoMarker($"多數人不必按這顆：親眼確認過的點由上面的按鈕匯入，沒看過的下載點在線上模式進深宮時會重新下載。\n" +
+                        $"只有想把 PalacePal 舊資料庫（palace-pal.data.sqlite3）裡看過、但沒確認的點也搬過來才需要。本插件讀不了 sqlite，要先在電腦上用 Python 工具 pp_sqlite_export.py 轉成 {LegacyImport.PalacePalExportFile}，放進 pluginConfigs 裡的 DeepDungeonLens 資料夾再按。\n" +
+                        "再按一次不會重複加點。");
         var done = LegacyImport.MigratedSummary();
         if (done != null)
             TcUi.Status(TcTone.Unknown, done);

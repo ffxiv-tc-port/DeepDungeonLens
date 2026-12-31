@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using DeepDungeonLens.Locations;
 using DeepDungeonLens.Model;
@@ -14,6 +15,7 @@ namespace DeepDungeonLens.Service;
 /// 從 NecroLens／MonsterDex 的設定檔匯入設定。只在使用者按鈕時執行、只讀不寫舊檔（FileShare.ReadWrite，舊插件開著也能讀）。
 /// NecroLens：同名同型別的屬性逐欄抄；MonsterDex：config.dat（v1～v4 二進位）裡與怪物資訊視窗相關的五項；
 /// PalacePal：模式、陷阱／寶藏顯示、Palantir 匿名帳號（DPAPI 解開後用新熵重加密）、DefaultConfig.json 的顯示細項，與我方確認庫合併。
+/// 重按：設定項目再抄一次（蓋過之後在這裡改的值）；位置點只補缺的、不會重複；已有的 Palantir 帳號不換。
 /// </summary>
 public static class LegacyImport
 {
@@ -42,7 +44,7 @@ public static class LegacyImport
                 return;
             }
 
-            using var doc = JsonDocument.Parse(ReadShared(path));
+            using var doc = ParseJson(path);
             var props = typeof(Configuration).GetProperties(BindingFlags.Public | BindingFlags.Instance)
                                              .Where(p => p.CanWrite).ToDictionary(p => p.Name, StringComparer.Ordinal);
             int copied = 0;
@@ -139,18 +141,33 @@ public static class LegacyImport
             }
 
             var parts = new List<string>();
-            if (File.Exists(main)) ImportPalacePalMain(main, parts);
-            if (File.Exists(extra)) ImportPalacePalExtra(extra, parts);
-            if (File.Exists(confirmed))
+            int ok = 0, failed = 0;
+            // 三個來源互不相依：一個讀不懂只記在結果裡，其餘照樣匯入。
+            void Part(string file, string name, Action<string, List<string>> import)
             {
-                var (added, updated) = LocationsSvc.Confirmed.MergeFrom(ConfirmedLocationStore.ReadForImport(confirmed));
-                LocationsSvc.Confirmed.FlushIfDirty();
-                parts.Add($"我方確認庫新增 {added} 點、更新 {updated} 點");
+                if (!File.Exists(file)) return;
+                try
+                {
+                    import(file, parts);
+                    ok++;
+                }
+                catch (Exception e)
+                {
+                    failed++;
+                    PluginLog.Warning(e, $"[DeepDungeonLens] 匯入 PalacePal 的{name}失敗");
+                    parts.Add($"{name}匯入失敗（{e.Message}）");
+                }
             }
+
+            Part(main, "主設定", ImportPalacePalMain);
+            Part(extra, "顯示細項", ImportPalacePalExtra);
+            Part(confirmed, "我方確認庫", ImportPalacePalConfirmed);
 
             LocationsSvc.OnModeChanged();
             LocationsSvc.RebuildAllSnapshots();
-            Finish(PalacePalKey, "已從 PalacePal 匯入：" + string.Join("；", parts) + "。");
+            var summary = string.Join("；", parts) + "。";
+            if (ok == 0) Report("匯入 PalacePal 失敗：" + summary);
+            else Finish(PalacePalKey, (failed > 0 ? "已從 PalacePal 匯入一部分：" : "已從 PalacePal 匯入：") + summary);
         }
         catch (Exception e)
         {
@@ -159,9 +176,16 @@ public static class LegacyImport
         }
     }
 
+    private static void ImportPalacePalConfirmed(string path, List<string> parts)
+    {
+        var (added, updated) = LocationsSvc.Confirmed.MergeFrom(ConfirmedLocationStore.ReadForImport(path));
+        LocationsSvc.Confirmed.FlushIfDirty();
+        parts.Add($"我方確認庫新增 {added} 點、更新 {updated} 點");
+    }
+
     private static void ImportPalacePalMain(string path, List<string> parts)
     {
-        using var doc = JsonDocument.Parse(ReadShared(path));
+        using var doc = ParseJson(path);
         var root = doc.RootElement;
         int copied = 0;
         if (root.TryGetProperty("Mode", out var mode) && mode.TryGetInt32(out var m) && m is 1 or 2 &&
@@ -202,6 +226,9 @@ public static class LegacyImport
         if (!root.TryGetProperty("Accounts", out var accounts) || accounts.ValueKind != JsonValueKind.Array)
             return "沒有 Palantir 帳號";
 
+        if (Config.MigratedFrom.ContainsKey(PalacePalKey) && PalantirAccount.Read(Config) is { } current)
+            return $"Palantir 匿名帳號維持現有的 {PalantirAccount.Partial(current)}";
+
         foreach (var a in accounts.EnumerateArray())
         {
             if (!a.TryGetProperty("Server", out var server) || server.GetString() != PalantirDownloader.Url) continue;
@@ -235,7 +262,7 @@ public static class LegacyImport
 
     private static void ImportPalacePalExtra(string path, List<string> parts)
     {
-        using var doc = JsonDocument.Parse(ReadShared(path));
+        using var doc = ParseJson(path);
         var r = doc.RootElement;
         int copied = 0;
         if (r.TryGetProperty("TrapColor", out var tc) && TryVector4(tc, out var color))
@@ -262,7 +289,7 @@ public static class LegacyImport
         {
             if (!File.Exists(path))
             {
-                Report($"找不到 {PalacePalExportFile}：請先用 pp_sqlite_export.py 匯出，放進本插件的設定資料夾。");
+                Report($"找不到 {PalacePalExportFile}：這一步可以略過；要匯入舊資料庫，請先在電腦上用 pp_sqlite_export.py 把 palace-pal.data.sqlite3 轉成這個檔，放進 pluginConfigs 裡的 DeepDungeonLens 資料夾再按。");
                 return;
             }
 
@@ -313,6 +340,17 @@ public static class LegacyImport
         var m = Config.MigratedFrom;
         if (m.Count == 0) return null;
         return "已匯入：" + string.Join("、", m.Select(kv => $"{(kv.Key == MonsterDexKey ? "MonsterDex" : kv.Key == PalacePalExportKey ? "PalacePal 舊資料庫" : kv.Key)}（{kv.Value.ToLocalTime():yyyy-MM-dd HH:mm}）"));
+    }
+
+    /// <summary>
+    /// 舊插件寫的 JSON 可能帶 UTF-8 BOM，JsonDocument 不收，在這裡去掉。
+    /// 不可移進 <see cref="ReadShared"/>：MonsterDex 的二進位設定也用它讀。
+    /// </summary>
+    private static JsonDocument ParseJson(string path)
+    {
+        ReadOnlyMemory<byte> data = ReadShared(path);
+        var bom = Encoding.UTF8.Preamble;
+        return JsonDocument.Parse(data.Span.StartsWith(bom) ? data[bom.Length..] : data);
     }
 
     private static byte[] ReadShared(string path)
