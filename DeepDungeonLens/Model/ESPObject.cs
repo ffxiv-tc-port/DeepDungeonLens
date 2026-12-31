@@ -194,7 +194,7 @@ public class ESPObject
         return live.EntityId == EntityId && live.BaseId == BaseId && live.ObjectKind == objectKind ? live : null;
     }
 
-    private static unsafe bool ReadInCombat(IGameObject gameObject)
+    internal static unsafe bool ReadInCombat(IGameObject gameObject)
     {
         try
         {

@@ -3,6 +3,7 @@ using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using ECommons;
 using DeepDungeonLens.Model;
+using DeepDungeonLens.Radar;
 using DeepDungeonLens.Service;
 using DeepDungeonLens.Windows;
 
@@ -19,6 +20,8 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
     private readonly MainWindow mainWindow;
     private readonly MobInfoWindow mobInfoWindow;
     private readonly FloorGuideWindow floorGuideWindow;
+    private readonly RadarService radarService;
+    private readonly RadarWindow radarWindow;
     private readonly LegacyGate legacyGate;
     private readonly PluginCommands pluginCommands;
     private readonly IpcProvider ipcProvider;
@@ -38,11 +41,14 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         mainWindow = new MainWindow();
         mobInfoWindow = new MobInfoWindow();
         floorGuideWindow = new FloorGuideWindow();
+        radarService = new RadarService();
+        radarWindow = new RadarWindow(radarService);
 
         WindowSystem.AddWindow(mainWindow);
         WindowSystem.AddWindow(configWindow);
         WindowSystem.AddWindow(mobInfoWindow);
         WindowSystem.AddWindow(floorGuideWindow);
+        WindowSystem.AddWindow(radarWindow);
 
         MobService = new MobInfoService();
 
@@ -60,6 +66,7 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         deepDungeonService.Start();
         mobInfoWindow.Start();
         floorGuideWindow.Start();
+        radarService.Start();
         PluginInterface.UiBuilder.Draw += DrawUI;
         PluginInterface.UiBuilder.OpenConfigUi += ShowConfigWindow;
         PluginInterface.UiBuilder.OpenMainUi += ShowMainWindow;
@@ -78,6 +85,7 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         PluginInterface.UiBuilder.OpenMainUi -= ShowMainWindow;
 
         pluginCommands?.Dispose();
+        radarService?.Dispose();
         floorGuideWindow?.Dispose();
         mobInfoWindow?.Dispose();
         configWindow?.Dispose();

@@ -59,6 +59,12 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
                 ImGui.EndTabItem();
             }
 
+            if (ImGui.BeginTabItem("地圖"))
+            {
+                DrawRadarTab();
+                ImGui.EndTabItem();
+            }
+
             if (ImGui.BeginTabItem(Strings.ConfigWindow_Tab_Extras))
             {
                 DrawDebugTab();
@@ -124,6 +130,72 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
             conf.MobInfoOpacity = Math.Clamp(opacity, 0f, 1f);
         if (ImGui.IsItemDeactivatedAfterEdit())
             Config.Save();
+    }
+
+    private void DrawRadarTab()
+    {
+        var enableRadar = conf.EnableRadar;
+        if (ImGui.Checkbox("啟用深宮地圖", ref enableRadar))
+        {
+            conf.EnableRadar = enableRadar;
+            Config.Save();
+        }
+        TcUi.InfoMarker("另開一個視窗畫這一層的房間格地圖：寶箱、埋藏的寶藏、敵人位置與走過的路（改寫自 BossmodReborn 深層迷宮自動化的小地圖）。\n\nBossmodReborn 的深層迷宮自動化預設也會畫同一張小地圖，兩邊都開會重複顯示；要用這裡的，可以在 BossmodReborn 那邊關掉「啟用小地圖」。");
+        var minimapPlayerPosition = conf.MinimapPlayerPosition;
+        if (ImGui.Checkbox("在小地圖上顯示自己的確切位置", ref minimapPlayerPosition))
+        {
+            conf.MinimapPlayerPosition = minimapPlayerPosition;
+            Config.Save();
+        }
+        TcUi.InfoMarker("把自己的箭頭畫在房間裡實際站的位置、朝向面對的方向，而不是固定在房間格子正中央。與寶箱標記用同一套定位。\n\n需要這一層的內建房間座標對得上；對不上時箭頭會回到所在房間的正中央。");
+        var markerScale = conf.MinimapPlayerMarkerScale;
+        ImGui.SetNextItemWidth(TcUi.Px(150));
+        if (ImGui.SliderFloat("玩家標記大小", ref markerScale, 0.4f, 1.5f, "%.2f"))
+            conf.MinimapPlayerMarkerScale = Math.Clamp(markerScale, 0.4f, 1.5f);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+            Config.Save();
+        TcUi.InfoMarker("小地圖上標示自己位置的箭頭大小，以原始大小為 1。箭頭原始寬度是 64 像素、格子只有 88 像素，會蓋住自己所在的那一間；覺得它擋到寶箱圖示就調小。");
+        var minimapShowMobs = conf.MinimapShowMobs;
+        if (ImGui.Checkbox("在小地圖上標出敵人的位置", ref minimapShowMobs))
+        {
+            conf.MinimapShowMobs = minimapShowMobs;
+            Config.Save();
+        }
+        TcUi.InfoMarker("你周圍已載入的每一隻敵人都畫成一個點，位置就是牠在房間裡的位置。顏色代表牠怎麼發現你：橘色＝視覺型（短線是牠面向的方向）、紅色＝接近型、洋紅＝聽覺型、灰色＝資料表裡查不到。白圈＝已經在戰鬥中；粗白圈＝目標是你。顏色較淡的點在所屬房間的格子外，地圖上的位置只是大概。滑鼠移到點上會顯示名稱。\n\n只畫得出你周圍已載入的敵人，所以地圖上沒有點的房間不一定已經清空。需要這一層的房間座標對得上。");
+        var minimapShowRoomEnemies = conf.MinimapShowRoomEnemies;
+        if (ImGui.Checkbox("在小地圖上顯示各房間的敵人數量", ref minimapShowRoomEnemies))
+        {
+            conf.MinimapShowRoomEnemies = minimapShowRoomEnemies;
+            Config.Save();
+        }
+        TcUi.InfoMarker("在每個目前偵測到敵人的房間角落寫上一個小小的數量。主要用途是在下一層傳送點尚未解鎖時尋找剩下的幾隻怪——尚未解鎖期間數字會比較醒目，解鎖後則淡化。\n\n請注意：對任何插件而言，只有你周圍已載入的敵人才存在，所以沒有數字的房間並不代表已經清空，也可能只是距離太遠。因此本功能絕不會把任何房間標示為已清空。");
+        var minimapShowHoard = conf.MinimapShowHoard;
+        if (ImGui.Checkbox("顯示埋藏的寶藏", ref minimapShowHoard))
+        {
+            conf.MinimapShowHoard = minimapShowHoard;
+            Config.Save();
+        }
+        TcUi.InfoMarker("在深宮地圖上標出埋藏的寶藏（世界地面上的標記是「疊加層」分頁的設定）。\n\n埋著的寶藏在「魔陶器：感知寶藏」把它照出來之前，遊戲裡是完全看不見的，沒有標記就無從走過去。標記的來源是遊戲自己放在該處的事件物件，不做任何推測、也不使用任何位置資料庫；因此遊戲沒有放那個物件時，結果是「什麼都不畫」而不是畫錯地方。\n\n純顯示：不會移動你，也不會開啟任何東西。寶藏被挖出來之後標記就會消失。");
+        var minimapExploredTrail = conf.MinimapExploredTrail;
+        if (ImGui.Checkbox("畫出這一層走過的地方", ref minimapExploredTrail))
+        {
+            conf.MinimapExploredTrail = minimapExploredTrail;
+            Config.Save();
+        }
+        TcUi.InfoMarker("把這一層走過的路畫成一條細綠線，並把路線周圍稍微調亮，大致呈現這一層已經看過的部分。每換一層就清空，不會存檔。\n\n這是依你自己走過的路推出來的，不是真正的牆壁：超出房間格子的通道會被擠在那一格的邊上。");
+        var minimapRadar = conf.MinimapRadar;
+        if (ImGui.Checkbox("雷達模式：以自己為中心放大小地圖", ref minimapRadar))
+        {
+            conf.MinimapRadar = minimapRadar;
+            Config.Save();
+        }
+        var radarRooms = conf.MinimapRadarRooms;
+        ImGui.SetNextItemWidth(TcUi.Px(150));
+        if (ImGui.SliderFloat("雷達模式：橫向顯示幾格房間", ref radarRooms, 2f, 5f, "%.1f"))
+            conf.MinimapRadarRooms = Math.Clamp(radarRooms, 2f, 5f);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+            Config.Save();
+        TcUi.InfoMarker("雷達畫面橫向放得下幾格房間。3＝自己所在的房間加上相鄰的房間；5＝與整張地圖同比例。");
     }
 
     private void DrawImportSection()

@@ -74,6 +74,17 @@ public class Configuration : IPluginConfiguration
     public int MobInfoFontSize { get; set; } = 16;
     public float MobInfoOpacity { get; set; } = 1f;
 
+    // DD-13 深宮地圖：預設關，因為 BossmodReborn 的深宮自動化預設也畫同一張小地圖；子選項沿用 BMR 預設。
+    public bool EnableRadar { get; set; } = false;
+    public bool MinimapRadar { get; set; } = false;
+    public float MinimapRadarRooms { get; set; } = 3f;
+    public bool MinimapPlayerPosition { get; set; } = true;
+    public float MinimapPlayerMarkerScale { get; set; } = 0.7f;
+    public bool MinimapShowMobs { get; set; } = true;
+    public bool MinimapShowRoomEnemies { get; set; } = true;
+    public bool MinimapShowHoard { get; set; } = true;
+    public bool MinimapExploredTrail { get; set; } = true;
+
     /// <summary>
     /// 舊插件設定匯入的標記：鍵＝來源（NecroLens／DeepDungeonDex），值＝匯入時間（UTC）。
     /// 只寫在本插件自己的設定檔；不拿「自己的設定檔存不存在」當觸發條件（使用者按匯入前可能已存過預設值）。

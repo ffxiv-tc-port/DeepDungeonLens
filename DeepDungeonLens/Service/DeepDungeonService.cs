@@ -171,7 +171,7 @@ public unsafe class DeepDungeonService : IDisposable
     }
 
     /// <summary>每幀、所有區域都會呼叫：位址對不上時回 null（＝當成不在深宮），不擲例外。</summary>
-    private static InstanceContentDeepDungeon* GetDeepDungeon()
+    internal static InstanceContentDeepDungeon* GetDeepDungeon()
     {
         if (!GameFunctions.Resolved(EventFramework.StaticAddressPointers.ppInstance)
             || !GameFunctions.Resolved(EventFramework.MemberFunctionPointers.GetInstanceContentDirector))
