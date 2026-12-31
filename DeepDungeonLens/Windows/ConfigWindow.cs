@@ -77,6 +77,12 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
                 ImGui.EndTabItem();
             }
 
+            if (ImGui.BeginTabItem("統計"))
+            {
+                StatsTab.Draw(conf);
+                ImGui.EndTabItem();
+            }
+
             if (ImGui.BeginTabItem(Strings.ConfigWindow_Tab_Extras))
             {
                 DrawDebugTab();

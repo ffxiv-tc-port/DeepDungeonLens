@@ -17,6 +17,7 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
 {
     private readonly ConfigWindow configWindow;
     private readonly DeepDungeonService deepDungeonService;
+    private readonly RunStatsService runStatsService;
     private readonly ESPService espService;
     private readonly MainWindow mainWindow;
     private readonly MobInfoWindow mobInfoWindow;
@@ -58,6 +59,9 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         espService = new ESPService();
         EspService = espService;
 
+        runStatsService = new RunStatsService();
+        RunStats = runStatsService;
+
         deepDungeonService = new DeepDungeonService();
         DungeonService = deepDungeonService;
 
@@ -69,6 +73,7 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         pluginCommands = new PluginCommands();
         legacyGate.Start();
         espService.Start();
+        runStatsService.Start();
         deepDungeonService.Start();
         mobInfoWindow.Start();
         floorGuideWindow.Start();
@@ -104,6 +109,7 @@ public sealed class DeepDungeonLensPlugin : IDalamudPlugin
         espService?.Dispose();
         locationService?.Dispose();
         deepDungeonService?.Dispose();
+        runStatsService?.Dispose();
         legacyGate?.Dispose();
 
         ECommonsMain.Dispose();

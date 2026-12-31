@@ -22,6 +22,11 @@ public static class DataIds
     public const uint LogHoardOnFloor = 7272;        // 這一層似乎有寶藏……
     public const uint LogHoardNotOnFloor = 7273;     // 這一層似乎沒有寶藏……
 
+    // 觸發陷阱：地雷、誘餌、弱化、妨礙、蛙變、寶箱爆炸（7224～7229）、獺獺（天之御柱）、貓頭小鷹（正統優雷卡）。
+    public static readonly uint[] LogTrapsTriggered = [7224, 7225, 7226, 7227, 7228, 7229, 9210, 10278];
+    // 復活：再生魔陶器類「發動了復生的效果」、回歸石碑「倒下的冒險者重新恢復了活力」。
+    public static readonly uint[] LogRevived = [7287, 7243];
+
     /////////////////////////////////////////////////////////////////////////////////////////////////////
     // DataIds of Objects
     public const uint SilverChest = 2007357;

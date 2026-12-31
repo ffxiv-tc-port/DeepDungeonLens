@@ -58,6 +58,8 @@ public unsafe class DeepDungeonService : IDisposable
     private readonly string[] mapRevealedTails;
     private readonly string[] hoardOnFloorTails;
     private readonly string[] hoardNotOnFloorTails;
+    private readonly string[] trapTriggeredTails;
+    private readonly string[] reviveTails;
 
     // 上一輪輪詢的狀態快照
     private byte lastFloor;
@@ -78,6 +80,21 @@ public unsafe class DeepDungeonService : IDisposable
     private uint lastSentChest;
     private long lastSentChestMs;
     private int chestSendLogLines;
+
+    /// <summary>導演的副本剩餘時間；照實際時間倒數才採信（見 <see cref="CountdownValidator"/>）。</summary>
+    public readonly CountdownValidator DutyTimer = new();
+    private bool dutyTimerFirstLogged, dutyTimerConfirmLogged, dutyTimerMismatchLogged;
+
+    // 本層的開始時間是親眼看到的才收進每層用時；插件在深宮裡中途載入時，第一層只算進深宮內時間。
+    private const long MidRunLoadWindowMs = 10_000;
+    private readonly long createdMs = Environment.TickCount64;
+    private bool floorTimeTrusted;
+
+    // 同一副本內換梯段：舊梯段最後一層等新梯段接上才知道是不是走完了。
+    private const long SetChangeWindowMs = 30_000;
+    private (int Floor, int Seconds, bool Trusted, long AtMs)? pendingSetChange;
+
+    private readonly byte[] lastMagicite = new byte[3];
 
     public DeepDungeonService()
     {
@@ -104,6 +121,8 @@ public unsafe class DeepDungeonService : IDisposable
         mapRevealedTails = BuildLogMessageTails(DataIds.LogMapRevealed);
         hoardOnFloorTails = BuildLogMessageTails(DataIds.LogHoardOnFloor);
         hoardNotOnFloorTails = BuildLogMessageTails(DataIds.LogHoardNotOnFloor);
+        trapTriggeredTails = BuildLogMessageTails(DataIds.LogTrapsTriggered);
+        reviveTails = BuildLogMessageTails(DataIds.LogRevived);
     }
 
     /// <summary>開始收事件。要等所有服務都建好、靜態定位器都指派完才呼叫。</summary>
@@ -117,7 +136,10 @@ public unsafe class DeepDungeonService : IDisposable
     {
         Framework.Update -= OnFrameworkUpdate;
         ChatGui.ChatMessage -= OnChatMessage;
+        if (Ready) RunStats.OnFloorLeft(FloorDetails.CurrentFloor, SecondsOnFloor(), false, floorTimeTrusted);
     }
+
+    private int SecondsOnFloor() => (int)(DateTime.Now - FloorDetails.FloorStartTime).TotalSeconds;
 
     /**
      * 取出 LogMessage 的在地化文字,只留下最後一個巨集(物品名稱等參數、換行)之後的純文字當作比對字尾。
@@ -198,7 +220,7 @@ public unsafe class DeepDungeonService : IDisposable
             if (Ready && contentId != CurrentContentId)
             {
                 PluginLog.Information($"ContentId 由 {CurrentContentId} 變為 {contentId},重新初始化追蹤。");
-                ExitDeepDungeon();
+                ExitDeepDungeon(setChange: true);
                 return;
             }
 
@@ -223,7 +245,10 @@ public unsafe class DeepDungeonService : IDisposable
 
             UpdateFloor(dd);
             UpdatePomanders(dd);
+            UpdateMagicite(dd);
+            SampleDutyTimer(dd->ContentTimeLeft);
             TrackChestOpening();
+            RunStats.Tick(FloorDetails);
 
             FloorTimes[FloorDetails.CurrentFloor] = FloorDetails.UpdateFloorTime();
         }
@@ -262,6 +287,12 @@ public unsafe class DeepDungeonService : IDisposable
         }
 
         SeedPomanders(dd);
+        for (var i = 0; i < lastMagicite.Length; i++)
+            lastMagicite[i] = dd->Magicite[i];
+
+        StartRunStats(contentId, info);
+        DutyTimer.Reset();
+        dutyTimerFirstLogged = dutyTimerConfirmLogged = dutyTimerMismatchLogged = false;
 
         // NecroLens 在線時它自己會開主視窗；兩個都開＝重複。
         if (Config.AutoOpenOnEnter && !LegacyGate.NecroLensLoaded)
@@ -270,9 +301,35 @@ public unsafe class DeepDungeonService : IDisposable
         Ready = true;
     }
 
-    private void ExitDeepDungeon()
+    private void StartRunStats(int contentId, DeepDungeonContentInfo.DeepDungeonFloorSetInfo info)
+    {
+        var pending = pendingSetChange;
+        pendingSetChange = null;
+        var continuing = pending != null && Environment.TickCount64 - pending.Value.AtMs <= SetChangeWindowMs;
+
+        RunStats.OnEnter(contentId, FloorDetails.CurrentFloor, continuing);
+        if (pending != null)
+        {
+            var (floor, seconds, trusted, _) = pending.Value;
+            RunStats.OnFloorLeft(floor, seconds, continuing && info.StartFloor == floor + 1, trusted);
+        }
+
+        floorTimeTrusted = continuing || Environment.TickCount64 - createdMs > MidRunLoadWindowMs;
+    }
+
+    private void ExitDeepDungeon(bool setChange = false)
     {
         PluginLog.Information($"ContentID {CurrentContentId} - 離開深宮");
+
+        if (setChange)
+            pendingSetChange = (FloorDetails.CurrentFloor, SecondsOnFloor(), floorTimeTrusted, Environment.TickCount64);
+        else
+        {
+            RunStats.OnFloorLeft(FloorDetails.CurrentFloor, SecondsOnFloor(), false, floorTimeTrusted);
+            RunStats.OnExit();
+        }
+
+        DutyTimer.Reset();
 
         FloorSetInfo = null;
         FloorDetails.Clear();
@@ -293,10 +350,48 @@ public unsafe class DeepDungeonService : IDisposable
         if (floor == 0 || floor == lastFloor) return;
 
         PluginLog.Information($"樓層變化:{lastFloor} -> {floor}");
+        if (lastFloor != 0)
+            RunStats.OnFloorLeft(lastFloor, SecondsOnFloor(), floor == lastFloor + 1, floorTimeTrusted);
+        if (lastFloor != 0) floorTimeTrusted = true;
         lastFloor = floor;
 
         FloorDetails.NextFloor();
         FloorDetails.CurrentFloor = floor; // 以結構為準
+        RunStats.OnFloorReached(floor);
+    }
+
+    /// <summary>魔石（天之御柱）／亞靈複製體（正統優雷卡）的持有數減少＝用掉了；只進統計。</summary>
+    private void UpdateMagicite(InstanceContentDeepDungeon* dd)
+    {
+        for (var i = 0; i < lastMagicite.Length; i++)
+        {
+            var count = dd->Magicite[i];
+            if (count < lastMagicite[i]) RunStats.OnMagiciteUsed(lastMagicite[i] - count);
+            lastMagicite[i] = count;
+        }
+    }
+
+    // 只讀導演欄位，不呼叫遊戲函式；每個深宮工作階段各記一次初值、第一次採信、第一次對不上（要使用者回報的診斷）。
+    private void SampleDutyTimer(float value)
+    {
+        var verdict = DutyTimer.Sample(value, Environment.TickCount64);
+        if (!dutyTimerFirstLogged)
+        {
+            dutyTimerFirstLogged = true;
+            PluginLog.Information($"DeepDungeonLens:副本剩餘時間欄位初值 {value:F1} 秒(第 {FloorDetails.CurrentFloor} 層)。");
+        }
+
+        if (verdict == CountdownValidator.Verdict.Confirmed && !dutyTimerConfirmLogged)
+        {
+            dutyTimerConfirmLogged = true;
+            PluginLog.Information($"DeepDungeonLens:副本剩餘時間照實際時間倒數,開始顯示(目前 {value:F0} 秒)。");
+        }
+        else if (verdict == CountdownValidator.Verdict.Mismatch && !dutyTimerMismatchLogged)
+        {
+            dutyTimerMismatchLogged = true;
+            var (expected, actual) = DutyTimer.LastMismatch;
+            PluginLog.Information($"DeepDungeonLens:副本剩餘時間沒有照實際時間倒數(預期減少 {expected:F1} 秒、實際 {actual:F1} 秒,目前值 {value:F1}),先不顯示。");
+        }
     }
 
     private void SeedPomanders(InstanceContentDeepDungeon* dd)
@@ -320,6 +415,7 @@ public unsafe class DeepDungeonService : IDisposable
 
             if (count >= previous) continue;
 
+            RunStats.OnPomandersUsed(previous - count);
             if (slots == null || slots[i] == default)
             {
                 PluginLog.Warning(
@@ -399,7 +495,10 @@ public unsafe class DeepDungeonService : IDisposable
             {
                 // 只在狀態真的翻轉時寫一行要使用者回報的診斷。
                 if (!FloorDetails.HoardFound)
+                {
                     PluginLog.Information("DeepDungeonLens:系統訊息回報埋藏的寶藏已被發現/取得。");
+                    RunStats.OnHoardFound();
+                }
 
                 FloorDetails.HoardFound = true;
                 return;
@@ -415,6 +514,8 @@ public unsafe class DeepDungeonService : IDisposable
             else if (EndsWithAny(text, hoardNotOnFloorTails)) SetHoardOnFloor(false);
             else if (EndsWithAny(text, trapsRemovedTails)) FloorDetails.TrapsRemoved = true;
             else if (EndsWithAny(text, mapRevealedTails)) FloorDetails.MapRevealed = true;
+            else if (EndsWithAny(text, trapTriggeredTails)) RunStats.OnTrapTriggered();
+            else if (EndsWithAny(text, reviveTails)) RunStats.OnRevive();
         }
         catch (Exception ex)
         {
@@ -431,6 +532,7 @@ public unsafe class DeepDungeonService : IDisposable
 
     private void SetHoardOnFloor(bool value)
     {
+        if (FloorDetails.HoardOnFloor == null) RunStats.OnHoardSensed(value);
         if (FloorDetails.HoardOnFloor != value)
             PluginLog.Information($"DeepDungeonLens:第 {FloorDetails.CurrentFloor} 層感知結果＝{(value ? "有" : "沒有")}埋藏的寶藏。");
         FloorDetails.HoardOnFloor = value;

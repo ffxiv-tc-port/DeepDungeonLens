@@ -27,18 +27,23 @@ public class MainWindow : Window, IDisposable
     public void Dispose() { }
 
     private float sizeFontScale = -1f;
+    private bool sizeTimeBudget;
 
     // Dalamud 會把大小限制再乘 GlobalScale；這裡只補「字型比出廠字級大」的那一段，否則字放大時下半部被裁掉。
+    // 多一列剩餘時間時高度加一行。
     public override void PreDraw()
     {
         var fontScale = ImGui.GetFontSize() / 16f / ImGuiHelpers.GlobalScale;
-        if (Math.Abs(fontScale - sizeFontScale) < 0.001f) return;
+        var timeBudget = Config.ShowTimeBudget;
+        if (Math.Abs(fontScale - sizeFontScale) < 0.001f && timeBudget == sizeTimeBudget) return;
 
         sizeFontScale = fontScale;
+        sizeTimeBudget = timeBudget;
+        var extra = timeBudget ? 22f : 0f;
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new Vector2(370, 280) * fontScale,
-            MaximumSize = new Vector2(640, 300) * fontScale
+            MinimumSize = new Vector2(370, 280 + extra) * fontScale,
+            MaximumSize = new Vector2(640, 300 + extra) * fontScale
         };
     }
 
@@ -147,13 +152,62 @@ public class MainWindow : Window, IDisposable
     }
 
     // 內插直接寫進 ImU8String 的緩衝，不另配字串；格式與 ToString("000:")／FormatTime 相同。
-    private static void DrawTimeSetLine(int floor, int time)
+    private static void DrawTimeSetLine(int floor, int time, DungeonStats? history)
     {
         ImGui.Text($"{floor:000:}");
         ImGui.SameLine();
         var color = time <= 0 ? Color.DimGray.ToV4() : Color.White.ToV4();
         ImGui.TextColored(DungeonService.FloorDetails.CurrentFloor == floor ? Color.Yellow.ToV4() : color,
                           $@"{TimeSpan.FromSeconds(time):mm\:ss}");
+        if (!TcUi.Hovered()) return;
+
+        if (history != null && history.Floors.TryGetValue(floor, out var stat) && stat.Count > 0)
+            TcUi.Tooltip($"本機紀錄 {stat.Count} 次：最佳 {TimeEstimate.Clock(stat.BestSeconds)}、" +
+                         $"平均 {TimeEstimate.Clock(stat.AverageSeconds)}、上次 {TimeEstimate.Clock(stat.LastSeconds)}");
+        else
+            TcUi.Tooltip("本機還沒有這一層的完整用時紀錄（要看著它從開始走到下一層才算）。");
+    }
+
+    private static DungeonStats? CurrentHistory()
+    {
+        var key = DungeonKeys.FromContentId(DungeonService.CurrentContentId);
+        return key == null ? null : RunStats.Get(key);
+    }
+
+    // 剩餘時間未採信、預估缺資料時都畫灰色「?」，不畫成 0。
+    private static void DrawTimeBudget()
+    {
+        var timer = DungeonService.DutyTimer;
+        ImGui.Text("剩餘：");
+        ImGui.SameLine(0, 0);
+        int? remaining = timer.Confirmed ? (int)timer.Last : null;
+        if (remaining != null)
+            ImGui.Text($"{remaining.Value / 60}:{remaining.Value % 60:00}");
+        else
+            ImGui.TextDisabled("?");
+        TcUi.HoverTip(timer.Confirmed
+                          ? "這一組的副本剩餘時間（讀遊戲的副本計時）。"
+                          : timer.InRange
+                              ? "正在確認遊戲的副本計時有沒有照實際時間倒數，確認前不顯示。"
+                              : "讀不到遊戲的副本計時。");
+
+        ImGui.SameLine();
+        ImGui.Text("預估還需：");
+        ImGui.SameLine(0, 0);
+        var info = DungeonService.FloorSetInfo;
+        var floor = DungeonService.FloorDetails;
+        int? estimate = info == null
+                            ? null
+                            : TimeEstimate.RemainingSeconds(info.StartFloor, floor.CurrentFloor,
+                                                            (int)(DateTime.Now - floor.FloorStartTime).TotalSeconds,
+                                                            CurrentHistory()?.Floors, DungeonService.FloorTimes);
+        if (estimate == null)
+            ImGui.TextDisabled("?");
+        else
+            ImGui.TextColored(remaining != null && estimate.Value > remaining.Value ? Color.Red.ToV4() : Color.White.ToV4(),
+                              $"{estimate.Value / 60}:{estimate.Value % 60:00}");
+        TcUi.HoverTip("走完這一組剩下的樓層大約還要多久：各層用本機紀錄的平均用時，沒紀錄的層用這一組其他層的平均補。\n" +
+                      "比剩餘時間長時顯示紅色。? ＝還沒有任何可參考的紀錄。");
     }
 
     private void DrawTimeSet()
@@ -162,12 +216,13 @@ public class MainWindow : Window, IDisposable
         ImGui.Text(Strings.MainWindow_TimeSet_Title);
 
         // 前 5 筆一欄、第 6～10 筆一欄（與 Take(5)／Skip(5).Take(5) 同序）。
+        var history = CurrentHistory();
         ImGui.BeginGroup();
         var index = 0;
         foreach (var floor in DungeonService.FloorTimes)
         {
             if (index >= 5) break;
-            DrawTimeSetLine(floor.Key, floor.Value);
+            DrawTimeSetLine(floor.Key, floor.Value, history);
             index++;
         }
 
@@ -179,7 +234,7 @@ public class MainWindow : Window, IDisposable
         foreach (var floor in DungeonService.FloorTimes)
         {
             if (index >= 10) break;
-            if (index >= 5) DrawTimeSetLine(floor.Key, floor.Value);
+            if (index >= 5) DrawTimeSetLine(floor.Key, floor.Value, history);
             index++;
         }
 
@@ -243,6 +298,7 @@ public class MainWindow : Window, IDisposable
         DrawTrapStatus();
         DrawPassageStatus();
         DrawHoardStatus();
+        if (Config.ShowTimeBudget) DrawTimeBudget();
 
         ImGui.EndGroup();
         ImGui.SameLine();

@@ -36,6 +36,9 @@ public class PluginService
     public static IGameGui GameGui { get; private set; } = null!;
 
     [PluginService]
+    public static IGameInventory GameInventory { get; private set; } = null!;
+
+    [PluginService]
     public static IObjectTable ObjectTable { get; private set; } = null!;
 
     [PluginService]
@@ -54,5 +57,6 @@ public class PluginService
     public static Configuration Config { get; set; } = null!;
     public static DeepDungeonService DungeonService { get; set; } = null!;
     public static ESPService EspService { get; set; } = null!;
+    public static RunStatsService RunStats { get; set; } = null!;
     internal static Locations.LocationService LocationsSvc { get; set; } = null!;
 }

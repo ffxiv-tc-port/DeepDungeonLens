@@ -40,6 +40,9 @@ public class Configuration : IPluginConfiguration
     public bool ShowMimicCoffer { get; set; } = true;
     public bool ShowVotife { get; set; } = true;
 
+    // 主視窗的「剩餘／預估還需」一列；純顯示。
+    public bool ShowTimeBudget { get; set; } = true;
+
     public bool OpenChests { get; set; } = false;
     public bool OpenBronzeCoffers { get; set; } = true;
     public bool OpenSilverCoffers { get; set; } = true;
