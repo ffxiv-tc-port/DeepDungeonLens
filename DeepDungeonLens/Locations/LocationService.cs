@@ -214,7 +214,9 @@ internal sealed class LocationService : IDisposable
             if (!active)
             {
                 visible = null;
-                trapHook.TriggeredPositions.Clear();
+                // Clear() 即使是空的也會配置新節點，這裡每幀都會走到。
+                if (!trapHook.TriggeredPositions.IsEmpty)
+                    trapHook.TriggeredPositions.Clear();
                 return;
             }
 
