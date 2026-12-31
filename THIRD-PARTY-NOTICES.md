@@ -2,9 +2,11 @@
 
 本 repo 含有下列專案的資料（有修改：重新編排成主檔格式）；原授權與著作權聲明照錄。
 
+插件本體（`DeepDungeonLens/`）的程式碼以 NecroLens 為骨架改寫，怪物資訊視窗的斷行與弱點圖示畫法改寫自 MonsterDex；兩者都有修改（改名、拿掉線上下載與遙測、改讀內建資料、加入舊插件停用與設定匯入）。
+
 ## NecroLens（MIT）
 
-來源：https://github.com/Jukkales/NecroLens（經 ffxiv-tc-port/NecroLens）。用到：`allMobs.json` 與 `deepDungeonMobDatabase.xlsx` 的感知、危險度、巡邏等欄位（`data/master/mobs.yaml` 的 aggro／danger／patrol／boss_or_add／special、`name_en` 與 `dungeon` 的一部分）。
+來源：https://github.com/Jukkales/NecroLens（經 ffxiv-tc-port/NecroLens）。用到：插件程式碼（疊加層、寶箱與陷阱判斷、自動開箱、魔陶器指令、主視窗與設定視窗），以及 `allMobs.json` 與 `deepDungeonMobDatabase.xlsx` 的感知、危險度、巡邏等欄位（`data/master/mobs.yaml` 的 aggro／danger／patrol／boss_or_add／special、`name_en` 與 `dungeon` 的一部分）。
 
 ```
 MIT License
@@ -32,7 +34,7 @@ SOFTWARE.
 
 ## MonsterDex（MIT）
 
-來源：https://github.com/wolfcomp/MonsterDex（經 ffxiv-tc-port/MonsterDex 的 data-tc 分支）。用到：`DD/**/*.yml` 的威脅、弱點、感知（`data/master/mobs.yaml` 的 threat／weakness／md_aggro／name_en／floors），以及原樣複製的 `data/master/floors/*.yml`、`data/master/notes/zh-TW/DD/**`。
+來源：https://github.com/wolfcomp/MonsterDex（經 ffxiv-tc-port/MonsterDex 的 data-tc 分支）。用到：怪物資訊視窗的版面、備註斷行與弱點圖示畫法，以及 `DD/**/*.yml` 的威脅、弱點、感知（`data/master/mobs.yaml` 的 threat／weakness／md_aggro／name_en／floors），以及原樣複製的 `data/master/floors/*.yml`、`data/master/notes/zh-TW/DD/**`。
 
 ```
 MIT License

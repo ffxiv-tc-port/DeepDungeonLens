@@ -1,0 +1,87 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using Dalamud.Configuration;
+
+namespace DeepDungeonLens.Model;
+
+[SuppressMessage("ReSharper", "InconsistentNaming")]
+[Serializable]
+public class Configuration : IPluginConfiguration
+{
+    public bool AutoOpenOnEnter { get; set; } = true;
+
+    public bool EnableESP { get; set; } = true;
+
+    public bool ShowPlayerDot { get; set; } = true;
+    public bool ShowMobViews { get; set; } = true;
+    public bool ShowCofferInteractionRange { get; set; } = true;
+    public bool ShowPatrolArrow { get; set; } = true;
+
+    public bool ShowMobVulnerabilities { get; set; } = true;
+
+    // 名稱標籤字級＝Dalamud 預設字型大小的倍數。既有使用者的設定檔沒有這個鍵，吃到的就是這個初始值。
+    public float NameLabelScale { get; set; } = 1.3f;
+
+    // 只影響顯示；自動開箱的安全判斷不讀它。
+    public bool ShowPossibleMimicChests { get; set; } = true;
+
+    public bool HighlightCoffers { get; set; } = true;
+    public bool HighlightPassage { get; set; } = true;
+
+    public bool ShowBronzeCoffers { get; set; } = true;
+    public bool ShowSilverCoffers { get; set; } = true;
+    public bool ShowGoldCoffers { get; set; } = true;
+    public bool ShowHoards { get; set; } = true;
+
+    public bool ShowPassage { get; set; } = true;
+    public bool ShowReturn { get; set; } = true;
+    public bool ShowTraps { get; set; } = true;
+    public bool ShowMimicCoffer { get; set; } = true;
+    public bool ShowVotife { get; set; } = true;
+
+    public bool OpenChests { get; set; } = false;
+    public bool OpenBronzeCoffers { get; set; } = true;
+    public bool OpenSilverCoffers { get; set; } = true;
+    public bool OpenGoldCoffers { get; set; } = true;
+    public bool OpenHoards { get; set; } = true;
+
+    public bool OpenUnsafeChests { get; set; } = false;
+
+    public int Version { get; set; } = 1;
+    
+    public uint PlayerDotColor { get; set; } = 0xCC0000FF;
+    public uint NormalAggroColor { get; set; } = 0xFF2A2AA5;
+    public uint SoundAggroColor { get; set; } = 0xFFFF00FF;
+    public uint PassageColor { get; set; } = 0xFFD0E040;
+    public uint VotifeColor { get; set; } = 0xFFD0E040;
+    
+    public uint BronzeCofferColor { get; set; } = 0xFF13458B;
+    public uint SilverCofferColor { get; set; } = 0xFFC0C0C0;
+    public uint GoldCofferColor { get; set; } = 0xFF00D7FF;
+    public uint HoardColor { get; set; } = 0xFF00D7FF;
+    
+    public bool ShowDebugInformation { get; set; } = false;
+
+    // 設定頁的說明平常收在說明圖示裡；勾了就全部攤開（只影響設定視窗的呈現）。
+    public bool ShowAllDescriptions { get; set; } = false;
+    
+    // DD-05 怪物資訊視窗＋樓層指南（預設值照 MonsterDex）。
+    public bool ShowMobInfo { get; set; } = true;
+    public bool HideFloorGuide { get; set; } = false;
+    public bool MobInfoClickThrough { get; set; } = false;
+    public bool MobInfoShowId { get; set; } = false;
+    public int MobInfoFontSize { get; set; } = 16;
+    public float MobInfoOpacity { get; set; } = 1f;
+
+    /// <summary>
+    /// 舊插件設定匯入的標記：鍵＝來源（NecroLens／DeepDungeonDex），值＝匯入時間（UTC）。
+    /// 只寫在本插件自己的設定檔；不拿「自己的設定檔存不存在」當觸發條件（使用者按匯入前可能已存過預設值）。
+    /// </summary>
+    public Dictionary<string, DateTime> MigratedFrom { get; set; } = new();
+
+    public void Save()
+    {
+        PluginInterface.SavePluginConfig(this);
+    }
+}

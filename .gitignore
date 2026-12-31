@@ -1,2 +1,9 @@
 __pycache__/
 *.tmp
+.vs/
+.idea/
+*.user
+*.suo
+[Bb]in/
+[Oo]bj/
+latest.zip

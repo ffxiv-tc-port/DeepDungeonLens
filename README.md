@@ -1,6 +1,27 @@
 # DeepDungeonLens
 
-深層迷宮顯示插件（NecroLens＋PalacePal＋MonsterDex 三合一）的資料與工具。插件本體還沒有放進來；目前這個 repo 只有資料主檔與產生工具，不在插件庫裡。
+深層迷宮插件：怪物仇恨範圍、寶箱、陷阱、怪物資訊一次看。目標是把 NecroLens、PalacePal、MonsterDex 三個插件合成一個；資料全部內建（不在執行期連外部網站）。
+
+## 插件功能（第 1 期）
+
+| 編號 | 功能 | 來源 |
+|---|---|---|
+| — | 內建怪物資料（感知、危險度、威脅、弱點、備註、樓層指南） | NecroLens＋MonsterDex |
+| DD-01 | 樓層狀態：陷阱、傳送裝置進度、寶藏有無、魔陶器效果、重生倒數 | NecroLens（加上 PalacePal 用的 4 則系統訊息） |
+| DD-02 | 物件掃描 | NecroLens |
+| DD-03 | 世界疊加層：怪物仇恨範圍、巡邏方向、寶箱、陷阱、傳送裝置 | NecroLens |
+| DD-04 | 資訊面板（主視窗；進入深層迷宮自動開啟） | NecroLens |
+| DD-05 | 怪物資訊視窗（選取敵人時）＋樓層指南 | MonsterDex |
+| DD-10 | 自動開箱（預設關）＋ `/ddlens openchest` | NecroLens |
+| DD-11 | `/ddlens pomander <名稱>` 使用魔陶器 | NecroLens |
+| DD-12 | 對外 IPC（第 1 期只有 MonsterDex 的 2 支） | MonsterDex |
+
+- 指令：`/ddlens`（主視窗）、`/ddlens cfg`（設定）。`/openchest`、`/pomander` 沿用 NecroLens 的名字，只有在沒被其他插件註冊時才會註冊。
+- NecroLens 或 MonsterDex 還在載入中時，本插件對應的模組自動停用（避免重複顯示與同時開箱）；停用舊插件後約 5 秒恢復。
+- 設定頁「一般」可從 NecroLens、MonsterDex 匯入設定（只讀舊設定檔、不改動它們）。
+- IPC：`DeepDungeonLens.GetMobVulnerabilities`、`DeepDungeonLens.GetMobThreat`（都是 `Func<uint, int>`，參數＝BNpcName id，語意同 MonsterDex 的同名端點）。
+
+## 資料與工具
 
 ## 內容
 
@@ -12,6 +33,7 @@
 | `data/master/notes/zh-TW/DD/**` | MonsterDex 的繁中怪物備註，原樣複製。 |
 | `generated/ids.yaml` | 從台服 EXD 重建的常數表（陷阱、寶箱、訊息列號、深宮區域等），不要手改。 |
 | `generated/bmr/*.g.cs` | 給 BossmodReborn 的靜態表，不要手改。 |
+| `DeepDungeonLens/Data/DdData.g.cs` | 插件內建的資料表，不要手改。 |
 | `tools/dd_data_build.py` | 主檔 → 產生檔的 parser，含閘門 G1～G12。 |
 
 ## 用法
@@ -34,5 +56,5 @@ python tools/dd_data_build.py selftest
 ## 授權
 
 本 repo 新寫的程式碼與資料編排以 **AGPL-3.0-or-later** 授權（見 `LICENSE`）。
-來自其他專案的資料保留原授權，見 `THIRD-PARTY-NOTICES.md`。
+來自其他專案的程式碼與資料保留原授權，見 `THIRD-PARTY-NOTICES.md`。
 產生到 BossmodReborn 裡的檔案隨 BossmodReborn 的授權（BSD-3-Clause）散布。
