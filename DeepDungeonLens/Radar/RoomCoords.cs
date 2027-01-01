@@ -54,6 +54,17 @@ public sealed class RoomCoords
     /// <summary>格心表每換一次就加一；呼叫端拿來判斷換算過的座標要不要重算。</summary>
     public int Version { get; private set; }
 
+    /// <summary>大廳層（沒有內牆）。</summary>
+    public bool Hall => hall;
+
+    /// <summary>目前採用的版面：0／1＝A／B、-1＝沒載入、-2＝大廳。</summary>
+    public int FaceId => hall ? -2 : activeFace;
+
+    /// <summary>目前採用的版面表（含門口）；沒載入時是 null。</summary>
+    public Tileset<Wall>? ActiveFace => activeFace switch { 0 => faceA, 1 => faceB, _ => null };
+
+    public string FaceName => hall ? "大廳" : activeFace switch { 0 => "A", 1 => "B", _ => "未載入" };
+
     private (byte Dungeon, byte Floor, byte Tileset) loaded = (255, 255, 255);
     private Tileset<Wall>? faceA, faceB;
     private int activeFace = -1;
@@ -207,7 +218,7 @@ public sealed class RoomCoords
             return;
         loggedState = state;
         if (state == RoomCoordState.Ok || (state == RoomCoordState.Mismatch && !(everOk && distance >= 0f && distance <= Tolerance * 2f)))
-            PluginLog.Information($"[雷達] 房間座標校驗{(state == RoomCoordState.Ok ? "通過" : "不通過")}：樓層 {loaded.Floor}、版面 {FaceName()}、" +
+            PluginLog.Information($"[雷達] 房間座標校驗{(state == RoomCoordState.Ok ? "通過" : "不通過")}：樓層 {loaded.Floor}、版面 {FaceName}、" +
                                   $"回報房號 {reportedRoom}、本人 ({pos.X:f1}, {pos.Y:f1})、距該房中心 {distance:f1}、最近房 {nearest}、容許 {Tolerance:f1}");
     }
 
@@ -416,6 +427,4 @@ public sealed class RoomCoords
         }
         return new Tileset<Wall>(data);
     }
-
-    private string FaceName() => hall ? "大廳" : activeFace switch { 0 => "A", 1 => "B", _ => "未載入" };
 }

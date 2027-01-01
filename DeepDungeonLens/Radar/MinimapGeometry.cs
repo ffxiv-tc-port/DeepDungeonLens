@@ -15,7 +15,10 @@ public static class MinimapGeometry
 
     public const float GridPixels = CellPixels * GridCells;
 
-    public const float PixelsPerYalm = CellPixels / 55f;
+    public const float PixelsPerYalm = CellPixels / RoomYalms;
+
+    /// <summary>一格房間的邊長（碼）。</summary>
+    public const float RoomYalms = 55f;
 
     // 世界 +X＝東＝畫面右、+Z＝南＝畫面下；一格 55 碼畫成 88 像素。
     public static Vector2 CellOffset(float dx, float dz, float limit, out bool clamped)
@@ -38,6 +41,50 @@ public static class MinimapGeometry
     }
 
     public static Vector2 FacingOnMap(float rotationRad) => new(MathF.Sin(rotationRad), MathF.Cos(rotationRad));
+
+    /// <summary>離 <paramref name="world"/> 最近、在 <paramref name="maxDistance"/> 內的房間中心；NaN 的不算，沒有回 -1。</summary>
+    public static int NearestRoomCenter(Vector2 world, ReadOnlySpan<Vector2> centers, float maxDistance)
+    {
+        var best = -1;
+        var bestSq = maxDistance * maxDistance;
+        for (var i = 0; i < centers.Length; ++i)
+        {
+            // NaN 的比較恆假
+            var dsq = Vector2.DistanceSquared(centers[i], world);
+            if (dsq < bestSq)
+            {
+                bestSq = dsq;
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>全部房間中心（NaN 的不算）的外接矩形再往外 <paramref name="margin"/>；一間都沒有回 false。</summary>
+    public static bool FloorBounds(ReadOnlySpan<Vector2> centers, float margin, out Vector2 min, out Vector2 max)
+    {
+        min = new(float.MaxValue);
+        max = new(float.MinValue);
+        var any = false;
+        foreach (var c in centers)
+        {
+            if (!float.IsFinite(c.X) || !float.IsFinite(c.Y))
+                continue;
+            min = Vector2.Min(min, c);
+            max = Vector2.Max(max, c);
+            any = true;
+        }
+        min -= new Vector2(margin);
+        max += new Vector2(margin);
+        return any;
+    }
+
+    /// <summary>世界朝向的扇形在畫面上的起訖角（ImGui 慣例：0＝右、順時針）。</summary>
+    public static (float Min, float Max) ConeScreenArc(float rotationRad, float halfAngleRad)
+    {
+        var mid = MathF.PI * 0.5f - rotationRad;
+        return (mid - halfAngleRad, mid + halfAngleRad);
+    }
 
     public static int ChestsNotOpened(int seen, int opened) => Math.Max(0, seen - Math.Max(0, opened));
 
@@ -72,7 +119,8 @@ public static class MinimapGeometry
     }
 }
 
-public readonly record struct MinimapView(Vector2 Origin, Vector2 Size, Vector2 Focus, float Zoom, float Scale)
+/// <summary>地圖座標→螢幕的換算。<see cref="IsWorld"/>＝地圖座標就是世界座標（X,Z），Zoom 是每碼幾像素；否則是 5×5 網格像素。</summary>
+public readonly record struct MinimapView(Vector2 Origin, Vector2 Size, Vector2 Focus, float Zoom, float Scale, bool IsWorld = false)
 {
     public static MinimapView Whole(Vector2 origin, float scale)
     {
@@ -84,6 +132,23 @@ public readonly record struct MinimapView(Vector2 Origin, Vector2 Size, Vector2 
     {
         scale = scale > 0f ? scale : 1f;
         return new(origin, new Vector2(MinimapGeometry.GridPixels * scale), focus, scale * MinimapGeometry.GridCells / Math.Clamp(visibleRooms, 2f, 5f), scale);
+    }
+
+    /// <summary>世界座標視圖：以 <paramref name="focusWorld"/> 為中心，橫向放得下 <paramref name="visibleRooms"/> 格房間。</summary>
+    public static MinimapView RadarWorld(Vector2 origin, Vector2 focusWorld, float visibleRooms, float scale)
+    {
+        scale = scale > 0f ? scale : 1f;
+        return new(origin, new Vector2(MinimapGeometry.GridPixels * scale), focusWorld,
+            scale * MinimapGeometry.GridCells / Math.Clamp(visibleRooms, 2f, 5f) * MinimapGeometry.PixelsPerYalm, scale, true);
+    }
+
+    /// <summary>世界座標視圖：固定、放得下整層；樓層小時最多放大到橫向 <paramref name="maxVisibleRooms"/> 格房間。</summary>
+    public static MinimapView FloorWorld(Vector2 origin, Vector2 worldMin, Vector2 worldMax, float maxVisibleRooms, float scale)
+    {
+        scale = scale > 0f ? scale : 1f;
+        var size = MinimapGeometry.GridPixels * scale;
+        var extent = MathF.Max(MathF.Max(worldMax.X - worldMin.X, worldMax.Y - worldMin.Y), Math.Clamp(maxVisibleRooms, 2f, 5f) * MinimapGeometry.RoomYalms);
+        return new(origin, new Vector2(size), (worldMin + worldMax) * 0.5f, size / extent, scale, true);
     }
 
     public Vector2 ToScreen(Vector2 grid) => Origin + Size * 0.5f + (grid - Focus) * Zoom;
@@ -122,6 +187,8 @@ public sealed class TrailRecorder
     public float Z(int i) => _z[i];
 
     public bool IsBreak(int i) => _break[i];
+
+    public ReadOnlySpan<bool> Breaks => _break.AsSpan(0, Count);
 
     public void Clear()
     {

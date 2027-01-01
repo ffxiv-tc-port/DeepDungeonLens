@@ -33,6 +33,9 @@ public sealed unsafe class RadarService : IDisposable
     /// <summary>開箱者判定距離（碼，中心到中心）：伸手開箱約 3 碼。</summary>
     private const float ChestOpenerRange = 6f;
 
+    /// <summary>視覺怪近距加寬扇形的半徑（碼，不含怪的 hitbox）；與 BMR 繞怪的預設相同。</summary>
+    private const float SightNearRadius = 8f;
+
     /// <summary>這一幀有資料可畫（在深宮、不是頭目層、功能開著）。</summary>
     public bool Active { get; private set; }
 
@@ -61,6 +64,12 @@ public sealed unsafe class RadarService : IDisposable
 
     public readonly MinimapOverlay Overlay = new(TrailCapacity);
 
+    /// <summary>雷達的地形貼圖（世界座標視圖）。</summary>
+    public readonly RadarTerrain Terrain = new();
+
+    /// <summary>本層走過的路（世界座標）；繪製端只讀。</summary>
+    public TrailRecorder Trail => trail;
+
     /// <summary>陷阱與寶藏位置庫（DD-06）放得上這一層房間的點；null＝不畫（座標閘門沒過、功能關或 PalacePal 在線）。</summary>
     public List<LocationSpot>? LocationSpots { get; private set; }
 
@@ -83,7 +92,11 @@ public sealed unsafe class RadarService : IDisposable
 
     public void Start() => Framework.Update += OnUpdate;
 
-    public void Dispose() => Framework.Update -= OnUpdate;
+    public void Dispose()
+    {
+        Framework.Update -= OnUpdate;
+        Terrain.Unload();
+    }
 
     private void OnUpdate(IFramework framework)
     {
@@ -102,10 +115,24 @@ public sealed unsafe class RadarService : IDisposable
     {
         Active = false;
         if (!Config.EnableRadar)
+        {
+            Terrain.Unload();
             return;
+        }
         var dd = DeepDungeonService.GetDeepDungeon();
+        if (dd == null || dd->DeepDungeonId == 0)
+        {
+            // 離開深宮就清空，重進同一層時才不會沿用上一趟的資料。
+            if (floorKey != default)
+            {
+                floorKey = default;
+                ResetFloor();
+                Terrain.Unload();
+            }
+            return;
+        }
         var player = ObjectTable.LocalPlayer;
-        if (dd == null || player == null || dd->DeepDungeonId == 0)
+        if (player == null)
             return;
 
         var dungeon = dd->DeepDungeonId;
@@ -154,8 +181,14 @@ public sealed unsafe class RadarService : IDisposable
         var o = Overlay;
         o.Valid = coordsOk;
         o.Mobs.Clear();
+        o.PlayerWorld = pos;
         o.PlayerPlaced = coordsOk && Coords.TryPlace(pos, Minimap.CellHalfPixels, out o.PlayerRoom, out o.PlayerOffset, out _);
         trail.Observe(pos.X, pos.Y);
+        if (coordsOk && Config.MinimapRadar)
+            Terrain.Update(ClientState.TerritoryType, dungeon, floor, player.Position, Coords, Rooms, trail, Config.MinimapRadarSeenOnly);
+        else
+            Terrain.Skip();
+        LocationsSvc?.CopyStepped(o.SpentTraps);
 
         ScanObjects(dd, player.GameObjectId, coordsOk);
 
@@ -168,7 +201,7 @@ public sealed unsafe class RadarService : IDisposable
         Active = true;
     }
 
-    /// <summary>位置庫的點只在快照、房間座標、隱藏判定或踩過的陷阱變了時重算；沒落在本層任何房間裡的點不畫。</summary>
+    /// <summary>位置庫的點只在快照、房間座標、隱藏判定或踩過的陷阱變了時重算；離所有房間都太遠的點不畫。</summary>
     private List<LocationSpot>? BuildLocationSpots()
     {
         var svc = LocationsSvc;
@@ -203,8 +236,9 @@ public sealed unsafe class RadarService : IDisposable
         {
             if (trap && svc.IsSteppedHidden(p))
                 continue;
-            if (Coords.TryPlace(new Vector2(p.X, p.Z), limit, out var room, out var off, out var clamped) && !clamped)
-                locationSpots.Add(new LocationSpot(room, off, trap, confirmed));
+            var world = new Vector2(p.X, p.Z);
+            if (Coords.TryPlace(world, limit, out var room, out var off, out var clamped))
+                locationSpots.Add(new LocationSpot(room, off, clamped, trap, confirmed, world));
         }
     }
 
@@ -233,7 +267,7 @@ public sealed unsafe class RadarService : IDisposable
                 if (coordsOk && Coords.TryPlace(world, spotLimit, out var r, out var off, out _))
                 {
                     room = r;
-                    chestSpots.Add(new ChestSpot(r, slot, off));
+                    chestSpots.Add(new ChestSpot(r, slot, off, world));
                 }
                 var openerRoom = FindOpener(dd, world, out var openerNear);
                 trackedChests[obj.EntityId] = new TrackedChest(slot, room, openerRoom, openerNear, frame);
@@ -246,7 +280,19 @@ public sealed unsafe class RadarService : IDisposable
                     continue;
                 ++HoardDetected;
                 if (coordsOk && Coords.TryPlace(world, spotLimit, out var hr, out var hoff, out _))
-                    hoardSpots.Add(new HoardSpot(hr, hoff, baseId == DataIds.AccursedHoardCoffer ? HoardKind.Revealed : HoardKind.Buried));
+                    hoardSpots.Add(new HoardSpot(hr, hoff, baseId == DataIds.AccursedHoardCoffer ? HoardKind.Revealed : HoardKind.Buried, world));
+                continue;
+            }
+
+            var isReturn = DataIds.ReturnIDs.Contains(baseId);
+            if (isReturn || DataIds.PassageIDs.Contains(baseId))
+            {
+                RememberSpot(Overlay.Cairns, new RadarSpot(world, baseId, isReturn), 2f);
+                continue;
+            }
+            if (DataIds.TrapIDs.ContainsKey(baseId))
+            {
+                RememberSpot(Overlay.Traps, new RadarSpot(world, baseId, false), 1f);
                 continue;
             }
 
@@ -261,7 +307,16 @@ public sealed unsafe class RadarService : IDisposable
                 var engagement = obj.TargetObjectId == playerObjectId ? MobEngagement.TargetingYou
                     : ESPObject.ReadInCombat(obj) ? MobEngagement.InCombat
                     : MobEngagement.Idle;
-                Overlay.Mobs.Add(new MobSpot(mr, moff, clamped, AggroOf(npc.NameId), engagement, obj.Rotation, MobName(npc)));
+                var aggro = AggroOf(npc.NameId);
+                float detect = 0f, near = 0f;
+                if (engagement == MobEngagement.Idle)
+                {
+                    var mimic = dd->DeepDungeonId == 1 && (DataIds.MimicIDs.Contains(baseId) || DataIds.MimicNameIds.Contains(npc.NameId));
+                    detect = ESPObject.AggroDistance(obj.HitboxRadius, mimic);
+                    if (aggro == ESPObject.ESPAggroType.Sight)
+                        near = Math.Min(detect, obj.HitboxRadius + SightNearRadius);
+                }
+                Overlay.Mobs.Add(new MobSpot(mr, moff, clamped, aggro, engagement, obj.Rotation, MobName(npc), world, detect, near));
             }
         }
 
@@ -282,6 +337,17 @@ public sealed unsafe class RadarService : IDisposable
             if (room >= 0)
                 ++ChestOpened[room * Slots + t.Slot];
         }
+    }
+
+    private static void RememberSpot(List<RadarSpot> list, RadarSpot spot, float sameWithin)
+    {
+        foreach (var s in list)
+        {
+            if (s.BaseId == spot.BaseId && Vector2.DistanceSquared(s.World, spot.World) <= sameWithin * sameWithin)
+                return;
+        }
+        if (list.Count < 64)
+            list.Add(spot);
     }
 
     private static int ChestSlotOf(IGameObject obj, uint baseId)
@@ -377,6 +443,9 @@ public sealed unsafe class RadarService : IDisposable
     {
         Array.Clear(ChestSeen);
         Array.Clear(ChestOpened);
+        Terrain.Release(trail);
+        Overlay.Cairns.Clear();
+        Overlay.Traps.Clear();
         trackedChests.Clear();
         trail.Clear();
         Overlay.Fog.Clear();

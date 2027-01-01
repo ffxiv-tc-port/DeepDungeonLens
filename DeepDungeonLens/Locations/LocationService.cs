@@ -52,6 +52,12 @@ internal sealed class SteppedTrapState
         return false;
     }
 
+    public void CopyTo(List<Vector2> dst)
+    {
+        dst.Clear();
+        foreach (var p in positions) dst.Add(new Vector2(p.X, p.Z));
+    }
+
     /// <summary>樓層已知且與記錄時不同就清空；讀成 0（載入中）不算換層。回傳清掉幾點。</summary>
     public int OnFloor(int floor) => floor == 0 || floor == Floor || positions.Count == 0 ? 0 : Clear();
 
@@ -416,6 +422,9 @@ internal sealed class LocationService : IDisposable
 
     /// <summary>這個陷阱標記本層是否因踩過而隱藏。</summary>
     public bool IsSteppedHidden(Vector3 p) => Config.HideSteppedTraps && stepped.Count > 0 && stepped.Covers(p);
+
+    /// <summary>把本層踩過的陷阱位置（X,Z）抄進 <paramref name="dst"/>（先清空）。</summary>
+    public void CopyStepped(List<Vector2> dst) => stepped.CopyTo(dst);
 
     private void OnDraw()
     {

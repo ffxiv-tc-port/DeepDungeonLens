@@ -1,19 +1,20 @@
 // 改寫自 BossmodReborn（BSD-3-Clause，Copyright (c) 2022-2024, Andrew Gilewsky）
 // Modules/Global/DeepDungeon/Minimap.cs；有修改（資料改由 RadarService 從遊戲狀態取得、拿掉點房間設目的地、
-// 世界座標視圖與地形）。原授權全文見 THIRD-PARTY-NOTICES.md。
+// 加畫陷阱與寶藏位置庫）。原授權全文見 THIRD-PARTY-NOTICES.md。
 using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using DeepDungeonLens.Model;
+using DeepDungeonLens.util;
 using static DeepDungeonLens.Model.ESPObject;
 using static FFXIVClientStructs.FFXIV.Client.Game.InstanceContent.InstanceContentDeepDungeon;
 
 namespace DeepDungeonLens.Radar;
 
-/// <summary>在物件表看到實體、而且放得上格子的寶箱。CellOffset 相對格子中心（像素），已夾在格內。</summary>
-public readonly record struct ChestSpot(int Room, int Slot, Vector2 CellOffset);
+/// <summary>在物件表看到實體、而且放得上格子的寶箱。CellOffset 相對格子中心（像素），已夾在格內；World 是世界座標（X,Z），給雷達的地形視圖用。</summary>
+public readonly record struct ChestSpot(int Room, int Slot, Vector2 CellOffset, Vector2 World);
 
 /// <summary>兩態都來自遊戲自己放的事件物件：還埋著（空心）、已現形（實心）。不用任何位置資料庫去猜。</summary>
 public enum HoardKind
@@ -22,10 +23,13 @@ public enum HoardKind
     Revealed
 }
 
-public readonly record struct HoardSpot(int Room, Vector2 CellOffset, HoardKind Kind);
+public readonly record struct HoardSpot(int Room, Vector2 CellOffset, HoardKind Kind, Vector2 World);
 
-/// <summary>陷阱與寶藏位置庫的一點。Confirmed＝我方確認（實色），否則可能位置（淡色）。</summary>
-public readonly record struct LocationSpot(int Room, Vector2 CellOffset, bool Trap, bool Confirmed);
+/// <summary>陷阱與寶藏位置庫的一點。Confirmed＝我方確認（實色），否則可能位置（淡色）；Clamped＝在所屬房間的格子外，只有地形視圖畫。</summary>
+public readonly record struct LocationSpot(int Room, Vector2 CellOffset, bool Clamped, bool Trap, bool Confirmed, Vector2 World);
+
+/// <summary>換層前都記住的世界座標點：石塚（<see cref="IsReturn"/>＝再生）或現形的陷阱。</summary>
+public readonly record struct RadarSpot(Vector2 World, uint BaseId, bool IsReturn);
 
 public enum MobEngagement : byte
 {
@@ -35,7 +39,9 @@ public enum MobEngagement : byte
 }
 
 /// <summary>Aggro 為 null＝資料表查不到；Approximate＝實際位置超出格子、被夾到邊上。</summary>
-public readonly record struct MobSpot(int Room, Vector2 CellOffset, bool Approximate, ESPAggroType? Aggro, MobEngagement Engagement, float FacingRad, string Name);
+/// <param name="DetectRadius">感知範圍半徑（碼，含 hitbox）；0＝已進戰鬥、不畫。視覺怪是面向扇形，其餘是圓。</param>
+/// <param name="NearRadius">視覺怪近距加寬扇形的半徑（含 hitbox）；0＝不加寬。</param>
+public readonly record struct MobSpot(int Room, Vector2 CellOffset, bool Approximate, ESPAggroType? Aggro, MobEngagement Engagement, float FacingRad, string Name, Vector2 World, float DetectRadius, float NearRadius);
 
 /// <summary>精細圖層；<see cref="Valid"/> 為假＝本層座標閘門沒過，下面全部不可用。</summary>
 public sealed class MinimapOverlay(int trailCapacity)
@@ -51,6 +57,13 @@ public sealed class MinimapOverlay(int trailCapacity)
     public readonly bool[] TrailBreak = new bool[trailCapacity];
     public int TrailCount;
     public readonly FogGrid Fog = new();
+
+    public Vector2 PlayerWorld;
+    public readonly List<RadarSpot> Cairns = [];
+    public readonly List<RadarSpot> Traps = [];
+
+    /// <summary>本層踩過的陷阱，每幀照抄。</summary>
+    public readonly List<Vector2> SpentTraps = [];
 }
 
 /// <summary>深宮地圖的繪製端：只讀 <see cref="RadarService"/> 當幀的快照，不碰遊戲記憶體。只在繪製執行緒用。</summary>
@@ -110,7 +123,14 @@ public sealed class Minimap(RadarService Data, Configuration Config)
     private const uint ColorCairnClosedRing = 0xE6F0D2AAu;
     private const uint ColorCairnClosedHalo = 0xC0000000u;
 
+    /// <summary>位置不確定的房間層級標示（還沒在物件表看過的石塚）的淡色。</summary>
+    private const uint ColorRoomLevelFaint = 0x73FFFFFFu;
+
     private const float MobRadius = 4f;
+    private const float TrapMarkerRadius = 5f, CairnIconSize = 24f;
+
+    /// <summary>視覺怪的扇形半角，與近距加寬的半角。</summary>
+    private const float SightHalfAngle = MathF.PI / 4f, SightNearHalfAngle = MathF.PI / 3f;
 
     /// <summary>「看過的範圍」以走過的路為中心往外亮多遠（碼）。</summary>
     public const float FogRevealYalms = 10f;
@@ -162,19 +182,48 @@ public sealed class Minimap(RadarService Data, Configuration Config)
         var playerPlaced = overlay is { PlayerPlaced: true };
         var playerGrid = playerPlaced ? MinimapGeometry.GridPoint(overlay!.PlayerRoom, overlay.PlayerOffset) : default;
         var radar = Config.MinimapRadar && playerPlaced;
-        RadarUnavailable = Config.MinimapRadar && !playerPlaced;
+        var terrain = Config.MinimapRadar && overlay != null && Data.Terrain is { Status: RadarTerrainStatus.Ready, Texture: not null };
+        RadarUnavailable = Config.MinimapRadar && !playerPlaced && !terrain;
+        TerrainFallback = radar && !terrain ? Data.Terrain.Status : RadarTerrainStatus.Off;
         var origin = ImGui.GetCursorScreenPos();
         var px = MinimapGeometry.PixelScale(ImGui.GetFontSize());
-        View = radar ? MinimapView.Radar(origin, playerGrid, Config.MinimapRadarRooms, px) : MinimapView.Whole(origin, px);
+        View = terrain ? WorldView(origin, overlay!, px)
+            : radar ? MinimapView.Radar(origin, playerGrid, Config.MinimapRadarRooms, px) : MinimapView.Whole(origin, px);
 
         var tex = new Textures(roomsTex, mapTex, passageTex, returnTex, bronzeTex, silverTex, goldTex, Data.PassageActive, Data.ReturnActive);
-        if (radar)
+        if (terrain)
+            DrawRadarWorld(tex, chestCounts, located, overlay!);
+        else if (radar)
             DrawRadar(tex, chestCounts, located, playerCell, overlay!, playerGrid);
         else
             DrawWhole(tex, chestCounts, located, playerCell, overlay, playerPlaced && Config.MinimapPlayerPosition, playerGrid);
     }
 
+    private MinimapView WorldView(Vector2 origin, MinimapOverlay overlay, float px)
+    {
+        if (Config.MinimapRadarView == RadarViewMode.WholeFloor)
+        {
+            Span<Vector2> centers = stackalloc Vector2[RoomCoords.NumRooms];
+            ExistingCenters(centers);
+            if (MinimapGeometry.FloorBounds(centers, MinimapGeometry.RoomYalms * 0.5f, out var min, out var max))
+                return MinimapView.FloorWorld(origin, min, max, Config.MinimapRadarRooms, px);
+        }
+        return MinimapView.RadarWorld(origin, overlay.PlayerWorld, Config.MinimapRadarRooms, px);
+    }
+
+    // 本層存在的房間的中心；不存在的填 NaN。
+    private void ExistingCenters(Span<Vector2> dst)
+    {
+        for (var i = 0; i < dst.Length; ++i)
+            dst[i] = RoomExists(i) ? Data.Coords.Centers[i] : new Vector2(float.NaN);
+    }
+
+    private bool RoomExists(int room) => (byte)Rooms[room] != 0;
+
     public MinimapView View { get; private set; }
+
+    /// <summary>雷達開著、但這一幀沒用地形畫的原因；<see cref="RadarTerrainStatus.Off"/>＝沒有退回。</summary>
+    public RadarTerrainStatus TerrainFallback { get; private set; }
 
     /// <summary>設定開了雷達模式，但這一幀拿不到本人的格內位置，所以畫的是整張地圖。</summary>
     public bool RadarUnavailable { get; private set; }
@@ -349,10 +398,212 @@ public sealed class Minimap(RadarService Data, Configuration Config)
         }
     }
 
-    private static Vector2 SpotScreen(Vector2 cellScreen, float zoom, Vector2 cellOffset)
-        => cellScreen + (new Vector2(CellHalfPixels) + cellOffset) * zoom;
+    /// <summary>雷達的地形視圖：真實的牆與通道，自己、怪、寶箱、寶藏、陷阱、石塚都畫在世界座標上。</summary>
+    /// <remarks>房間層級的標示（還沒找到的寶箱、敵人數、沒看過的石塚）沒有世界座標，畫在以房間中心為中心、與整張地圖同大的一格虛擬框裡。</remarks>
+    private void DrawRadarWorld(in Textures tex, int[] chestCounts, int[] located, MinimapOverlay overlay)
+    {
+        var view = View;
+        ImGui.InvisibleButton("###ddradar", view.Size);
+        Span<Vector2> centers = stackalloc Vector2[RoomCoords.NumRooms];
+        ExistingCenters(centers);
+        var mouse = ImGui.GetMousePos();
+        var hoveredRoom = ImGui.IsItemHovered() ? MinimapGeometry.NearestRoomCenter(view.ToGrid(mouse), centers, Data.Coords.Tolerance) : -1;
 
-    private Vector2 MobScreen(in MobSpot m) => View.ToScreen(MinimapGeometry.GridPoint(m.Room, m.CellOffset));
+        var dl = ImGui.GetWindowDrawList();
+        var min = view.Origin;
+        var max = view.Origin + view.Size;
+        var px = view.Scale;
+        var halfBox = new Vector2(CellHalfPixels * px);
+        string? hoveredHoardTooltip = null;
+        var hoveredEnemies = 0;
+
+        dl.AddRectFilled(min, max, ColorRadarBackground);
+        dl.PushClipRect(min, max, true);
+        try
+        {
+            DrawTerrain(dl, Data.Terrain, view);
+            if (Config.MinimapExploredTrail)
+                DrawTrailWorld(dl, Data.Trail, view);
+            if (Config.MinimapShowMobs && Config.MinimapRadarDetection)
+                DrawDetectionRanges(dl, overlay, view);
+            DrawTraps(dl, overlay, view);
+
+            var passageSeen = false;
+            var returnSeen = false;
+            foreach (var s in overlay.Cairns)
+            {
+                returnSeen |= s.IsReturn;
+                passageSeen |= !s.IsReturn;
+            }
+
+            // 石塚全部先畫完再畫寶箱：相鄰房間的框會重疊，同一圈迴圈裡畫會蓋住上一間的寶箱。
+            for (var i = 0; i < centers.Length; ++i)
+            {
+                if (!float.IsFinite(centers[i].X))
+                    continue;
+                var iconAt = view.ToScreen(centers[i]) - halfBox + new Vector2(28f, 44f) * px;
+                if (Rooms[i].HasFlag(RoomFlags.Passage) && !passageSeen)
+                    DrawCairnIcon(dl, tex.Passage, tex.PassageActive, iconAt, 32f * px, ColorRoomLevelFaint);
+                if (Rooms[i].HasFlag(RoomFlags.Return) && !returnSeen)
+                    DrawCairnIcon(dl, tex.Return, tex.ReturnActive, iconAt, 32f * px, ColorRoomLevelFaint);
+            }
+            var cairn = CairnIconSize * px;
+            foreach (var s in overlay.Cairns)
+                DrawCairnIcon(dl, s.IsReturn ? tex.Return : tex.Passage, s.IsReturn ? tex.ReturnActive : tex.PassageActive, view.ToScreen(s.World) - new Vector2(cairn * 0.5f), cairn);
+
+            for (var i = 0; i < centers.Length; ++i)
+            {
+                if (!float.IsFinite(centers[i].X))
+                    continue;
+                var cellScreen = view.ToScreen(centers[i]) - halfBox;
+                DrawLocations(i, cellScreen, px);
+                DrawChests(i, cellScreen, px, chestCounts, located, tex);
+                var hoardTooltip = DrawHoards(i, cellScreen, px);
+                var enemies = DrawEnemyCount(i, cellScreen, px);
+                if (i == hoveredRoom)
+                {
+                    hoveredHoardTooltip = hoardTooltip;
+                    hoveredEnemies = enemies;
+                }
+            }
+
+            DrawMobs(dl, overlay);
+            DrawPlayer(view.ToScreen(overlay.PlayerWorld), Data.PlayerRotation, Config.MinimapPlayerMarkerScale * px);
+        }
+        finally
+        {
+            dl.PopClipRect();
+        }
+        dl.AddRect(min, max, ColorRadarBorder, 0f, ImDrawFlags.None, px);
+
+        if (hoveredRoom >= 0)
+        {
+            var tip = RoomTooltip(hoveredRoom, chestCounts, located, hoveredHoardTooltip, hoveredEnemies, HoveredMobTooltip(overlay, mouse));
+            if (tip != null)
+                ImGui.SetTooltip(tip);
+        }
+    }
+
+    // 整張一次畫，或只畫看過的格子（每列連續的一段一次）。
+    private static void DrawTerrain(ImDrawListPtr dl, RadarTerrain terrain, MinimapView view)
+    {
+        var handle = terrain.Texture!.Handle;
+        var origin = terrain.Origin;
+        var size = terrain.Size;
+        if (terrain.Reveal is not { } mask)
+        {
+            dl.AddImage(handle, view.ToScreen(origin), view.ToScreen(origin + size));
+            return;
+        }
+
+        var (x0, y0, x1, y1) = mask.CellRange(view.ToGrid(view.Origin), view.ToGrid(view.Origin + view.Size));
+        for (var y = y0; y < y1; ++y)
+        {
+            var x = x0;
+            while (mask.NextRun(y, ref x, x1, out var start, out var end))
+            {
+                var w0 = Vector2.Clamp(mask.Origin + new Vector2(start, y) * mask.CellYalms, origin, origin + size);
+                var w1 = Vector2.Clamp(mask.Origin + new Vector2(end, y + 1) * mask.CellYalms, origin, origin + size);
+                if (w1.X > w0.X && w1.Y > w0.Y)
+                    dl.AddImage(handle, view.ToScreen(w0), view.ToScreen(w1), (w0 - origin) / size, (w1 - origin) / size);
+            }
+        }
+    }
+
+    private static void DrawTrailWorld(ImDrawListPtr dl, TrailRecorder trail, MinimapView view)
+    {
+        var n = trail.Count;
+        if (_trailScreenScratch.Length < n)
+            _trailScreenScratch = new Vector2[trail.Capacity];
+        var pts = _trailScreenScratch;
+        for (var i = 0; i < n; ++i)
+            pts[i] = view.ToScreen(new Vector2(trail.X(i), trail.Z(i)));
+        PolylineRuns(dl, pts, pts.AsSpan(0, n), trail.Breaks, view.Scale);
+    }
+
+    /// <summary>還沒發現你的怪的感知範圍：視覺＝面向扇形（近距加寬）、其餘＝圓；細外框＋很淡的填色。</summary>
+    /// <remarks>近距加寬時外框畫成聯集的一條閉合路徑，填色拆成主扇形加兩側不重疊的窄扇形，重疊處才不會疊色。</remarks>
+    private static void DrawDetectionRanges(ImDrawListPtr dl, MinimapOverlay overlay, MinimapView view)
+    {
+        var lo = view.ToGrid(view.Origin);
+        var hi = view.ToGrid(view.Origin + view.Size);
+        var thick = view.Scale;
+        foreach (var m in overlay.Mobs)
+        {
+            var r = m.DetectRadius;
+            if (!(r > 0f) || m.World.X + r < lo.X || m.World.X - r > hi.X || m.World.Y + r < lo.Y || m.World.Y - r > hi.Y)
+                continue;
+            var c = view.ToScreen(m.World);
+            var rs = r * view.Zoom;
+            var col = MobColor(m.Aggro) & 0x00FFFFFFu;
+            var fill = col | 0x1E000000u;
+            var line = col | 0xB4000000u;
+            if (m.Aggro != ESPAggroType.Sight)
+            {
+                dl.AddCircleFilled(c, rs, fill, 24);
+                dl.AddCircle(c, rs, line, 24, thick);
+                continue;
+            }
+
+            var (a0, a1) = MinimapGeometry.ConeScreenArc(m.FacingRad, SightHalfAngle);
+            var (w0, w1) = MinimapGeometry.ConeScreenArc(m.FacingRad, SightNearHalfAngle);
+            var ns = m.NearRadius * view.Zoom;
+            var widened = ns > 0f;
+            dl.PathLineTo(c);
+            dl.PathArcTo(c, rs, a0, a1, 12);
+            dl.PathFillConvex(fill);
+            if (widened)
+            {
+                dl.PathLineTo(c);
+                dl.PathArcTo(c, ns, w0, a0, 4);
+                dl.PathFillConvex(fill);
+                dl.PathLineTo(c);
+                dl.PathArcTo(c, ns, a1, w1, 4);
+                dl.PathFillConvex(fill);
+            }
+            dl.PathLineTo(c);
+            if (widened)
+                dl.PathArcTo(c, ns, w0, a0, 4);
+            dl.PathArcTo(c, rs, a0, a1, 12);
+            if (widened)
+                dl.PathArcTo(c, ns, a1, w1, 4);
+            dl.PathStroke(line, ImDrawFlags.Closed, thick);
+        }
+    }
+
+    // 現形的陷阱＝實心菱形（分色同疊加層）；踩過的＝灰色空心。
+    private static void DrawTraps(ImDrawListPtr dl, MinimapOverlay overlay, MinimapView view)
+    {
+        var px = view.Scale;
+        var r = TrapMarkerRadius * px;
+        foreach (var t in overlay.SpentTraps)
+            Diamond(dl, view.ToScreen(t), r, ColorUnknown, false, px);
+        foreach (var t in overlay.Traps)
+        {
+            var spent = false;
+            foreach (var s in overlay.SpentTraps)
+                spent |= Vector2.DistanceSquared(s, t.World) <= 4f;
+            if (!spent)
+                Diamond(dl, view.ToScreen(t.World), r, DataIds.TrapColors.GetValueOrDefault(t.BaseId, 0xFF0000FFu), true, px);
+        }
+    }
+
+    private static void Diamond(ImDrawListPtr dl, Vector2 c, float r, uint col, bool filled, float px)
+    {
+        var n = c - new Vector2(0, r);
+        var e = c + new Vector2(r, 0);
+        var s = c + new Vector2(0, r);
+        var w = c - new Vector2(r, 0);
+        if (filled)
+            dl.AddQuadFilled(n, e, s, w, col);
+        dl.AddQuad(n, e, s, w, ColorShadow, 2.5f * px);
+        dl.AddQuad(n, e, s, w, filled ? 0xFF000000u : col, (filled ? 1f : 1.5f) * px);
+    }
+
+    private Vector2 SpotScreen(Vector2 cellScreen, float zoom, Vector2 cellOffset, Vector2 world)
+        => View.IsWorld ? View.ToScreen(world) : cellScreen + (new Vector2(CellHalfPixels) + cellOffset) * zoom;
+
+    private Vector2 MobScreen(in MobSpot m) => View.ToScreen(View.IsWorld ? m.World : MinimapGeometry.GridPoint(m.Room, m.CellOffset));
 
     private int DrawEnemyCount(int room, Vector2 cellScreen, float zoom)
     {
@@ -427,11 +678,16 @@ public sealed class Minimap(RadarService Data, Configuration Config)
         for (var i = 0; i < n; ++i)
             pts[i] = view.ToScreen(grid[i]);
 
+        PolylineRuns(dl, pts, grid, overlay.TrailBreak.AsSpan(0, n), view.Scale);
+    }
+
+    private static void PolylineRuns(ImDrawListPtr dl, Vector2[] screen, ReadOnlySpan<Vector2> points, ReadOnlySpan<bool> breaks, float scale)
+    {
         var from = 0;
-        while (MinimapGeometry.NextTrailRun(grid, overlay.TrailBreak.AsSpan(0, n), ref from, out var start, out var count))
+        while (MinimapGeometry.NextTrailRun(points, breaks, ref from, out var start, out var count))
         {
-            dl.AddPolyline(ref pts[start], count, ColorShadow, ImDrawFlags.None, 3f * view.Scale);
-            dl.AddPolyline(ref pts[start], count, ColorTrail, ImDrawFlags.None, 1.5f * view.Scale);
+            dl.AddPolyline(ref screen[start], count, ColorShadow, ImDrawFlags.None, 3f * scale);
+            dl.AddPolyline(ref screen[start], count, ColorTrail, ImDrawFlags.None, 1.5f * scale);
         }
     }
 
@@ -449,8 +705,8 @@ public sealed class Minimap(RadarService Data, Configuration Config)
             var m = mobs[i];
             var c = MobScreen(m);
             var col = MobColor(m.Aggro);
-            // 位置超出格子＝只是大概（淡色）；在格子裡＝實際位置（實色）
-            if (m.Approximate)
+            // 位置超出格子＝只是大概（淡色）；在格子裡、或畫在世界座標上＝實際位置（實色）
+            if (m.Approximate && !view.IsWorld)
                 col = (col & 0x00FFFFFFu) | 0x70000000u;
 
             if (m.Aggro == ESPAggroType.Sight)
@@ -531,7 +787,7 @@ public sealed class Minimap(RadarService Data, Configuration Config)
             _ => "還沒發現你",
         };
         var line = string.Format("{0}：{1}，{2}", m.Name.Length > 0 ? m.Name : "?", aggro, state);
-        return m.Approximate
+        return m.Approximate && !view.IsWorld
             ? $"{line}\n{"在所屬房間的格子外，地圖上的位置只是大概。"}"
             : line;
     }
@@ -552,7 +808,7 @@ public sealed class Minimap(RadarService Data, Configuration Config)
                 if (s.Room != room)
                     continue;
 
-                var screen = SpotScreen(cellScreen, zoom, s.CellOffset) - new Vector2(icon * 0.5f);
+                var screen = SpotScreen(cellScreen, zoom, s.CellOffset, s.World) - new Vector2(icon * 0.5f);
                 if (s.Slot == UnknownChestSlot)
                     dl.AddText(screen + new Vector2(icon * 0.25f, 0f), ColorUnknown, "?");
                 else
@@ -661,11 +917,11 @@ public sealed class Minimap(RadarService Data, Configuration Config)
         var faint = Math.Clamp(Config.UnconfirmedMarkerAlpha, 0.05f, 1f);
         foreach (var s in spots)
         {
-            if (s.Room != room)
+            if (s.Room != room || (s.Clamped && !View.IsWorld))
                 continue;
             var color = s.Trap ? Config.LocTrapColor : Config.LocHoardColor;
             var alpha = (s.Confirmed ? 1f : faint) * MathF.Max((color >> 24) / 255f, 0.5f);
-            var center = SpotScreen(cellScreen, zoom, s.CellOffset);
+            var center = SpotScreen(cellScreen, zoom, s.CellOffset, s.World);
             dl.AddCircle(center, r, ScaleAlpha(ColorCountShadow, alpha), 12, 2.6f * View.Scale);
             dl.AddCircle(center, r, ScaleAlpha(color | 0xFF000000u, alpha), 12, 1.3f * View.Scale);
         }
@@ -687,7 +943,7 @@ public sealed class Minimap(RadarService Data, Configuration Config)
                 continue;
 
             // 與 DrawChests 同一套換算
-            var center = SpotScreen(cellScreen, zoom, s.CellOffset);
+            var center = SpotScreen(cellScreen, zoom, s.CellOffset, s.World);
 
             var r = HoardMarkerRadius * View.Scale;
 

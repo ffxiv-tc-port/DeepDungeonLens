@@ -238,8 +238,10 @@ public class ESPObject
      */
     public float AggroDistance()
     {
-        return HitboxRadius + (Type == ESPType.Mimic && DeepDungeonUtil.InPotD ? 14f : 10f);
+        return AggroDistance(HitboxRadius, Type == ESPType.Mimic && DeepDungeonUtil.InPotD);
     }
+
+    public static float AggroDistance(float hitboxRadius, bool potdMimic) => hitboxRadius + (potdMimic ? 14f : 10f);
 
     public ESPAggroType AggroType()
     {

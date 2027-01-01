@@ -62,7 +62,7 @@ SOFTWARE.
 
 ## BossmodReborn（BSD-3-Clause）
 
-來源：BossmodReborn（ffxiv_bossmod 的分支，經 ffxiv-tc-port/BossmodReborn）。用到：深宮地圖（`DeepDungeonLens/Radar/`）改寫自其深層迷宮小地圖 `BossMod/Modules/Global/DeepDungeon/` 的 `Minimap.cs`、`MinimapGeometry.cs`、`LevelData.cs`、`LoadedFloors.cs`（房間座標資料照錄），以及 `AutoClear.cs` 的房間座標校驗與寶箱計數；有修改（拿掉自動化、目標房間、地形與世界座標視圖，資料改為每幀直接讀遊戲狀態，字串換成繁體中文）。
+來源：BossmodReborn（ffxiv_bossmod 的分支，經 ffxiv-tc-port/BossmodReborn）。用到：深宮地圖（`DeepDungeonLens/Radar/`）改寫自其深層迷宮小地圖 `BossMod/Modules/Global/DeepDungeon/` 的 `Minimap.cs`、`MinimapGeometry.cs`、`MinimapLayers.cs`、`MinimapTerrain.cs`（照錄）、`LevelData.cs`、`LoadedFloors.cs`（房間座標資料照錄），以及 `AutoClear.cs` 的房間座標校驗、寶箱計數與雷達地形；有修改（拿掉自動化與目標房間，資料改為每幀直接讀遊戲狀態，字串換成繁體中文）。地形圖 `DeepDungeonLens/Radar/terrain.zip` 是 `BossMod/Pathfinding/ObstacleMaps/` 裡深層迷宮的障礙圖原檔，由 `tools/radar_terrain_build.py` 挑出、去重複後打包。
 
 ```
 BSD 3-Clause License

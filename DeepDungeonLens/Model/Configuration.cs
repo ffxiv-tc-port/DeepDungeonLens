@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Dalamud.Configuration;
+using DeepDungeonLens.Radar;
 
 namespace DeepDungeonLens.Model;
 
@@ -77,16 +78,19 @@ public class Configuration : IPluginConfiguration
     public int MobInfoFontSize { get; set; } = 16;
     public float MobInfoOpacity { get; set; } = 1f;
 
-    // DD-13 深宮地圖：預設關，因為 BossmodReborn 的深宮自動化預設也畫同一張小地圖；子選項沿用 BMR 預設。
+    // DD-13 深宮地圖：預設關，因為 BossmodReborn 的深宮自動化預設也畫同一張小地圖；雷達預設整層全部畫出。
     public bool EnableRadar { get; set; } = false;
-    public bool MinimapRadar { get; set; } = false;
-    public float MinimapRadarRooms { get; set; } = 3f;
+    public bool MinimapRadar { get; set; } = true;
+    public RadarViewMode MinimapRadarView { get; set; } = RadarViewMode.WholeFloor;
+    public float MinimapRadarRooms { get; set; } = 5f;
+    public bool MinimapRadarDetection { get; set; } = true;
+    public bool MinimapRadarSeenOnly { get; set; } = false;
     public bool MinimapPlayerPosition { get; set; } = true;
     public float MinimapPlayerMarkerScale { get; set; } = 0.7f;
     public bool MinimapShowMobs { get; set; } = true;
     public bool MinimapShowRoomEnemies { get; set; } = true;
     public bool MinimapShowHoard { get; set; } = true;
-    public bool MinimapExploredTrail { get; set; } = true;
+    public bool MinimapExploredTrail { get; set; } = false;
     public bool MinimapShowLocations { get; set; } = true;
 
     // DD-06～08 陷阱與寶藏位置（預設值照 PalacePal）。

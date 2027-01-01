@@ -158,14 +158,14 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
             conf.EnableRadar = enableRadar;
             Config.Save();
         }
-        TcUi.InfoMarker("另開一個視窗畫這一層的房間格地圖：寶箱、埋藏的寶藏、敵人位置與走過的路（改寫自 BossmodReborn 深層迷宮自動化的小地圖）。\n\nBossmodReborn 的深層迷宮自動化預設也會畫同一張小地圖，兩邊都開會重複顯示；要用這裡的，可以在 BossmodReborn 那邊關掉「啟用小地圖」。");
+        TcUi.InfoMarker("另開一個視窗畫這一層的地圖：寶箱、埋藏的寶藏、敵人位置與走過的路；有地形資料的樓層畫出真實的牆與通道，沒有的畫房間格（改寫自 BossmodReborn 深層迷宮自動化的小地圖）。\n\nBossmodReborn 的深層迷宮自動化預設也會畫同一張小地圖，兩邊都開會重複顯示；要用這裡的，可以在 BossmodReborn 那邊關掉「啟用小地圖」。");
         var minimapPlayerPosition = conf.MinimapPlayerPosition;
         if (ImGui.Checkbox("在小地圖上顯示自己的確切位置", ref minimapPlayerPosition))
         {
             conf.MinimapPlayerPosition = minimapPlayerPosition;
             Config.Save();
         }
-        TcUi.InfoMarker("把自己的箭頭畫在房間裡實際站的位置、朝向面對的方向，而不是固定在房間格子正中央。與寶箱標記用同一套定位。\n\n需要這一層的內建房間座標對得上；對不上時箭頭會回到所在房間的正中央。");
+        TcUi.InfoMarker("把自己的箭頭畫在房間裡實際站的位置、朝向面對的方向，而不是固定在房間格子正中央。與寶箱標記用同一套定位。\n\n需要這一層的內建房間座標對得上；對不上時箭頭會回到所在房間的正中央。\n\n只影響房間格畫法：雷達畫真實地形時，箭頭一律在實際位置。");
         var markerScale = conf.MinimapPlayerMarkerScale;
         ImGui.SetNextItemWidth(TcUi.Px(150));
         if (ImGui.SliderFloat("玩家標記大小", ref markerScale, 0.4f, 1.5f, "%.2f"))
@@ -200,22 +200,30 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
             conf.MinimapExploredTrail = minimapExploredTrail;
             Config.Save();
         }
+        TcUi.InfoMarker("把這一層走過的路畫成一條細綠線，並把路線周圍稍微調亮，大致呈現這一層已經看過的部分。每換一層就清空，不會存檔。\n\n這是依你自己走過的路推出來的，不是真正的牆壁：超出房間格子的通道會被擠在那一格的邊上。");
         Toggle("在小地圖上標出陷阱與寶藏的位置", () => conf.MinimapShowLocations, v => conf.MinimapShowLocations = v);
         TcUi.InfoMarker("把「陷阱與寶藏」分頁的位置畫成小圓圈：淡色＝可能位置、實色＝你自己確認過的；顏色與隱藏規則照該分頁的設定。只畫落在這一層房間裡的點，需要這一層的房間座標對得上；PalacePal 在線時不畫。");
-        TcUi.InfoMarker("把這一層走過的路畫成一條細綠線，並把路線周圍稍微調亮，大致呈現這一層已經看過的部分。每換一層就清空，不會存檔。\n\n這是依你自己走過的路推出來的，不是真正的牆壁：超出房間格子的通道會被擠在那一格的邊上。");
-        var minimapRadar = conf.MinimapRadar;
-        if (ImGui.Checkbox("雷達模式：以自己為中心放大小地圖", ref minimapRadar))
+        Toggle("雷達模式：畫出真實的牆與通道", () => conf.MinimapRadar, v => conf.MinimapRadar = v);
+        TcUi.InfoMarker("有地形資料的樓層，畫出真實的牆與通道（亮線＝牆、灰色＝可以走、深色＝擋住），而且只畫這一層實際存在的通道；自己、敵人、寶箱、寶藏、陷阱與石塚都畫在實際位置。還沒找到位置的寶箱、各房間敵人數、還沒看過的石塚（淡色）畫在房間中心附近。\n\n沒有地形資料的樓層（死者宮殿 141～150 層、171～200 層、巡禮道）退回以自己為中心的房間格，並在地圖下方註明原因。\n\n需要這一層的房間座標對得上；對不上時顯示整張房間格地圖。");
+        var radarView = (int)conf.MinimapRadarView;
+        ImGui.SetNextItemWidth(TcUi.Px(150));
+        if (ImGui.Combo("雷達模式：視角", ref radarView, "整層（固定）\0跟隨自己\0"))
         {
-            conf.MinimapRadar = minimapRadar;
+            conf.MinimapRadarView = (Radar.RadarViewMode)radarView;
             Config.Save();
         }
+        TcUi.InfoMarker("只影響畫得出真實地形的樓層。整層：畫面固定、放得下這一層所有房間，自己的箭頭在上面移動。跟隨自己：以自己為中心，跟著移動。");
         var radarRooms = conf.MinimapRadarRooms;
         ImGui.SetNextItemWidth(TcUi.Px(150));
         if (ImGui.SliderFloat("雷達模式：橫向顯示幾格房間", ref radarRooms, 2f, 5f, "%.1f"))
             conf.MinimapRadarRooms = Math.Clamp(radarRooms, 2f, 5f);
         if (ImGui.IsItemDeactivatedAfterEdit())
             Config.Save();
-        TcUi.InfoMarker("雷達畫面橫向放得下幾格房間。3＝自己所在的房間加上相鄰的房間；5＝與整張地圖同比例。");
+        TcUi.InfoMarker("雷達畫面橫向放得下幾格房間。3＝自己所在的房間加上相鄰的房間；5＝與整張地圖同比例。\n\n視角選「整層」時，這是樓層很小時最多放大到幾格；樓層比這個大就縮到放得下整層。");
+        Toggle("雷達模式：畫出敵人的感知範圍", () => conf.MinimapRadarDetection, v => conf.MinimapRadarDetection = v);
+        TcUi.InfoMarker("只影響畫得出真實地形的樓層，而且要開著「在小地圖上標出敵人的位置」。還沒發現你的敵人，畫出會發現你的範圍：視覺型是面前的扇形（靠近身邊較寬），接近型與聽覺型是圓圈，顏色與敵人的點相同。已經在戰鬥中的不畫。");
+        Toggle("雷達模式：只畫看過的地形", () => conf.MinimapRadarSeenOnly, v => conf.MinimapRadarSeenOnly = v);
+        TcUi.InfoMarker("只影響畫得出真實地形的樓層。開著時只畫這一層走過的路 15 碼以內的地形，其餘留黑，走到才亮；每換一層清空，不會存檔。關掉就一次畫出整層。");
     }
 
     private void DrawImportSection()

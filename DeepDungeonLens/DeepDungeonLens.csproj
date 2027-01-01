@@ -50,6 +50,11 @@
     </ItemGroup>
 
     <ItemGroup>
+        <!-- 雷達的障礙圖，由 tools/radar_terrain_build.py 從 BossmodReborn 打包。 -->
+        <EmbeddedResource Include="Radar\terrain.zip" LogicalName="DeepDungeonLens.Radar.terrain.zip" />
+    </ItemGroup>
+
+    <ItemGroup>
       <EmbeddedResource Update="Data\Strings.resx">
         <Generator>ResXFileCodeGenerator</Generator>
         <LastGenOutput>Strings.Designer.cs</LastGenOutput>
