@@ -21,9 +21,10 @@ public class FloorDetails
     private readonly List<Pomander> usedPomanders = [];
     public int CurrentFloor;
     public DateTime FloorStartTime;
-    public bool HoardFound;
+    public readonly HoardFloorState Hoard = new();
+    public bool HoardFound => Hoard.Found;
     /// <summary>感知魔陶器的結果：true 有、false 沒有、null 不知道。</summary>
-    public bool? HoardOnFloor;
+    public bool? HoardOnFloor => Hoard.OnFloor;
     public bool TrapsRemoved;
     public bool MapRevealed;
     public DateTime NextRespawn;
@@ -37,7 +38,7 @@ public class FloorDetails
         ChestAttempts.Clear();
         DoubleChests.Clear();
         CurrentFloor = 0;
-        HoardOnFloor = null;
+        Hoard.Reset();
         TrapsRemoved = false;
         MapRevealed = false;
     }
@@ -62,8 +63,7 @@ public class FloorDetails
             floorEffects.Add(Pomander.Flight);
 
         usedPomanders.Clear();
-        HoardFound = false;
-        HoardOnFloor = null;
+        Hoard.Reset();
         TrapsRemoved = false;
         MapRevealed = false;
         CurrentFloor++;

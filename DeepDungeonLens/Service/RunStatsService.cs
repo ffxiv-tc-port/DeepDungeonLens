@@ -57,6 +57,11 @@ public sealed class RunStatsService : IDisposable
     public StatCounters Session { get; private set; } = new();
     public string? SessionKey { get; private set; }
 
+    // 本次登入的計數，依深宮分開；登入角色時清空（插件中途載入＝從載入起算），不存檔。
+    private readonly Dictionary<string, StatCounters> login = new();
+
+    public readonly HoardAchievement Achievement = new();
+
     public RunStatsService()
     {
         path = Path.Combine(PluginService.PluginInterface.GetPluginConfigDirectory(), FileName);
@@ -67,12 +72,14 @@ public sealed class RunStatsService : IDisposable
     {
         PluginService.GameInventory.ItemChangedExplicit += OnItemChanged;
         PluginService.GameInventory.ItemRemovedExplicit += OnItemRemoved;
+        PluginService.ClientState.Login += OnLogin;
     }
 
     public void Dispose()
     {
         PluginService.GameInventory.ItemChangedExplicit -= OnItemChanged;
         PluginService.GameInventory.ItemRemovedExplicit -= OnItemRemoved;
+        PluginService.ClientState.Login -= OnLogin;
 
         try
         {
@@ -88,6 +95,36 @@ public sealed class RunStatsService : IDisposable
     }
 
     public DungeonStats? Get(string key) => data.Dungeons.GetValueOrDefault(key);
+
+    /// <summary>這次登入還沒進過這個深宮＝null。</summary>
+    public StatCounters? GetLogin(string key) => login.GetValueOrDefault(key);
+
+    /// <summary>現在人在這個深宮裡。</summary>
+    public bool IsCurrent(string key) => currentKey == key;
+
+    public LegacyHoardFarmStats? LegacyHoardFarm => data.Legacy?.HoardFarm;
+
+    private void OnLogin() => login.Clear();
+
+    /// <summary>取代、不累加。回 false＝統計檔這次不能寫。</summary>
+    public bool SetLegacyHoardFarm(LegacyHoardFarmStats stats)
+    {
+        if (writeBlocked) return false;
+        (data.Legacy ??= new LegacyStats()).HoardFarm = stats;
+        dirty = true;
+        Flush();
+        return true;
+    }
+
+    /// <summary>歸零這個深宮的累計與本次登入計數；每層用時、最高樓層與舊 HoardFarm 的數字不動。</summary>
+    public void ResetCounters(string key)
+    {
+        login.Remove(key);
+        if (!data.Dungeons.TryGetValue(key, out var d)) return;
+        d.Total = new StatCounters();
+        dirty = true;
+        Flush();
+    }
 
     private DungeonStats? Current => currentKey == null ? null : GetOrAdd(currentKey);
 
@@ -108,6 +145,9 @@ public sealed class RunStatsService : IDisposable
         if (current == null) return;
         change(Session);
         change(current.Total);
+        if (!login.TryGetValue(currentKey!, out var sinceLogin))
+            login[currentKey!] = sinceLogin = new StatCounters();
+        change(sinceLogin);
         dirty = true;
     }
 
@@ -147,12 +187,10 @@ public sealed class RunStatsService : IDisposable
         var current = Current;
         if (current == null || seconds < 0) return;
 
-        Session.Seconds += seconds;
-        current.Total.Seconds += seconds;
+        Bump(c => c.Seconds += seconds);
         if (completed)
         {
-            Session.FloorsCleared++;
-            current.Total.FloorsCleared++;
+            Bump(static c => c.FloorsCleared++);
             if (trusted && seconds is > 0 and <= 3600)
             {
                 if (!current.Floors.TryGetValue(floor, out var stat))
@@ -174,7 +212,12 @@ public sealed class RunStatsService : IDisposable
     public void OnMagiciteUsed(int count) { if (count > 0) Bump(c => c.Magicite += count); }
     public void OnTrapTriggered() => Bump(static c => c.Traps++);
     public void OnRevive() => Bump(static c => c.Revives++);
-    public void OnHoardFound() => Bump(static c => c.HoardFound++);
+
+    public void OnHoardFound()
+    {
+        Bump(static c => c.HoardFound++);
+        Achievement.MarkStale();
+    }
 
     public void OnHoardSensed(bool onFloor)
     {

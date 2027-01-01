@@ -74,7 +74,8 @@ IDS_SPEC = [
     ('return_eobj', 'EObjName', 'Singular', [2007187, 2009506, 2013286, 2014755]),
     ('coffer_legend_addon', 'Addon', 'Text', [10420, 10421, 10422]),
     ('log_messages', 'LogMessage', 'Text', [7222, 7255, 7256, 7270, 7272, 7273, 7274, 7275, 7276, 9208, 9218]),
-    ('status', 'Status', 'Name', _R(1088, 1097) + [1549]),
+    ('status', 'Status', 'Name', _R(1088, 1097) + [1496, 1549]),
+    ('achievement', 'Achievement', 'Name', [3184]),
 ]
 # 全表收錄（名稱非空的列），各附一個一定要在的校準列。
 IDS_SHEETS = [
@@ -1188,7 +1189,7 @@ def selftest():
         bn = {**named['BNpcName'], **{i: 'm' for i in CALIB_SIGHT + [9001, 42, 5479]}}
         csvw('BNpcName', ['#', 'Singular'], sorted(bn.items()))
         for sheet, colname in (('Action', 'Name'), ('EObjName', 'Singular'), ('Addon', 'Text'),
-                               ('LogMessage', 'Text'), ('Status', 'Name')):
+                               ('LogMessage', 'Text'), ('Status', 'Name'), ('Achievement', 'Name')):
             csvw(sheet, ['#', colname], sorted(named[sheet].items()))
         csvw('TerritoryType', ['#', 'Name', 'ContentFinderCondition', 'TerritoryIntendedUse'],
              [(561, 'dd1', 174, 31), (562, 'town', 0, 1)])

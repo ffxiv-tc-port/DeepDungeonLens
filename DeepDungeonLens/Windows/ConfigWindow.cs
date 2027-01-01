@@ -245,6 +245,10 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
         TcUi.InfoMarker($"多數人不必按這顆：親眼確認過的點由上面的按鈕匯入，沒看過的下載點在線上模式進深宮時會重新下載。\n" +
                         $"只有想把 PalacePal 舊資料庫（palace-pal.data.sqlite3）裡看過、但沒確認的點也搬過來才需要。本插件讀不了 sqlite，要先在電腦上用 Python 工具 pp_sqlite_export.py 轉成 {LegacyImport.PalacePalExportFile}，放進 pluginConfigs 裡的 DeepDungeonLens 資料夾再按。\n" +
                         "再按一次不會重複加點。");
+        if (ImGui.Button("匯入 HoardFarm 累計統計"))
+            LegacyImport.ImportHoardFarm();
+        TcUi.InfoMarker("只搬趟數、找到的寶藏數與時間三個累計數字，在「統計」分頁單獨一行顯示，不和本插件的計數相加。只讀、不改 HoardFarm 的檔案，HoardFarm 移除後也能匯入。\n" +
+                        "再按一次是取代，不會重複累加。自動刷寶的設定不搬（本插件不做自動進出副本）。");
         var done = LegacyImport.MigratedSummary();
         if (done != null)
             TcUi.Status(TcTone.Unknown, done);

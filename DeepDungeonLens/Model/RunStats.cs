@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace DeepDungeonLens.Model;
@@ -57,6 +58,39 @@ public sealed class StatsFile
 {
     public int Version { get; set; } = 1;
     public Dictionary<string, DungeonStats> Dungeons { get; set; } = new();
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LegacyStats? Legacy { get; set; }
+}
+
+public sealed class LegacyStats
+{
+    public LegacyHoardFarmStats? HoardFarm { get; set; }
+}
+
+/// <summary>
+/// 舊 HoardFarm 的累計：趟數＝自動流程決定退出的次數，時間含趕路，口徑和本插件不同，只單獨顯示、不相加。null＝沒搬到。
+/// </summary>
+public sealed class LegacyHoardFarmStats
+{
+    public int? Runs { get; set; }
+    public int? FoundHoards { get; set; }
+    public int? Seconds { get; set; }
+
+    [JsonIgnore]
+    public bool HasAny => Runs != null || FoundHoards != null || Seconds != null;
+
+    /// <summary>root＝HoardFarm.json 的內容。鍵不存在、不是整數或是負數，那一欄就是 null。</summary>
+    public static LegacyHoardFarmStats Parse(JsonElement root)
+    {
+        int? Read(string name) =>
+            root.ValueKind == JsonValueKind.Object && root.TryGetProperty(name, out var v)
+            && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var i) && i >= 0
+                ? i
+                : null;
+
+        return new() { Runs = Read("OverallRuns"), FoundHoards = Read("OverallFoundHoards"), Seconds = Read("OverallTime") };
+    }
 }
 
 public static class DungeonKeys

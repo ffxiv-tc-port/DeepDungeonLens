@@ -36,7 +36,9 @@ public static class DataIds
     public const uint AccursedHoard = 2007542;
     public const uint AccursedHoardCoffer = 2007543;
 
-    public const uint ItemPenaltyStatusId = 1094;
+    public const uint ItemPenaltyStatusId = 1094;    // 禁止使用道具
+    public const uint StonePenaltyStatusId = 1549;   // 禁用魔石
+    public const uint ConcealmentStatusId = 1496;    // 隱形
 
     public static readonly HashSet<uint> PalaceOfTheDeadMapIds = new()
     {

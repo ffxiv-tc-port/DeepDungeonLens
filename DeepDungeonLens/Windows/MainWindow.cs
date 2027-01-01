@@ -27,22 +27,26 @@ public class MainWindow : Window, IDisposable
     public void Dispose() { }
 
     private float sizeFontScale = -1f;
-    private bool sizeTimeBudget;
+    private float sizeExtra;
+    private bool sizeWide;
 
     // Dalamud 會把大小限制再乘 GlobalScale；這裡只補「字型比出廠字級大」的那一段，否則字放大時下半部被裁掉。
-    // 多一列剩餘時間時高度加一行。
+    // 剩餘時間與寶藏提示每多一列，高度加一行。
     public override void PreDraw()
     {
         var fontScale = ImGui.GetFontSize() / 16f / ImGuiHelpers.GlobalScale;
-        var timeBudget = Config.ShowTimeBudget;
-        if (Math.Abs(fontScale - sizeFontScale) < 0.001f && timeBudget == sizeTimeBudget) return;
+        var lines = Config.ShowTimeBudget ? 1 : 0;
+        var wideHints = Config.ShowHoardHints && DungeonService.GetHoardHint().HasStones;
+        if (Config.ShowHoardHints) lines += wideHints ? 2 : 1;
+        var extra = lines * 22f;
+        if (Math.Abs(fontScale - sizeFontScale) < 0.001f && extra == sizeExtra && wideHints == sizeWide) return;
 
         sizeFontScale = fontScale;
-        sizeTimeBudget = timeBudget;
-        var extra = timeBudget ? 22f : 0f;
+        sizeExtra = extra;
+        sizeWide = wideHints;
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new Vector2(370, 280 + extra) * fontScale,
+            MinimumSize = new Vector2(wideHints ? 430 : 370, 280 + extra) * fontScale,
             MaximumSize = new Vector2(640, 300 + extra) * fontScale
         };
     }
@@ -149,6 +153,92 @@ public class MainWindow : Window, IDisposable
         else
             ImGui.TextColored(Color.DimGray.ToV4(), "沒有");
         TcUi.HoverTip("依這一層的系統訊息「這一層似乎有／沒有寶藏」判斷（使用能感應寶藏的魔陶器後才會出現）。\n? ＝這一層還沒收到該訊息。");
+    }
+
+    private const string StoneTip =
+        "找寶藏時的魔石順序：先用奧汀以外的，奧汀留到最後。\n" +
+        "看到寶藏時先放魔石，約等 6 秒、召喚打完再走過去。\n" +
+        "只是提示，插件不會替你使用。? ＝讀不到。";
+
+    private const string PrepTip =
+        "備齊＝有感知寶藏，而且有隱形，或同時有咒印解除與能用的魔石。\n" +
+        "「已用」＝這一層已經生效。? ＝讀不到，不代表沒有。\n" +
+        "感知到有寶藏、但從起點看不到時：求效率就到處找；求安全就不找、直接離開這一層，但會錯過不少。";
+
+    // 讀不到一律畫灰色「?」，不當成沒有。
+    private static void DrawHoardHints()
+    {
+        var hint = DungeonService.GetHoardHint();
+        if (hint.HasStones)
+        {
+            ImGui.Text("魔石：");
+            ImGui.SameLine(0, 0);
+            switch (hint.Stone.Verdict)
+            {
+                case StoneVerdict.Use:
+                    ImGui.Text($"建議用第 {hint.Stone.Slot + 1} 格（{hint.StoneName ?? "?"}）");
+                    break;
+                case StoneVerdict.BossFloor:
+                    ImGui.TextDisabled($"第 {hint.Floor} 層是頭目層，沒有寶藏要找");
+                    break;
+                case StoneVerdict.StoneBanned:
+                    TcUi.Status(TcTone.Warning, "本層禁用魔石");
+                    break;
+                case StoneVerdict.ItemsBanned:
+                    TcUi.Status(TcTone.Warning, "本層禁止使用道具");
+                    break;
+                case StoneVerdict.NoneHeld:
+                    TcUi.Status(TcTone.Caution, "身上沒有魔石");
+                    break;
+                default:
+                    ImGui.TextDisabled("?");
+                    break;
+            }
+
+            TcUi.HoverTip(StoneTip);
+        }
+
+        ImGui.Text("準備：");
+        TcUi.HoverTip(PrepTip);
+        ImGui.SameLine(0, 0);
+        if (hint.ItemsBanned == true)
+        {
+            TcUi.Status(TcTone.Warning, "本層禁止使用道具");
+            ImGui.SameLine();
+        }
+        else if (hint.HasStones && hint.Stone.Verdict != StoneVerdict.BossFloor)
+        {
+            if (hint.Prepared == null) ImGui.TextDisabled("?");
+            else if (hint.Prepared.Value) TcUi.Status(TcTone.Ok, "備齊");
+            else TcUi.Status(TcTone.Caution, "還沒備齊");
+            TcUi.HoverTip(PrepTip);
+            ImGui.SameLine();
+        }
+
+        DrawPrep("感知", hint.Intuition);
+        ImGui.SameLine();
+        if (hint.HasStones)
+        {
+            DrawPrep("隱形", hint.Concealment);
+            ImGui.SameLine();
+        }
+
+        DrawPrep("咒印解除", hint.Safety);
+    }
+
+    private static void DrawPrep(string name, PrepState state)
+    {
+        ImGui.Text(name);
+        ImGui.SameLine(0, S(3));
+        switch (state)
+        {
+            case PrepState.Held: TcUi.Status(TcTone.Ok, "有"); break;
+            case PrepState.Active: TcUi.Status(TcTone.Ok, "已用"); break;
+            case PrepState.Missing: TcUi.Status(TcTone.Caution, "沒有"); break;
+            default: ImGui.TextDisabled("?"); break;
+        }
+
+        TcUi.HoverTip(PrepTip);
     }
 
     // 內插直接寫進 ImU8String 的緩衝，不另配字串；格式與 ToString("000:")／FormatTime 相同。
@@ -334,6 +424,7 @@ public class MainWindow : Window, IDisposable
 
         ImGui.EndGroup();
 
+        if (Config.ShowHoardHints) DrawHoardHints();
         ImGui.Separator();
         DrawTimeSet();
         ImGui.SameLine();

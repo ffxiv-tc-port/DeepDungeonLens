@@ -97,7 +97,13 @@ status:
     1095: "禁止衝刺"
     1096: "擊退無效"
     1097: "HP自然恢復無效"
+    1496: "隱形"
     1549: "禁用魔石"
+
+achievement:
+  sheet: Achievement
+  rows:
+    3184: "埋藏的寶藏6"
 
 territory:
   sheet: TerritoryType

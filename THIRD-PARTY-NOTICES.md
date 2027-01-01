@@ -32,6 +32,34 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## HoardFarm（MIT）
+
+來源：https://github.com/Jukkales/HoardFarm（經 ffxiv-tc-port/HoardFarm）。用到：「統計」分頁的寶藏統計（比率、平均每個寶藏花的時間、成就剩餘時間的估計與相關字串），以及主視窗的寶藏提示（魔石選格、本層不能用魔石的理由、準備檢查）；有修改（改為被動統計、成就進度不掛 hook、提示只顯示不動作）。自動進出副本、移動與使用道具的部分沒有搬入。
+
+```
+MIT License
+
+Copyright (c) 2023 Jukkales
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## MonsterDex（MIT）
 
 來源：https://github.com/wolfcomp/MonsterDex（經 ffxiv-tc-port/MonsterDex 的 data-tc 分支）。用到：怪物資訊視窗的版面、備註斷行與弱點圖示畫法，以及 `DD/**/*.yml` 的威脅、弱點、感知（`data/master/mobs.yaml` 的 threat／weakness／md_aggro／name_en／floors），以及原樣複製的 `data/master/floors/*.yml`、`data/master/notes/zh-TW/DD/**`。

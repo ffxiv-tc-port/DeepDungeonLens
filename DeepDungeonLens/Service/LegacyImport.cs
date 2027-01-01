@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using System.Text.Json;
 using DeepDungeonLens.Locations;
 using DeepDungeonLens.Model;
@@ -15,6 +14,7 @@ namespace DeepDungeonLens.Service;
 /// 從 NecroLens／MonsterDex 的設定檔匯入設定。只在使用者按鈕時執行、只讀不寫舊檔（FileShare.ReadWrite，舊插件開著也能讀）。
 /// NecroLens：同名同型別的屬性逐欄抄；MonsterDex：config.dat（v1～v4 二進位）裡與怪物資訊視窗相關的五項；
 /// PalacePal：模式、陷阱／寶藏顯示、Palantir 匿名帳號（DPAPI 解開後用新熵重加密）、DefaultConfig.json 的顯示細項，與我方確認庫合併。
+/// HoardFarm：三個累計數字，寫進 stats.json 的獨立區塊。
 /// 重按：設定項目再抄一次（蓋過之後在這裡改的值）；位置點只補缺的、不會重複；已有的 Palantir 帳號不換。
 /// </summary>
 public static class LegacyImport
@@ -23,6 +23,7 @@ public static class LegacyImport
     private const string MonsterDexKey = "DeepDungeonDex";
     private const string PalacePalKey = "PalacePal";
     private const string PalacePalExportKey = "PalacePalExport";
+    private const string HoardFarmKey = "HoardFarm";
 
     /// <summary>pp_sqlite_export.py 的輸出放在本插件設定資料夾的這個檔名。</summary>
     public const string PalacePalExportFile = "pp-sqlite-export.json";
@@ -305,6 +306,43 @@ public static class LegacyImport
         }
     }
 
+    /// <summary>只搬三個累計數字；其餘都是自動流程的設定。重按＝取代，不累加。</summary>
+    public static void ImportHoardFarm()
+    {
+        var path = Path.Combine(ConfigDir, "HoardFarm.json");
+        try
+        {
+            if (!File.Exists(path))
+            {
+                Report("找不到 HoardFarm 的設定檔，沒有匯入任何統計。");
+                return;
+            }
+
+            using var doc = ParseJson(path);
+            var old = LegacyHoardFarmStats.Parse(doc.RootElement);
+            if (!old.HasAny)
+            {
+                Report("HoardFarm 的設定檔裡沒有累計統計，沒有匯入。");
+                return;
+            }
+
+            if (!RunStats.SetLegacyHoardFarm(old))
+            {
+                Report("匯入 HoardFarm 統計失敗：本插件的統計檔這次不能寫入，請重開插件後再按一次。");
+                return;
+            }
+
+            static string N(int? v) => v?.ToString() ?? "沒搬到";
+            Finish(HoardFarmKey, $"已從 HoardFarm 匯入累計統計：趟數 {N(old.Runs)}、找到 {N(old.FoundHoards)}、時間 " +
+                                 $"{(old.Seconds is { } s ? TimeEstimate.Clock(s) : "沒搬到")}。在「統計」分頁單獨一行顯示。");
+        }
+        catch (Exception e)
+        {
+            PluginLog.Warning(e, "[DeepDungeonLens] 匯入 HoardFarm 統計失敗");
+            Report($"匯入 HoardFarm 統計失敗：{e.Message}");
+        }
+    }
+
     private static int Set(JsonElement obj, string name, Action<bool> set)
     {
         if (!obj.TryGetProperty(name, out var v) || v.ValueKind is not (JsonValueKind.True or JsonValueKind.False)) return 0;
@@ -342,16 +380,8 @@ public static class LegacyImport
         return "已匯入：" + string.Join("、", m.Select(kv => $"{(kv.Key == MonsterDexKey ? "MonsterDex" : kv.Key == PalacePalExportKey ? "PalacePal 舊資料庫" : kv.Key)}（{kv.Value.ToLocalTime():yyyy-MM-dd HH:mm}）"));
     }
 
-    /// <summary>
-    /// 舊插件寫的 JSON 可能帶 UTF-8 BOM，JsonDocument 不收，在這裡去掉。
-    /// 不可移進 <see cref="ReadShared"/>：MonsterDex 的二進位設定也用它讀。
-    /// </summary>
-    private static JsonDocument ParseJson(string path)
-    {
-        ReadOnlyMemory<byte> data = ReadShared(path);
-        var bom = Encoding.UTF8.Preamble;
-        return JsonDocument.Parse(data.Span.StartsWith(bom) ? data[bom.Length..] : data);
-    }
+    /// <summary>去 BOM 不可移進 <see cref="ReadShared"/>：MonsterDex 的二進位設定也用它讀。</summary>
+    private static JsonDocument ParseJson(string path) => JsonBytes.Parse(ReadShared(path));
 
     private static byte[] ReadShared(string path)
     {

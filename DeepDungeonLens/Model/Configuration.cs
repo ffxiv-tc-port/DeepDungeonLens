@@ -44,6 +44,9 @@ public class Configuration : IPluginConfiguration
     // 主視窗的「剩餘／預估還需」一列；純顯示。
     public bool ShowTimeBudget { get; set; } = true;
 
+    // 主視窗的寶藏提示（魔石選格、準備檢查）；純顯示，插件不會替使用者用道具。
+    public bool ShowHoardHints { get; set; } = true;
+
     public bool OpenChests { get; set; } = false;
     public bool OpenBronzeCoffers { get; set; } = true;
     public bool OpenSilverCoffers { get; set; } = true;

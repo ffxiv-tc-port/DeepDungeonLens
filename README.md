@@ -14,11 +14,12 @@
 | DD-05 | 怪物資訊視窗（選取敵人時）＋樓層指南 | MonsterDex |
 | DD-10 | 自動開箱（預設關）＋ `/ddlens openchest` | NecroLens |
 | DD-11 | `/ddlens pomander <名稱>` 使用魔陶器 | NecroLens |
+| DD-14 | 寶藏統計與提示：有寶藏率、平均每個寶藏花的時間、成就「埋藏的寶藏」進度；主視窗提示用哪一格魔石、準備是否備齊（只顯示、不替你使用） | HoardFarm |
 | DD-12 | 對外 IPC（第 1 期只有 MonsterDex 的 2 支） | MonsterDex |
 
 - 指令：`/ddlens`（主視窗）、`/ddlens cfg`（設定）。`/openchest`、`/pomander` 沿用 NecroLens 的名字，只有在沒被其他插件註冊時才會註冊。
 - NecroLens 或 MonsterDex 還在載入中時，本插件對應的模組自動停用（避免重複顯示與同時開箱）；停用舊插件後約 5 秒恢復。
-- 設定頁「一般」可從 NecroLens、MonsterDex 匯入設定（只讀舊設定檔、不改動它們）。
+- 設定頁「一般」可從 NecroLens、MonsterDex、PalacePal 匯入設定，從 HoardFarm 匯入累計統計（只讀舊設定檔、不改動它們）。
 - IPC：`DeepDungeonLens.GetMobVulnerabilities`、`DeepDungeonLens.GetMobThreat`（都是 `Func<uint, int>`，參數＝BNpcName id，語意同 MonsterDex 的同名端點）。
 
 ## 資料與工具

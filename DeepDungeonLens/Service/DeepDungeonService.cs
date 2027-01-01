@@ -139,7 +139,7 @@ public unsafe class DeepDungeonService : IDisposable
         if (Ready) RunStats.OnFloorLeft(FloorDetails.CurrentFloor, SecondsOnFloor(), false, floorTimeTrusted);
     }
 
-    private int SecondsOnFloor() => (int)(DateTime.Now - FloorDetails.FloorStartTime).TotalSeconds;
+    public int SecondsOnFloor() => (int)(DateTime.Now - FloorDetails.FloorStartTime).TotalSeconds;
 
     /**
      * 取出 LogMessage 的在地化文字,只留下最後一個巨集(物品名稱等參數、換行)之後的純文字當作比對字尾。
@@ -363,12 +363,72 @@ public unsafe class DeepDungeonService : IDisposable
     /// <summary>魔石（天之御柱）／亞靈複製體（正統優雷卡）的持有數減少＝用掉了；只進統計。</summary>
     private void UpdateMagicite(InstanceContentDeepDungeon* dd)
     {
-        for (var i = 0; i < lastMagicite.Length; i++)
+        // 每格的值是魔石種類（不是數量），而且用掉後後面的格子會往前補，所以比持有格數。
+        var held = HoardRules.HeldCount(dd->Magicite);
+        var before = HoardRules.HeldCount(lastMagicite);
+        if (held < before) RunStats.OnMagiciteUsed(before - held);
+        dd->Magicite.CopyTo(lastMagicite);
+    }
+
+    private const long HoardHintIntervalMs = 250;
+    private long hoardHintMs = long.MinValue / 2;
+    private HoardHint hoardHint;
+
+    /// <summary>主視窗的寶藏提示。只讀導演欄位與自己的狀態列，每 250 毫秒重讀一次；讀不到的項目是 Unknown。</summary>
+    internal HoardHint GetHoardHint()
+    {
+        var now = Environment.TickCount64;
+        if (now - hoardHintMs < HoardHintIntervalMs) return hoardHint;
+        hoardHintMs = now;
+        hoardHint = ReadHoardHint();
+        return hoardHint;
+    }
+
+    private HoardHint ReadHoardHint()
+    {
+        var hasStones = DungeonKeys.FromContentId(CurrentContentId) == DungeonKeys.HoH;
+        var dd = GetDeepDungeon();
+        if (dd == null || !Ready || dd->Floor == 0) return new HoardHint { HasStones = hasStones };
+
+        bool? stoneBanned = null, itemsBanned = null, concealed = null;
+        if (ObjectTable.LocalPlayer is { } player)
         {
-            var count = dd->Magicite[i];
-            if (count < lastMagicite[i]) RunStats.OnMagiciteUsed(lastMagicite[i] - count);
-            lastMagicite[i] = count;
+            stoneBanned = itemsBanned = concealed = false;
+            foreach (var status in player.StatusList)
+                switch (status.StatusId)
+                {
+                    case DataIds.StonePenaltyStatusId: stoneBanned = true; break;
+                    case DataIds.ItemPenaltyStatusId: itemsBanned = true; break;
+                    case DataIds.ConcealmentStatusId: concealed = true; break;
+                }
         }
+
+        var slots = GetPomanderSlots(dd->DeepDungeonId, dd->Floor);
+        PrepState Held(Pomander basic, Pomander variant)
+        {
+            if (slots == null) return PrepState.Unknown;
+            var slot = Array.FindIndex(slots, p => p == basic || p == variant);
+            return slot < 0 ? PrepState.Unknown : lastPomanderCounts[slot] > 0 ? PrepState.Held : PrepState.Missing;
+        }
+
+        var stone = HoardRules.AdviseStone(dd->Floor, stoneBanned, itemsBanned, dd->Magicite);
+        return new HoardHint
+        {
+            Floor = dd->Floor,
+            HasStones = hasStones,
+            ItemsBanned = itemsBanned,
+            Stone = stone,
+            StoneName = stone.Verdict == StoneVerdict.Use
+                            ? DataManager.GetExcelSheet<DeepDungeonMagicStone>().GetRowOrDefault(stone.Kind)?.Name.ToString()
+                            : null,
+            Intuition = FloorDetails.HoardOnFloor != null || FloorDetails.HasFloorEffect(Pomander.Intuition)
+                            ? PrepState.Active
+                            : Held(Pomander.Intuition, Pomander.IntuitionProtomander),
+            Safety = FloorDetails.TrapStatus() == DeepDungeonTrapStatus.Inactive
+                         ? PrepState.Active
+                         : Held(Pomander.Safety, Pomander.SafetyProtomander),
+            Concealment = concealed == true ? PrepState.Active : Held(Pomander.Concealment, Pomander.Concealment),
+        };
     }
 
     // 只讀導演欄位，不呼叫遊戲函式；每個深宮工作階段各記一次初值、第一次採信、第一次對不上（要使用者回報的診斷）。
@@ -494,13 +554,12 @@ public unsafe class DeepDungeonService : IDisposable
             if (hoardTails.Any(tail => text.EndsWith(tail, StringComparison.Ordinal)))
             {
                 // 只在狀態真的翻轉時寫一行要使用者回報的診斷。
-                if (!FloorDetails.HoardFound)
+                if (FloorDetails.Hoard.MarkFound())
                 {
                     PluginLog.Information("DeepDungeonLens:系統訊息回報埋藏的寶藏已被發現/取得。");
                     RunStats.OnHoardFound();
                 }
 
-                FloorDetails.HoardFound = true;
                 return;
             }
 
@@ -532,10 +591,10 @@ public unsafe class DeepDungeonService : IDisposable
 
     private void SetHoardOnFloor(bool value)
     {
-        if (FloorDetails.HoardOnFloor == null) RunStats.OnHoardSensed(value);
-        if (FloorDetails.HoardOnFloor != value)
+        var changed = FloorDetails.HoardOnFloor != value;
+        if (FloorDetails.Hoard.Sense(value)) RunStats.OnHoardSensed(value);
+        if (changed)
             PluginLog.Information($"DeepDungeonLens:第 {FloorDetails.CurrentFloor} 層感知結果＝{(value ? "有" : "沒有")}埋藏的寶藏。");
-        FloorDetails.HoardOnFloor = value;
     }
 
     /**
